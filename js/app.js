@@ -19,6 +19,7 @@ function screen(base) {
   if (a === "place") return PL[b] ? place(PL[b]) : placesPage();
   if (a === "years") return ERA[b] ? era(ERA[b]) : years();
   if (a === "search") return search(b);
+  if (a === "me") return mePage();
   if (a === "book") return book(b);
   if (a === "page") {
     const n = +b; if (n >= 764) return book(n < 766 ? "timeline" : n < 767 ? "sources" : n < 770 ? "credits" : "index");
@@ -97,8 +98,11 @@ function upgrade(n) {
   const r = n.getBoundingClientRect(), w = +n.getAttribute("width"), h = +n.getAttribute("height"); if (!r.width) return;
   const need = Math.max(r.width / w, getComputedStyle(n).objectFit === "cover" ? r.height / h : 0) * Math.min(2, devicePixelRatio || 1);
   if (need < (400 / Math.max(w, h)) * 1.25) return;
+  /* the phone-sized copy, where it is wide enough for the space */
+  const full = n.dataset.large, mw = (window.MID || {})[full];
+  const mid = mw && need * w <= mw * 1.15 ? full.replace("/large/", "/").replace(/^img\//, "img/mid/").replace(/\.jpg$/, ".webp") : "";
   const big = new Image(), swap = () => { n.decoding = "sync"; n.src = big.src; };
-  big.src = n.dataset.large; big.decode().then(swap, () => {});
+  big.src = mid || full; big.decode().then(swap, () => {});
 }
 
 /* ---------- the stage: the pictures for the sentence being read ---------- */
@@ -133,6 +137,7 @@ function wire() {
     if (!atSearch && homeText) inp.value = homeText;
     if (inp.value) run(); if (atSearch) inp.focus({ preventScroll: true });
   }
+  $$(".lifemap[data-on]", main).forEach((m) => m.dataset.on.split(" ").forEach((id) => { const n = $(`[data-place="${id}"]`, m); if (n) { n.classList.add("on"); n.parentNode.append(n); } }));
   $$(".mini[data-on]", main).forEach((m) => { const n = $(`[data-place="${m.dataset.on}"]`, m); if (n) { n.classList.add("on"); n.parentNode.append(n); } });
 }
 

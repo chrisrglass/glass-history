@@ -43,7 +43,7 @@ function home() {
       ${door("#/places", "Places", "part:dittmar", "38% 50%")}
       ${door("#/years", "Years", "tony-glass-and-louise-hunter:21", "72% 0", "scale:1.06;transform-origin:50% 0")}
     </div>
-    <p class="colophon" data-when-idle><a href="#/book">The printed book</a></p>
+    <p class="colophon" data-when-idle><a href="#/me">How am I related?</a><a href="#/book">The printed book</a></p>
   </div>` };
 }
 
@@ -127,13 +127,14 @@ function names() {
 
 /* ---------- profile ---------- */
 function profile(x) {
-  const k = kin(x), L = x.lead, pics = x.pics, shown = pics.filter((p) => !p.archive), arch = pics.filter((p) => p.archive && !p.extra), added = x.pics.concat(x.loose).filter((p) => p.extra);
+  const k = kin(x), L = x.lead || x.open, pics = x.pics, shown = pics.filter((p) => !p.archive), arch = pics.filter((p) => p.archive && !p.extra), added = x.pics.concat(x.loose).filter((p) => p.extra);
   const looseF = x.loose.filter((p) => !p.archive), looseA = x.loose.filter((p) => p.archive && !p.extra);
   const nImg = shown.length + looseF.length, nArch = arch.length + looseA.length + added.length;
   const role = x.role && x.role !== x.e.dates ? x.role : "", rest = (x.e.kicker || "").split(" · ").slice(1).join(" · ");
   const ar = L ? first(L).w / first(L).h : 0;
   const lineHref = x.part === "family" ? "#/people" : "#/people/" + x.part;
   const op = L ? `<figure class="lead"><button ${picAttr(L)} aria-label="Open picture ${L.no}">${img(first(L), L.html, { eager: true, style: `--w:${first(L).w}px;--ar:${ar.toFixed(4)}` })}</button><figcaption>${cap(L)}</figcaption></figure>`
+    : x.places.length ? `<div class="lead mapped-lead">${lifeMap(x)}</div>`
     : `<div class="lead number" aria-hidden="true"><span>${plateNo(x)}</span>${x.ch.plate && x.ch.plate.more ? `<small>${x.ch.plate.more}</small>` : ""}</div>`;
   const kinRow = (name, xs, extra = "") => xs.length || extra ? `<div class="kinrow"><h2>${name}</h2><div class="kinlist">${xs.map((y) => card(y, { cls: "mid" })).join("")}${extra}</div></div>` : "";
   const parentRows = k.parents.map((r) => {
@@ -146,6 +147,7 @@ function profile(x) {
   const inShared = x.ch.shared ? x.ch.entries.map((e) => e.title) : [];
   const nav = [];
   if (kinHtml) nav.push(`<a href="#family">Family</a>`); nav.push(`<a href="#story">Life</a>`);
+  if (FILMS[x.id]) nav.push(`<a href="#films">Films <small>${FILMS[x.id].length}</small></a>`);
   if (nImg + nArch) nav.push(`<a href="#album">${nImg ? "Pictures" : "Archive"} <small>${nImg + nArch}</small></a>`);
   return { title: plain(x.e.title), cls: "at-profile", html: `<article class="profile" data-entry="${x.id}" style="--c:${x.color}">
     <header class="opening ${L ? (ar > 1.15 ? "wide" : "tall") : "plate"}${L && !isPhoto(L) ? " paper" : ""}">
@@ -156,21 +158,43 @@ function profile(x) {
         ${rest ? `<p class="when">${rest}</p>` : ""}
         ${role ? `<p class="no">${role}</p>` : ""}
         ${x.e.subtitle ? `<p class="sub">${x.e.subtitle}</p>` : ""}
+        ${kinLine(x)}
         <nav class="within" aria-label="On this page">${nav.join("")}</nav>
       </div>
     </header>
     ${kinHtml ? `<section class="kin" id="family">${kinHtml}</section>` : `<span id="family"></span>`}
     ${x.places.length || x.eras.length ? `<section class="ties">${x.places.length ? `<div><h2>Places</h2><p>${x.places.map((p) => `<a href="#/place/${p.id}">${esc(p.name)}</a>`).join("")}</p></div>` : ""}${x.eras.length ? `<div><h2>Years</h2><p>${x.eras.map((r) => `<a href="#/years/${r.id}">${r.name}</a>`).join("")}</p></div>` : ""}</section>` : ""}
     ${story(x, kidsPanel)}
+    ${films(x)}
     ${nImg + nArch ? album(x, shown, arch, looseF, looseA, added) : ""}
     ${next(x)}
   </article>` };
 }
+/* a life with no picture at all opens on the map, with its places marked */
+function lifeMap(x) {
+  const M = maps(), tx = x.places.some((p) => p.inset), ids = x.places.filter((p) => !!p.inset === tx).map((p) => p.id);
+  return `<div class="lifemap" data-on="${ids.join(" ")}">${tx ? M.texas : M.usa}</div><p>${x.places.map((p) => `<a href="#/place/${p.id}">${esc(p.name)}</a>`).join(" · ")}</p>`;
+}
 const panelBody = (b) => b.rows ? `<dl>${b.rows.map((r) => `<div><dt>${r[0]}</dt>${r.slice(1).map((c) => `<dd>${c}</dd>`).join("")}</div>`).join("")}</dl>` : b.html;
+
+/* films played in the publisher's own player; nothing is copied here, and nothing loads until it is asked for */
+const FILMS = { "robert-taylor-glass": [
+  { name: "Water for New York, 1949", note: "A tank truck of Highland Lakes water leaves Austin, with a letter signed by Mayor Taylor Glass. Universal newsreel, 1 minute.",
+    src: "https://www.youtube-nocookie.com/embed/B-4rkEyTrm8?autoplay=1&rel=0", page: "https://www.youtube.com/watch?v=B-4rkEyTrm8", by: "CriticalPast on YouTube" },
+  { name: "Inside the Polar ice cream plant, 1955", note: "From <i>Our Town Austin</i>, filmed by Gordon Wilkison. The Polar part begins at 48:54 and runs under three minutes.",
+    src: "https://texasarchive.org/api/glifos/glifosrichmedia/build?id=2011_00384_480x360&embed", page: "https://texasarchive.org/2011_00384", by: "Texas Archive of the Moving Image" }
+] };
+const films = (x) => !FILMS[x.id] ? "" : `<section class="films" id="films"><h2 class="sec">Films</h2><div class="reels">${FILMS[x.id].map((f) =>
+  `<figure><div class="reel"><button data-film="${esc(f.src)}" data-name="${attr(f.name)}" aria-label="Play: ${attr(f.name)}"><span class="play" aria-hidden="true"></span><span class="word">${f.name}</span></button></div><figcaption>${f.note} <a href="${f.page}" target="_blank" rel="noopener">${f.by}</a></figcaption></figure>`).join("")}</div></section>`;
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-film]"); if (!b) return;
+  const i = document.createElement("iframe"); i.src = b.dataset.film; i.title = b.dataset.name; i.allow = "autoplay; fullscreen; encrypted-media; picture-in-picture"; i.allowFullscreen = true; i.referrerPolicy = "strict-origin-when-cross-origin";
+  b.replaceWith(i); i.focus();
+});
 
 /* the text, with each picture beside the sentence that first cites it */
 function story(x, moved = []) {
-  const placed = new Set(x.lead ? [x.lead.key] : []), skip = new Set(moved.map((m) => m.bi));
+  const placed = new Set(x.lead || x.open ? [(x.lead || x.open).key] : []), skip = new Set(moved.map((m) => m.bi));
   let any = false;
   const body = x.blocks.map(({ b, bi }) => {
     if (skip.has(bi)) return "";

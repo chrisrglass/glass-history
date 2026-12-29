@@ -99,7 +99,7 @@ For the 135 numbered people `name` and `dates` come from the book's own ancestor
 { id, thumb, large, width, height, thumbWidth, thumbHeight, kind }
 ```
 
-`width` and `height` are those of the large file. `kind` is photograph, clipping, document or map. It is a filing label, not book text, assigned by rule plus a look at the doubtful ones: use it for filters and layout. Yearbook pictures count as photographs, yearbook text as documents. Thumbs are 400 px on the long edge. Large files are 1800 px; tall strips of type run longer (up to about 2400 px) so that the column stays readable. Nothing is enlarged, so a few old pictures are small: never stretch past `width`. Crops, rotations and trims are the printed ones.
+`width` and `height` are those of the large file. `kind` is photograph, clipping, document or map. It is a filing label, not book text, assigned by rule plus a look at the doubtful ones: use it for filters and layout. Yearbook pictures count as photographs, yearbook text as documents. Thumbs are 400 px on the long edge. Large files are 1800 px; tall strips of type run longer (up to about 2400 px) so that the column stays readable. Small scans are sometimes doubled for sharpness, so a few old pictures are small: never stretch past `width`. Crops, rotations and trims are the printed ones.
 
 ### Front and back
 
@@ -125,7 +125,7 @@ ARCHIVE
   extra   {"<chapter id>": [{img, caption}, ...]}           gravestones that no list names; img is an id in images
 ```
 
-`ARCHIVE.items[chapter.id + ":" + item.no] || []` gives an item's pictures. One picture can serve several items. The ids are separate from those in `BOOK.images`. Large files are up to 2200 px, and up to 3200 px for whole newspaper pages, census sheets and court ledgers. Nothing is enlarged.
+`ARCHIVE.items[chapter.id + ":" + item.no] || []` gives an item's pictures. One picture can serve several items. The ids are separate from those in `BOOK.images`. Large files are up to 2200 px, and up to 3200 px for whole newspaper pages, census sheets and court ledgers. Small scans are sometimes doubled for sharpness.
 
 Long PDFs show only the pages that matter to the item: the choices are in `PAGES` and `ITEM_PAGES` at the top of `tools/build_archive.py`. Gravestones and memorials are shown here (Chris, 29 December 2026), though the printed book leaves them out. The ones in `extra` come from the `MARKERS` table in the same script. `tools/archive-not-shown.json` lists every file left out, with the reason.
 
@@ -157,3 +157,13 @@ $PY -E check.py                 # must end with ALL PASSED
 ```
 
 Do not edit `book.js` by hand. If the book is reprinted, run all three; `check.py` says when `book.js` is older than the book.
+
+## Added 29 December 2026
+
+- "How am I related?" (`js/kin.js`): the reader's choice is kept in their own browser only.
+- Lives with no photograph open on a record, a clipping or a map.
+- Phone-sized copies in `img/mid/`, listed in `data/mid.js`.
+- Two films on Robert Taylor Glass's page, played by their publishers' own players. No video is stored here.
+- Home-screen icon and link preview (`img/app/`, `manifest.webmanifest`).
+
+After rebuilding the data, run in this order: `tools/enhance_clippings.py`, `tools/enhance_other.py`, `tools/redact.py`, `tools/make_mid.py`.

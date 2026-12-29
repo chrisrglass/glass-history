@@ -408,3 +408,33 @@ sup.ref:hover{background:var(--c);color:#fff}
   .arrow{display:none}.vcap{padding:12px 18px 16px;text-align:left}.vcap .c{font-size:16.5px;text-wrap:wrap}
 }
 @media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}.text p.lit{background:#f3e9c8}}
+
+/* ---------- how am I related ---------- */
+.rel-me{margin-top:20px;font:500 17px/1.45 var(--label);color:var(--c)}
+.rel-me .via,.rel-me a,.rel-me span{font:400 14px/1.5 var(--label);color:var(--soft)}
+.rel-me a{display:inline-block;padding:8px 0;text-decoration:underline;text-underline-offset:4px}
+.opening.wide .rel-me,.opening .id .rel-me{text-wrap:balance}
+.colophon a{display:inline-block;padding:8px 12px}
+.mepage form{display:grid;gap:22px;margin-top:30px}
+.mepage label{display:grid;gap:8px;font:500 15px/1 var(--label)}
+.mepage select{font:400 18px/1.3 var(--label);padding:12px;border:1px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);width:100%;min-width:0}
+.mepage .acts{display:flex;gap:16px;flex-wrap:wrap}
+.mepage button{font:500 16px/1 var(--label);padding:15px 30px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.mepage button[data-forget]{background:#fff;color:var(--ink)}
+
+/* ---------- a life that opens on the map ---------- */
+.lead.mapped-lead{align-self:center;min-width:0}
+.lifemap svg{width:100%;height:auto;max-height:calc(100vh - var(--bar) - 130px)}
+.lead.mapped-lead p{font:400 15px/1.6 var(--label);text-align:center;color:var(--soft);padding-top:10px}
+.lifemap .mark:not(.on) text{display:none}
+
+/* ---------- films ---------- */
+.films{max-width:1560px;margin:0 auto;padding:36px var(--gut) 56px}
+.reels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:36px 28px}
+.reel{position:relative;aspect-ratio:4/3;background:var(--ink)}
+.reel iframe,.reel button{position:absolute;inset:0;width:100%;height:100%;border:0}
+.reel button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;background:none;color:#fff;cursor:pointer}
+.reel .word{font:400 clamp(22px,2.2vw,30px)/1.25 var(--didot);text-align:center;text-wrap:balance}
+.reel .play{width:68px;height:68px;border:1.5px solid #fff;border-radius:50%;position:relative}
+.reel .play::after{content:"";position:absolute;left:27px;top:21px;border-left:20px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent}
+.films figcaption a{display:inline-block;font:400 14px/1.6 var(--label);color:var(--soft);text-decoration:underline;text-underline-offset:4px}
