@@ -269,11 +269,12 @@ function maps() {
 }
 const placeRow = (p) => `<a href="#/place/${p.id}" data-place="${p.id}" style="--c:${p.color}"><span class="name">${esc(p.name)}</span><span class="dates">${esc(p.origin ? p.label.replace(/^from .*?(?:, (?=18)|: |$)/, "").replace(/(18[\d–]+): (\w+)/, "$2, $1") || p.sub : p.sub)}</span></a>`;
 function placesPage() {
-  const M = maps(), P = Object.values(PL), order = (a, b) => (a.id === "austin" ? -1 : b.id === "austin" ? 1 : a.name.localeCompare(b.name));
+  const P = Object.values(PL), order = (a, b) => (a.id === "austin" ? -1 : b.id === "austin" ? 1 : a.name.localeCompare(b.name));
+  const group = (h, list) => `<h2>${h}</h2>${list.sort(order).map(placeRow).join("")}`;
   return { title: "Places", html: `<div class="wrap places"><h1 class="page">Places</h1>
-    <section class="mapped" id="in-texas"><div class="mapbox">${M.texas}</div><div class="plist"><h2>In Texas</h2>${P.filter((p) => p.inset).sort(order).map(placeRow).join("")}</div></section>
-    <section class="mapped"><div class="mapbox">${M.usa}</div><div class="plist"><h2>On the way</h2>${P.filter((p) => !p.inset && !p.origin).sort(order).map(placeRow).join("")}</div></section>
-    <section class="mapped sea"><div class="plist"><h2>Across the ocean</h2>${P.filter((p) => p.origin).sort(order).map(placeRow).join("")}</div><div class="plist"><h2>Not on the map</h2>${OFF.map((x) => `<a href="${link(x)}" style="--c:${x.color}"><span class="name small">${x.e.title}</span></a>`).join("")}</div></section>
+    <section class="mapped one"><div class="mapbox">${atlas()}</div><div class="plist">
+      ${group("In Texas", P.filter((p) => p.inset))}${group("On the way", P.filter((p) => !p.inset && !p.origin))}${group("Across the ocean", P.filter((p) => p.origin))}
+      <h2>Not on the map</h2>${OFF.map((x) => `<a href="${link(x)}" style="--c:${x.color}"><span class="name small">${x.e.title}</span></a>`).join("")}</div></section>
     <p class="guide">Redrawn from the book’s map, <button class="inline" data-pic="book:map">The roads to Texas</button>. ${esc(B.front.map.labels[B.front.map.labels.length - 1])}</p>
   </div>${foot()}` };
 }

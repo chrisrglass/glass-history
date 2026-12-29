@@ -438,3 +438,22 @@ sup.ref:hover{background:var(--c);color:#fff}
 .reel .play{width:68px;height:68px;border:1.5px solid #fff;border-radius:50%;position:relative}
 .reel .play::after{content:"";position:absolute;left:27px;top:21px;border-left:20px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent}
 .films figcaption a{display:inline-block;font:400 14px/1.6 var(--label);color:var(--soft);text-decoration:underline;text-underline-offset:4px}
+
+/* ---------- one zoomable map ---------- */
+.atlas{position:relative;background:#fff}
+.atlas svg.all{width:100%;aspect-ratio:6/5;max-height:calc(100vh - var(--bar) - 84px);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.atlas.near svg.all{touch-action:none}
+.atlas svg.all:active{cursor:grabbing}
+.all .land,.all .route{vector-effect:non-scaling-stroke}
+.all .mark{cursor:pointer}
+.all .mark text{stroke-width:4px;display:block}
+.all .mark.quiet text{display:none}
+.all .mark.hot text,.all .mark:hover text,.all .mark:focus-visible text{display:block}
+.all .mark.hot .dot,.all .mark:hover .dot{r:8px}
+.zoom{display:flex;gap:8px;padding-bottom:10px;font:400 14px/1 var(--label)}
+.zoom button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:0 14px;min-height:40px;font:inherit;text-align:center;cursor:pointer}
+.zoom button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.zoom span{margin-left:auto;display:flex;gap:8px}
+.zoom span button{font-size:20px;min-width:44px;padding:0}
+.mapped.one .plist h2{padding-top:30px}.mapped.one .plist h2:first-child{padding-top:0}
+@media(max-width:860px){.atlas svg.all{aspect-ratio:1/1;max-height:none}.mapped.one .mapbox{margin:0 calc(-1*var(--gut))}.zoom{padding:0 var(--gut) 10px}}
