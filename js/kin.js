@@ -117,3 +117,8 @@ Object.entries({ "hector-glass-and-hardenia-nolen": 1, "john-d-campbell-and-elia
   const x = E[id], p = x && x.pics.find((q) => q.no === no && !q.archive);
   if (p && !x.lead) x.open = p;
 });
+/* two lives open better on a later picture in the set: Tony at his desk in 1953, Jimmy Gentry as a young teacher in 1962 */
+Object.entries({ "tony-glass-and-louise-hunter": 24, "james-cannon-jimmy-gentry": 14 }).forEach(([id, no]) => {
+  const x = E[id], p = x && x.pics.find((q) => q.no === no && !q.archive);
+  if (p) x.open = p;
+});

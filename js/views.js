@@ -127,7 +127,7 @@ function names() {
 
 /* ---------- profile ---------- */
 function profile(x) {
-  const k = kin(x), L = x.lead || x.open, pics = x.pics, shown = pics.filter((p) => !p.archive), arch = pics.filter((p) => p.archive && !p.extra), added = x.pics.concat(x.loose).filter((p) => p.extra);
+  const k = kin(x), L = x.open || x.lead, pics = x.pics, shown = pics.filter((p) => !p.archive), arch = pics.filter((p) => p.archive && !p.extra), added = x.pics.concat(x.loose).filter((p) => p.extra);
   const looseF = x.loose.filter((p) => !p.archive), looseA = x.loose.filter((p) => p.archive && !p.extra);
   const nImg = shown.length + looseF.length, nArch = arch.length + looseA.length + added.length;
   const role = x.role && x.role !== x.e.dates ? x.role : "", rest = (x.e.kicker || "").split(" · ").slice(1).join(" · ");
@@ -194,7 +194,7 @@ document.addEventListener("click", (e) => {
 
 /* the text, with each picture beside the sentence that first cites it */
 function story(x, moved = []) {
-  const placed = new Set(x.lead || x.open ? [(x.lead || x.open).key] : []), skip = new Set(moved.map((m) => m.bi));
+  const placed = new Set(x.open || x.lead ? [(x.open || x.lead).key] : []), skip = new Set(moved.map((m) => m.bi));
   let any = false;
   const body = x.blocks.map(({ b, bi }) => {
     if (skip.has(bi)) return "";
