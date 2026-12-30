@@ -236,9 +236,8 @@ function album(x, shown, arch, looseF, looseA) {
     ${looseF.length || looseA.length ? `<h2>Shared by the lives in this chapter</h2><p class="guide">The book prints these with ${x.ch.entries.map((e) => plain(e.title)).join("; ")}.</p>${grid(looseF, "papers")}${looseA.length ? `<h2>Also in the archive</h2>${archive(looseA)}` : ""}` : ""}
   </section>`;
 }
-const next = (x) => { const a = ALL[x.i - 1], b = ALL[x.i + 1]; const y = b || ALL[0];
-  return `<nav class="next" aria-label="Next in the book"><a href="${link(y)}" data-entry="${y.id}">${face(y)}<span><small>Next in the book</small><b>${y.e.title}</b></span></a><p class="guide">Pages ${x.e.page} to ${endPage(x)} of the printed book${a ? ` · <a href="${link(a)}">Previous: ${a.e.title}</a>` : ""}</p></nav>`; };
-const endPage = (x) => x.ch.shared || x.e.text ? Math.max(x.e.page, ...x.blocks.map(({ b }) => b.pageEnd || b.page)) : x.ch.lastPage;
+const next = (x) => { const y = ALL[x.i + 1] || ALL[0], line = esc(RELATED(x, y));      /* js/related.js */
+  return `<nav class="next" aria-label="${line}"><a href="${link(y)}" data-entry="${y.id}">${face(y)}<span><small>${line}</small><b>${y.e.title}</b></span></a></nav>`; };
 
 /* ---------- places ---------- */
 /* label positions, in the map's own units: dx, dy, anchor */

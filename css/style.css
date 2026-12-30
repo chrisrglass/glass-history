@@ -238,7 +238,7 @@ sup.ref:hover{background:var(--c);color:#fff}
 .next .face{width:104px;flex:none}
 .next small{display:block;font:400 14px var(--label);color:var(--soft);margin-bottom:5px}
 .next b{font:400 clamp(25px,3vw,42px)/1.12 var(--didot)}
-.next .guide{margin-top:28px}.next .guide a,.inline{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.inline{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .inline{display:inline;color:var(--ink)}
 
 /* ---------- places ---------- */
