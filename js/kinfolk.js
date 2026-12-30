@@ -34,12 +34,12 @@ Herman Orris “H.O.” Trent | Vernon Gail Trent | Orris Wayne Trent + | Wanda 
 Lelia Eunice Trent | Melva Lurlie Yates - | Melvin Cody Yates + | Myrtle Bell Yates - 1940-1940 | Linda Carol Yates - | Sharon Olivia Yates -
 Raymond “Ray” Trent | Billie Ray Trent | Peggy Joyce Trent - | Wayland Curtis Trent + | Glenda Faye Trent -
 Julian Marcus “J.M.” Trent | Bobby Glen Trent + | Martha Jean Trent - | Patricia Ruth Trent - | Mary Ann Trent -
-14 | John Albert Dittmar + 1914-1974 | Edna Dittmar - | Mary Dittmar -
+14 | John Albert Dittmar + 1914-1974 | Edna Dittmar -
 28 | William Martin Dittmar + 1869-1931 | Catherine Dittmar - 1871-1881 | Annie Dittmar - 1873-1947 | George B. Dittmar + 1876-1953 | Rosa Dittmar - 1877-1946 | Emily Dittmar - 1882-1959 | Mary Dittmar - 1885-1958 | Frank Dittmar + 1888-1953 | Clara Dittmar - 1890-1977 | Paul Dittmar +
 24 | Carrie Beatrice Hamner - 1860-1943 | Mary Elizabeth Hamner - born 1869 | Katherine Hamner - 1871-1947 | Frederick William Hamner + born 1880 | Edna Lenora Hamner - 1883-1964 | Margaret Sealey Hamner - 1890-1919
 Carrie Beatrice Hamner | Harry Pilant Grimmer +
 26 | Mary Eleanor Smith - 1861-1954 | Lee Wright Smith + born 1866 | Emma Devine Smith - 1868-1952
-Robert, Lyle and Urbin Smith | Paul Cooper Smith + born 1889 | Lucile Smith - born 1893 | Lyla Smith - born 1895 | Cleone Smith - 1905-1907
+George Lyle Smith | Paul Cooper Smith + born 1889 | Lucile Smith - born 1893 | Lyla Smith - born 1895 | Cleone Smith - 1905-1907
 32 | Samuel Fielding Glass + 1834-1914 | William Scruggs Glass + 1839-1916 | Sarah Jane Glass - born 1841 | Mary Adelia Glass - 1845-1886 | James Turner Glass + 1848-1876 | Hector Henley Glass + 1852-1931
 Hector Henley Glass | Mamie Glass - | James Glass + | Walter Glass + | Horace Glass + | Hector Glass Jr. + | Elizabeth Glass - | Charlie Glass
 `;

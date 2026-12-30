@@ -56,11 +56,11 @@ const PIC = {};      // "chapter:no" -> item
 B.chapters.forEach((ch) => {
   ch.figures.forEach((f) => {
     const groups = f.groups.map((g) => g.images.map(bookImg));
-    PIC[ch.id + ":" + f.no] = { key: ch.id + ":" + f.no, ch, no: f.no, html: f.caption, groups, kind: groups[0][0].kind, entry: f.entry, page: f.page, archive: false };
+    PIC[ch.id + ":" + f.no] = { key: ch.id + ":" + f.no, ch, no: f.no, html: f.caption, groups, kind: groups[0][0].kind, entry: f.entry, who: f.who, page: f.page, archive: false };
   });
   ch.blocks.filter((b) => b.type === "archive").forEach((b) => b.items.forEach((it) => {
     const key = ch.id + ":" + it.no, imgs = (A.items[key] || []).map(archImg).filter(Boolean);
-    PIC[key] = { key, ch, no: it.no, html: it.html, groups: imgs.map((m) => [m]), kind: imgs.length ? imgs[0].kind : "listed", entry: null, page: it.page, archive: true };
+    PIC[key] = { key, ch, no: it.no, html: it.html, groups: imgs.map((m) => [m]), kind: imgs.length ? imgs[0].kind : "listed", entry: null, who: it.who, page: it.page, archive: true };
   }));
 });
 /* pictures added for this edition, on no list in the book */
@@ -86,16 +86,18 @@ B.chapters.forEach((ch) => ch.blocks.forEach((b, bi) => {
    those no text cites are given apart, as the book leaves them. */
 ALL.forEach((x) => {
   const all = Object.values(PIC).filter((p) => p.ch === x.ch);
-  if (!x.ch.shared) { x.pics = all; x.loose = []; }
+  if (x.e.pics) { x.pics = all.filter((p) => x.e.pics.includes(p.no)); x.loose = []; }
+  else if (!x.ch.shared) { x.pics = all; x.loose = []; }
   else {
-    const mine = (p) => p.entry === x.id || (CITED[p.key] || []).some((c) => c.entry === x.id);
+    const mine = (p) => (p.who ? p.who.includes(x.id) : p.entry === x.id || (CITED[p.key] || []).some((c) => c.entry === x.id));
     const owned = (p) => p.entry || CITED[p.key];
     x.pics = all.filter(mine); x.loose = all.filter((p) => !owned(p));
   }
-  const f = x.pics.find((p) => !p.archive);
+  /* an entry may name its own opening picture (js/split.js) */
+  const f = x.pics.find((p) => (x.e.lead ? p.no === x.e.lead : !p.archive));
   x.lead = null;
-  if (f && !(x.ch.plate) && (!x.ch.shared || isPhoto(f))) x.lead = f;
-  x.blocks = x.ch.blocks.map((b, bi) => ({ b, bi })).filter(({ b, bi }) => {
+  if (f && !(x.ch.plate) && (x.e.lead || !x.ch.shared || isPhoto(f))) x.lead = f;
+  x.blocks = x.e.text ? x.e.text.map((b, i) => ({ b, bi: 1000 + i })) : x.ch.blocks.map((b, bi) => ({ b, bi })).filter(({ b, bi }) => {
     if (b.type === "figure" || b.type === "entry" || b.type === "archive") return false;
     return b.entry ? b.entry === x.id : !x.ch.shared || nearest(x.ch, bi) === x.id;
   });
@@ -212,7 +214,7 @@ ALL.forEach((x) => {
   x.eras = ERAS.filter((r) => x.spans.some((s) => {
     const a = s.a == null ? s.b : s.a, b = s.b == null ? (s.now ? 2026 : a) : s.b;
     return a <= r.to && b >= (r.id === "before-1800" ? 0 : r.from);
-  }) || B.back.timeline.events.some((t) => t.chapter === x.ch.id && !x.ch.shared && inEra(t.date, r)));
+  }) || B.back.timeline.events.some((t) => t.chapter === x.ch.id && !x.ch.shared && !x.e.text && inEra(t.date, r)));
 });
 function inEra(date, r) { const m = String(date).match(/\d{4}/); const y = m && +m[0]; return y && y <= r.to && (r.id === "before-1800" || y >= r.from); }
 const eraEvents = (r) => B.back.timeline.events.filter((t) => inEra(t.date, r));
@@ -224,6 +226,6 @@ function eraPics(r) {
 /* pages of the printed book */
 function entryAtPage(n) {
   let hit = null;
-  ALL.forEach((x) => { if (x.e.page <= n && x.ch.lastPage >= n && (!hit || x.e.page >= hit.e.page)) hit = x; });
+  ALL.forEach((x) => { if (!x.e.text && x.e.page <= n && x.ch.lastPage >= n && (!hit || x.e.page >= hit.e.page)) hit = x; });
   return hit;
 }

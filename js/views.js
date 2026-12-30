@@ -13,11 +13,14 @@ const big = (html) => html.replace(/ and /, " <br class='and'>and ");
 
 /* where a face sits in the frame when a picture is cropped for a card */
 const FOCUS = { "henry-clay-skaggs-and-ellen-robertson": "50% 40%", "the-glasses-of-rose-hill-and-glen-burnie": "50% 45%", "robert-thomson-smith-and-harriet-wright": "0% 30%",
-  "jay-hunter-and-sarah-mae-trent": "50% 50%", "john-wesley-hunter-and-anna-lee-shelton": "60% 50%", "joseph-beck-and-mathilde-neuman": "50% 50%", "kimberly-renee-glass-pittman": "50% 80%", "james-cannon-jimmy-gentry": "60% 50%" };
+  "jay-hunter-and-sarah-mae-trent": "50% 50%", "john-wesley-hunter-and-anna-lee-shelton": "60% 50%", "joseph-beck-and-mathilde-neuman": "50% 50%", "kimberly-renee-glass-pittman": "50% 80%", "james-cannon-jimmy-gentry": "60% 50%",
+  /* one face out of a yearbook page or a clipping (the pages js/split.js makes) */
+  "john-lyle-hamner": "100% 0;transform:scale(2.2);transform-origin:100% 4%", "robert-smith-hamner": "50% 100%;transform:scale(2.1);transform-origin:46% 98%",
+  "george-lyle-smith": "50% 50%;transform:scale(2.3);transform-origin:11% 9%", "asa-urbin-smith": "50% 0;transform:scale(5.5);transform-origin:46% 4%" };
 
 /* the face of a profile: its opening picture, or its number as the printed book opens it */
 function face(x, o = {}) {
-  if (x.lead && isPhoto(x.lead)) return `<span class="face">${img(first(x.lead), x.lead.html, { ...o, style: `object-position:${FOCUS[x.id] || "50% 22%"}` })}</span>`;
+  if (x.lead && (isPhoto(x.lead) || x.e.lead)) return `<span class="face">${img(first(x.lead), x.lead.html, { ...o, style: `object-position:${FOCUS[x.id] || "50% 22%"}` })}</span>`;
   return `<span class="face none" style="--c:${x.color}"><span>${plateNo(x)}</span></span>`;
 }
 const plateNo = (x) => {
@@ -56,7 +59,7 @@ function index() {
   B.back.index.letters.forEach((l) => l.names.forEach((n) => { const x = entryAtPage(+(String(n.pages).match(/\d+/) || [0])[0]); if (x) names["i" + fold(plain(n.html))] = { t: plain(n.html), x, sub: "Page " + String(n.pages).match(/\d+/)[0], idx: true }; }));
   return (IDX = {
     names: Object.values(names).map((n) => ({ ...n, f: fold(n.t) })),
-    entries: ALL.map((x) => ({ x, f: fold(plain(x.e.title) + " " + plain(x.e.subtitle || "")) })),
+    entries: ALL.map((x) => ({ x, f: fold(plain(x.e.title) + " " + plain(x.e.subtitle || "") + " " + (x.e.also || []).join(" ")) })),
     pics: Object.values(PIC).map((p) => ({ p, f: fold(plain(p.html)) })),
     text: ALL.flatMap((x) => x.blocks.filter(({ b }) => b.type === "p").map(({ b, bi }) => { const t = plain(b.html.replace(/<sup.*?<\/sup>/g, "")); return { x, bi, t, f: fold(t) }; }))
   });
@@ -66,7 +69,9 @@ function results(q) {
   const I = index(), words = f.split(/\s+/), has = (s) => words.every((w) => s.includes(w));
   const out = [];
   const ents = I.entries.filter((r) => has(r.f)).map((r) => r.x), seen = new Set(ents.map((x) => x.id));
-  const nm = I.names.filter((r) => has(r.f) && !seen.has(r.x.id)), nmu = [], ns = new Set();
+  /* a name the printed index filed under another page is left out when that person's own page is listed */
+  const own = new Set(ents.flatMap((x) => (x.e.also || []).map(fold)));
+  const nm = I.names.filter((r) => has(r.f) && !seen.has(r.x.id) && !own.has(r.f)), nmu = [], ns = new Set();
   nm.sort((a, b) => !!a.idx - !!b.idx).forEach((n) => { const k = n.x.id + (n.idx ? n.f : ""); if (!ns.has(k)) { ns.add(k); nmu.push(n); } });
   if (ents.length || nmu.length) out.push(sec("People", ents.map((x) => card(x, { cls: "row" })).concat(nmu.map((n) => `<a class="card row" href="${n.idx ? "#/page/" + n.sub.slice(5) : link(n.x)}" data-entry="${n.x.id}">${face(n.x)}<span class="who"><span class="name">${esc(n.t)}</span><span class="dates">in ${n.x.e.title}</span></span></a>`)), 6));
   const pl = Object.values(PL).filter((p) => has(fold(p.printed + " " + p.search.join(" "))));
@@ -234,7 +239,7 @@ function album(x, shown, arch, looseF, looseA, added) {
 }
 const next = (x) => { const a = ALL[x.i - 1], b = ALL[x.i + 1]; const y = b || ALL[0];
   return `<nav class="next" aria-label="Next in the book"><a href="${link(y)}" data-entry="${y.id}">${face(y)}<span><small>Next in the book</small><b>${y.e.title}</b></span></a><p class="guide">Pages ${x.e.page} to ${endPage(x)} of the printed book${a ? ` · <a href="${link(a)}">Previous: ${a.e.title}</a>` : ""}</p></nav>`; };
-const endPage = (x) => x.ch.shared ? Math.max(x.e.page, ...x.blocks.map(({ b }) => b.pageEnd || b.page)) : x.ch.lastPage;
+const endPage = (x) => x.ch.shared || x.e.text ? Math.max(x.e.page, ...x.blocks.map(({ b }) => b.pageEnd || b.page)) : x.ch.lastPage;
 
 /* ---------- places ---------- */
 /* label positions, in the map's own units: dx, dy, anchor */
