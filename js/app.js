@@ -140,6 +140,7 @@ function wire() {
   }
   $$(".lifemap[data-on]", main).forEach((m) => m.dataset.on.split(" ").forEach((id) => { const n = $(`[data-place="${id}"]`, m); if (n) { n.classList.add("on"); n.parentNode.append(n); } }));
   wireAtlas(main);
+  wireLiving(main);
   $$(".mini[data-on]", main).forEach((m) => { const n = $(`[data-place="${m.dataset.on}"]`, m); if (n) { n.classList.add("on"); n.parentNode.append(n); } });
 }
 

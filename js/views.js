@@ -21,13 +21,12 @@ function face(x, o = {}) {
   return `<span class="face none" style="--c:${x.color}"><span>${plateNo(x)}</span></span>`;
 }
 const plateNo = (x) => {
-  if (x.ch.plate && x.ch.plate.number) return x.ch.plate.number.split(" · ").map((n) => `<i>${n}</i>`).join("");
-  if (x.nos.length) return x.nos.slice(0, 2).map((n) => `<i>${n}</i>`).join("");
+  if (x.people.length) return x.people.slice(0, 2).map((p) => `<i>${(p.shortName || p.name).split(" ").map((w) => (w.match(/^\p{L}/u) || [""])[0]).join("")}</i>`).join("");
   return `<em>${x.e.dates || ""}</em>`;
 };
 const card = (x, o = {}) => `<a class="card ${o.cls || ""}" href="${link(x)}" data-entry="${x.id}">${face(x, o)}
   <span class="who"><span class="name">${x.e.title}</span>${x.e.dates ? `<span class="dates">${x.e.dates}</span>` : ""}${o.rel && !x.nos.length && x.e.kicker ? `<span class="rel">${relText(x)}</span>` : ""}</span></a>`;
-const relText = (x) => { const r = x.role.toLowerCase().replace(/\bnos?\. /g, "").replace(/^harriet/, "Harriet").replace(/^william/, "William").replace(/'/g, "’"); return r[0].toUpperCase() + r.slice(1); };
+const relText = (x) => x.role.replace(/'/g, "’");
 
 const foot = () => `<footer class="foot"><a href="#/book/index">Index of Names</a></footer>`;
 
@@ -53,7 +52,7 @@ let IDX = null;
 function index() {
   if (IDX) return IDX;
   const names = {};
-  Object.values(B.persons).forEach((p) => { if (E[p.entry]) names[fold(p.name) + p.entry] = { t: p.name, x: E[p.entry], sub: p.no != null ? "No. " + p.id : "" }; });
+  Object.values(B.persons).forEach((p) => { if (E[p.entry]) names[fold(p.name) + p.entry] = { t: p.name, x: E[p.entry], sub: "" }; });
   B.back.index.letters.forEach((l) => l.names.forEach((n) => { const x = entryAtPage(+(String(n.pages).match(/\d+/) || [0])[0]); if (x) names["i" + fold(plain(n.html))] = { t: plain(n.html), x, sub: "Page " + String(n.pages).match(/\d+/)[0], idx: true }; }));
   return (IDX = {
     names: Object.values(names).map((n) => ({ ...n, f: fold(n.t) })),
@@ -121,8 +120,7 @@ function names() {
   });
   const count = {}; Object.values(by).flat().forEach((p) => (count[p.name] = (count[p.name] || 0) + 1));   /* the same name twice: use the title of the page */
   return { title: "A to Z", html: `<div class="wrap"><h1 class="page">People</h1>${tabs("names")}
-    <div class="az">${Object.keys(by).sort((a, b) => a.localeCompare(b)).map((s) => `<section><h2>${esc(s)}</h2>${by[s].sort((a, b) => a.name.localeCompare(b.name)).map((p) => `<a href="${link(E[p.entry])}">${count[p.name] > 1 ? E[p.entry].e.title : esc(p.name)}${/^\d+$/.test(p.id) || /^1[abc]$/.test(p.id) ? ` <small>${p.id}</small>` : ""}</a>`).join("")}</section>`).join("")}</div>
-    <p class="guide">The number is the person’s number in the book. For everyone else the book names, see its <a href="#/book/index">index</a>.</p></div>${foot()}` };
+    <div class="az">${Object.keys(by).sort((a, b) => a.localeCompare(b)).map((s) => `<section><h2>${esc(s)}</h2>${by[s].sort((a, b) => a.name.localeCompare(b.name)).map((p) => `<a href="${link(E[p.entry])}">${count[p.name] > 1 ? E[p.entry].e.title : esc(p.name)}</a>`).join("")}</section>`).join("")}</div></div>${foot()}` };
 }
 
 /* ---------- profile ---------- */
@@ -300,30 +298,22 @@ function years() {
     return `<a class="era" href="#/years/${r.id}"><span class="pic">${img(first(p), p.html, { eager: true, style: `object-position:${{ 1800: "50% 8%", 1850: "50% 45%", 1900: "28% 60%", 1950: "80% 40%" }[r.id] || "50% 0"}` })}</span><span class="txt"><span class="word">${r.name}</span><span class="sub">${r.line}</span></span></a>`; }).join("")}</div></div>${foot()}` };
 }
 function era(r) {
-  const ev = eraEvents(r), xs = ALL.filter((x) => x.eras.includes(r)), pics = eraPics(r), ph = pics.filter(isPhoto), pa = pics.filter((p) => !isPhoto(p)), i = ERAS.indexOf(r);
-  const a0 = r.from, b0 = r.to, pc = (y) => ((Math.max(a0, Math.min(b0, y)) - a0) / (b0 - a0)) * 100;
-  const step = r.id === "before-1800" ? 20 : 10, ticks = []; for (let y = Math.ceil(a0 / step) * step; y <= b0; y += step) ticks.push(y);
-  const bar = (x, s) => { const a = s.a == null ? s.b - 12 : s.a, b = s.b == null ? (s.now ? 2026 : s.a + 25) : s.b; if (b < a0 || a > b0) return "";
-    return `<i class="${s.b == null && !s.now ? "fade" : ""}${s.a == null ? " fadein" : ""}${a < a0 ? " from" : ""}${b > b0 || s.now ? " to" : ""}" style="left:${pc(a).toFixed(2)}%;width:${Math.max(0.6, pc(b) - pc(a)).toFixed(2)}%"></i>`; };
-  const start = (x) => Math.min(...x.spans.map((s) => s.a ?? s.b), 9999);
-  const groups = B.parts.map((P) => [P, xs.filter((x) => x.part === P.id).sort((p, q) => start(p) - start(q))]).filter((g) => g[1].length);
+  const ev = eraEvents(r), pics = eraPics(r), ph = pics.filter(isPhoto), pa = pics.filter((p) => !isPhoto(p)), i = ERAS.indexOf(r);
   return { title: r.name, cls: "at-era", html: `<div class="wrap">
     <header class="erahead"><p class="role"><a href="#/years">Years</a></p><h1 tabindex="-1">${r.name}</h1><p class="guide">${r.line}</p>
       <nav class="eranav" aria-label="Other years">${ERAS.map((q) => `<a href="#/years/${q.id}"${q === r ? ' aria-current="page"' : ""}>${q.name}</a>`).join("")}</nav></header>
     <section class="events"><h2 class="sec">What happened</h2><ol>${ev.map((t) => { const x = t.chapter ? CH[t.chapter] && E[CH[t.chapter].entries[0].id] : t.no != null ? (t.no === 1 ? entryOfPerson("1b") : entryOfPerson(t.no)) : null;
       const in_ = `<span class="d">${t.date}</span><span class="t">${t.html}</span>`; return `<li style="--c:${PART[t.part] ? PART[t.part].color : "#1d1a16"}">${x ? `<a href="${link(x)}">${in_}</a>` : `<span>${in_}</span>`}</li>`; }).join("")}</ol></section>
-    <section class="lives"><h2 class="sec">Who was living</h2>
-      <div class="axis" aria-hidden="true">${ticks.map((y) => `<span style="left:${pc(y).toFixed(2)}%">${y}</span>`).join("")}</div>
-      ${groups.map(([P, l]) => `<div class="lgroup" style="--c:${P.color}"><h3>${P.title}</h3>${l.map((x) => `<a href="${link(x)}"><span class="name">${x.e.title}</span><span class="track">${x.spans.map((s) => `<span>${bar(x, s)}</span>`).join("")}</span></a>`).join("")}</div>`).join("")}</section>
+    ${livingSection(r)}
     ${pics.length ? `<section class="album">${ph.length ? `<h2>Photographs</h2>${ph.length > 26 ? grid(ph.slice(0, 24), "photos") + `<details class="more"><summary>${ph.length - 24} more</summary>${grid(ph.slice(24), "photos")}</details>` : grid(ph, "photos")}` : ""}${folded("Clippings and documents", pa)}</section>` : ""}
-    <p class="guide note">Bars follow the years printed with each name; a fading end means the book gives no date. Pictures are placed by the date in the caption.</p>
+    <p class="guide note">Ages are reckoned from the years the book gives. A faded name had died by the year shown. Pictures are placed by the date in the caption.</p>
     <nav class="eranext">${ERAS[i - 1] ? `<a href="#/years/${ERAS[i - 1].id}"><small>Earlier</small>${ERAS[i - 1].name}</a>` : "<span></span>"}${ERAS[i + 1] ? `<a href="#/years/${ERAS[i + 1].id}"><small>Later</small>${ERAS[i + 1].name}</a>` : ""}</nav>
   </div>${foot()}` };
 }
 
-/* ---------- the index of names: every name in the book, with its pages ---------- */
+/* ---------- the index of names: everyone named anywhere, with the lives that name them (data/names.js) ---------- */
 function book() {
-  const K = B.back;
-  const pages = (l) => String(l || "").split(", ").filter(Boolean).map((p) => { const m = String(p).match(/\d+/); return m ? `<a href="#/page/${m[0]}">${p}</a>` : p; }).join(", ");
-  return { title: "Index of Names", html: `<div class="wrap bookpage"><h1 class="page">Index of Names</h1><div class="idx">${K.index.letters.map((l) => `<section><h3>${l.letter}</h3>${l.names.map((n) => `<p>${n.html} <span class="p">${pages(n.pages)}</span></p>`).join("")}</section>`).join("")}</div></div>` };
+  const L = {};
+  (window.NAMES || []).forEach(([name, ids]) => { const k = fold(name)[0].toUpperCase(); (L[k] = L[k] || []).push([name, ids.filter((i) => E[i])]); });
+  return { title: "Index of Names", html: `<div class="wrap bookpage"><h1 class="page">Index of Names</h1><div class="idx">${Object.keys(L).sort().map((k) => `<section><h3>${k}</h3>${L[k].map(([name, ids]) => `<p>${ids.length ? `<a class="who" href="${link(E[ids[0]])}">${esc(name)}</a>` : esc(name)} <span class="p">${ids.map((i) => `<a href="${link(E[i])}">${E[i].e.title}</a>`).join("; ")}</span></p>`).join("")}</section>`).join("")}</div></div>` };
 }

@@ -135,7 +135,7 @@ function youPage(key) {
   const text = self ? index().text.filter((t) => has(t.t)).slice(0, 8) : [];
   const own = self && !me.virtual && E[me.entry];
   const further = []; for (let n = 4; n <= deepest; n++) if (gen(n).length) further.push(`<div class="ygen"><h3>${genName(n)}</h3><ul>${gen(n).map((f) => `<li>${pageLink(f.id)} <span>${esc(when(PERSON(f.id)))}</span></li>`).join("")}</ul></div>`);
-  const groups = new Map(); wide.sort((a, b) => a.r.a + a.r.b - b.r.a - b.r.b || a.r.b - b.r.b).forEach((f) => { const k = f.r.text.replace(/your /, ""); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(f.id); });
+  const groups = new Map(); wide.sort((a, b) => a.r.a + a.r.b - b.r.a - b.r.b || a.r.b - b.r.b).forEach((f) => { const k = f.r.text.replace(/your /, "").replace(/(aunt or uncle|uncle|aunt)$/, "aunts and uncles").replace(/(niece or nephew|nephew|niece)$/, "nieces and nephews").replace(/cousin(?=$|,)/, "cousins"); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(f.id); });
   return { title: "Your family", html: `<div class="wrap youpage"><p class="role">Your family</p><h1 class="page">${who}</h1>
     <p class="ylead">${lead}</p>
     <p class="rel-me">${own ? `<a href="${link(own)}">Read your own page</a> · ` : ""}<a href="#/me">Not you?</a></p>

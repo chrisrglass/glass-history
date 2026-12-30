@@ -14,6 +14,20 @@ const PART = Object.fromEntries(B.parts.map((p) => [p.id, p]));
 const CH = Object.fromEntries(B.chapters.map((c) => [c.id, c]));
 const LINES = ["glass", "hunter", "hamner", "dittmar"];
 
+/* the website leaves out the book's ancestor numbers; lodge and licence numbers, and keys within a picture, stay */
+(() => {
+  const who = (n) => (B.persons[n] || {}).shortName || (B.persons[n] || {}).name || "";
+  const kicker = (k) => { const [head, ...rest] = k.split(" · "), of = head.match(/^(.*?) OF NOS? (\d+[abc]?)(?: AND (\d+))?$/i) || head.replace(/\./g, "").match(/^(.*?) OF NOS? (\d+[abc]?)(?: AND (\d+))?$/i);
+    const low = (t) => (t ? t[0] + t.slice(1).toLowerCase() : "").replace(/\b(harriet|william)\b/g, (n) => n[0].toUpperCase() + n.slice(1));
+    const role = of ? low(of[1]) + " of " + [of[2], of[3]].filter(Boolean).map(who).join(" and ") : /^NOS?\. /.test(head) ? "" : low(head);
+    return [role, ...rest].join(" · "); };
+  const text = (s) => s.replace(/<a class="pno"[^>]*>(\d+[abc]?)<\/a>/g, "$1").replace(/<span class="nb">(\d+[abc]?[).,;]*(?:<sup[^>]*>.*?<\/sup>)?)<\/span>/g, "$1").replace(/, no\. \d+[abc]?, /g, " ").replace(/\s?\((?:see |her father is )?nos?\. \d+[abc]?(?: and \d+[abc]?)?\)/g, "").replace(/\(nos?\. \d+[abc]?; /g, "(")
+    .replace(/, no\. \d+[abc]?(?=\))/g, "").replace(/\s?Printed with nos\. \d+ and \d+\./g, "").replace(/^No\. \d+\. /, "").replace(/^No\. \d+, w/, "W")
+    .replace(/, is no\. \d+\./g, ".").replace(/, printed with nos\. \d+ and \d+ and nos\. \d+ and \d+/g, "");
+  const walk = (o) => { for (const k in o) { const v = o[k]; if (typeof v === "string") o[k] = k === "kicker" ? kicker(v) : text(v); else if (v && typeof v === "object") walk(v); } };
+  [B.chapters, B.parts, B.front.contents].forEach(walk);
+})();
+
 /* ---------- entries: one profile each ---------- */
 const E = {}, ALL = [];
 B.chapters.forEach((ch) => ch.entries.forEach((e, k) => {
