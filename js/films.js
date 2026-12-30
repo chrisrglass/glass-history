@@ -32,15 +32,35 @@ const player = (f) => `<div class="screen"><video playsinline preload="none" wid
 const filmCall = (list) => !list.length ? "" : `<p><a class="watch" href="#films"><span class="tri" aria-hidden="true"></span>${list.length > 1 ? "Watch the films" : "Watch the film"}</a></p>`;
 const filmBand = (list) => !list.length ? "" : `<section class="feature${list.length > 1 ? " two" : ""}" id="films" aria-label="Films">${list.map((f) =>
   `<figure>${player(f)}<figcaption><p class="kick">Film · ${f.time}</p><h2>${f.title}</h2><p>${f.lede}</p><a class="invite" href="#/films">See all the films</a></figcaption></figure>`).join("")}</section>`;
+/* the Films page leads with the stories most likely to stop a visitor, each with a one-line hook */
+const HOOKS = [
+  ["ill-be-right-up-there", "Two Black golfers, a segregated course, and a call to the mayor."],
+  ["going-with-whom", "Two houses on Rosedale, and no word on how it started."],
+  ["marriage-announced", "Five months at work with a secret."],
+  ["eight-years-old", "A dynamite cap went off in his hand."],
+  ["curved-end-of-a-cane", "She pretended to be asleep. She married him anyway."],
+  ["iceman", "His yearbook ambition: iceman at the North Pole."],
+  ["drink-on-texas", "Austin sent water to New York. Then it rained."],
+  ["kind-people", "A letter about two women whose names he never knew."],
+  ["the-papers-exaggerate-so", "Home from a hurricane: “you know the papers exaggerate so.”"],
+  ["you-need-not-stop", "A schoolbook told children to skip Fort Worth."],
+  ["her-hands", "Her hands still carry one terrible day."],
+  ["three-days-a-year", "A sister’s offer, and the days she would wait for an answer."]
+];
 function filmsPage() {
-  return { title: "Films", html: `<div class="wrap cinema">
-    <header><h1 class="page">Films</h1><p>Twelve short stories from the family’s papers and photographs, 1849 to 1981. Each runs under three minutes.</p></header>
-    <ol>${REELS.map((f, i) => { const x = E[f.page];
-      return `<li class="${i === 0 || i === 5 ? "lead-film" : ""}" style="--c:${x ? x.color : "var(--ink)"}">${player(f)}
-        <div class="words"><p class="kick"><b>${String(i + 1).padStart(2, "0")}</b><span>${f.years}</span><span>${f.time}</span></p>
-        <h2>${f.title}</h2><p>${f.lede}</p>${x ? `<a class="invite" href="${link(x)}">${f.invite} <span aria-hidden="true">→</span></a>` : ""}</div></li>`; }).join("")}</ol>
+  return { title: "Films", html: `<div class="wrap filmlist"><h1 class="page">Films</h1>
+    <ol>${HOOKS.map(([file, hook]) => { const f = REELS.find((r) => r.file === file), x = E[f.page];
+      return `<li style="--c:${x ? x.color : "var(--ink)"}"><div class="screen shot"><img src="video/thumbs/${file}.jpg" width="480" height="640" loading="lazy" alt=""><button data-reel="${file}" aria-label="Play: ${esc(f.title)}"><span class="tri" aria-hidden="true"></span></button><span class="len">${f.time}</span></div>
+        <div class="words"><h2>${f.title}</h2><p>${hook}</p><p class="dates">${f.years} · Film, ${f.time}</p>${x ? `<a class="invite" href="${link(x)}">${f.invite} <span aria-hidden="true">→</span></a>` : ""}</div></li>`; }).join("")}</ol>
   </div>${foot()}` };
 }
+/* on the Films page the portrait gives way to the wide player, in its own row */
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-reel]"); if (!b) return;
+  const li = b.closest("li"); li.classList.add("on");
+  b.parentElement.outerHTML = player(REELS.find((f) => f.file === b.dataset.reel));
+  $("[data-play]", li).click();
+});
 /* the picture stays clean until it is asked to play; then the usual controls appear */
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-play]"); if (!b) return;
