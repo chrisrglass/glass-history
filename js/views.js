@@ -273,7 +273,6 @@ function placesPage() {
   return { title: "Places", html: `<div class="wrap places"><h1 class="page">Places</h1>
     <section class="mapped one"><div class="mapbox">${atlas()}</div><div class="plist">
       ${group("In Texas", P.filter((p) => p.inset))}${group("On the way", P.filter((p) => !p.inset && !p.origin))}</div></section>
-    <p class="guide">Redrawn from the book’s map, <button class="inline" data-pic="book:map">The roads to Texas</button>. ${esc(B.front.map.labels[B.front.map.labels.length - 1])}</p>
   </div>${foot()}` };
 }
 function place(p) {
