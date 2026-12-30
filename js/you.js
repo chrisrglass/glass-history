@@ -13,6 +13,10 @@ function registry() {
   Object.values(B.persons).forEach((p) => { if (E[p.entry] && !/^Unknown|Glasses|^Lyle, |^Robert, Lyle| and /.test(p.name))
     add({ key: String(p.id), name: p.name, x: E[p.entry], note: p.dates || "", gen: p.generation ?? 9 }, (p.shortName || "") + " " + (ALIAS[p.id] || "")); });
   Object.values(EXTRA).forEach((p) => add({ key: p.id, name: p.name, x: E[p.entry], note: p.note, gen: p.generation ?? 9 }));
+  MARRIED.forEach(([name, ref, also]) => {
+    const spouse = PERSON(ref) || Object.values(EXTRA).find((p) => p.name === ref); if (!spouse) return;
+    add({ key: "m-" + nameKey(name).replace(/ /g, "-"), name, x: E[spouse.entry], note: "married " + spouse.name, gen: spouse.generation ?? 1, named: true, spouse: String(spouse.id), pages: [] }, also || "");
+  });
   B.back.index.letters.forEach((l) => l.names.forEach((n, i) => {
     const t = plain(n.html), m = t.match(/^([^,]+), ([^(;]+)(.*)$/), name = (m ? `${m[2].trim()} ${m[1].trim()} ${m[3].trim()}` : t).trim();
     const pages = String(n.pages).match(/\d+/g) || [], x = entryAtPage(+(pages[0] || 0));
@@ -31,7 +35,7 @@ const SHORT = { jack: ["jackson", "john"], abby: ["abigail"], liz: ["elizabeth"]
 /* every word typed must begin some word of the name */
 function matches(q) {
   const words = nameKey(q).split(" ").filter(Boolean); if (nameKey(q).length < 2) return [];
-  const score = (r) => words.reduce((s, w) => s + (r.tokens.includes(w) ? 2 : 1), 0) + (r.tokens[0].startsWith(words[0]) ? 2 : 0) - (r.named ? 3 : 0);
+  const score = (r) => words.reduce((s, w) => s + (r.tokens.includes(w) ? 2 : 1), 0) + (r.tokens[0].startsWith(words[0]) ? 2 : 0) - (r.named && !r.spouse ? 3 : 0);
   const fits = (r, w) => r.tokens.some((t) => t.startsWith(w) || (SHORT[w] || []).includes(t));
   const found = registry().filter((r) => words.every((w) => fits(r, w))).sort((a, b) => score(b) - score(a) || a.gen - b.gen || a.name.localeCompare(b.name));
   const s = found.length ? null : spoken(q);
@@ -85,8 +89,28 @@ function namedPage(r) {
     ${block("In pictures and papers", r.pics && r.pics.length ? grid(dedupe(r.pics.filter((p) => p.groups.length)).slice(0, 12), "photos") : "")}</div>` };
 }
 
+/* someone who married in: their spouse, their children and their spouse's family */
+function marriedPage(r) {
+  const id = r.spouse, sp = PERSON(id), first = sp.shortName || sp.name.split(" ")[0], me = { id, d: 0 }, up = mine(me);
+  const kin = Object.keys(B.persons).concat(Object.keys(EXTRA)).filter((k) => k !== id && PERSON(k) && E[PERSON(k).entry]).map((k) => ({ id: k, r: blood(me, k, up) })).filter((f) => f.r);
+  const of = (a, b) => kin.filter((f) => f.r.a === a && f.r.b === b).map((f) => ({ id: f.id, r: { text: f.r.text.replace(/^your/, first + "’s") } }));
+  const kids = of(0, 1).map((f) => ({ id: f.id, r: { text: f.r.text.replace(first + "’s", "your") } }));
+  const w = nameKey(r.name).split(" "), forms = [w.join(" "), w[0] + " " + w[w.length - 1]], has = (s) => forms.some((f) => (" " + nameKey(s) + " ").includes(" " + f + " "));
+  const pics = dedupe(Object.values(PIC).filter((p) => p.groups.length && has(plain(p.html))));
+  return { title: "Your family", html: `<div class="wrap youpage"><p class="role">Your family</p><h1 class="page">${esc(r.name)}</h1>
+    <p class="ylead">You married into the Glass family: ${pageLink(id)}.</p>
+    <p class="rel-me"><a href="#/me">Not you?</a></p>
+    ${block("Your " + ({ f: "wife", m: "husband" }[sex(sp)] || "marriage"), cards([{ id, r: { text: { f: "your wife", m: "your husband" }[sex(sp)] || "married to" } }]))}
+    ${block("Your children", kids.length ? cards(kids) : "")}
+    ${block(first + "’s parents", of(1, 0).length ? cards(of(1, 0), { sub: true }) : "")}
+    ${block(first + "’s grandparents", of(2, 0).length ? cards(of(2, 0), { sub: true }) : "")}
+    ${block(first + "’s great-grandparents", of(3, 0).length ? cards(of(3, 0), { sub: true }) : "")}
+    ${block("Pictures that name you", pics.length ? grid(pics.slice(0, 12), "photos") : "")}
+  </div>${foot()}` };
+}
+
 function youPage(key) {
-  if (key) { const r = record(key); if (r && r.named) return namedPage(r); }
+  if (key) { const r = record(key); if (r && r.named) return r.spouse ? marriedPage(r) : namedPage(r); }
   if (!ME) return mePage();
   const me = PERSON(ME.id), self = ME.d === 0, up = mine(ME), start = String(ME.id);
   const all = Object.keys(B.persons).concat(Object.keys(EXTRA)).filter((id) => { const p = PERSON(id); return E[p.entry] && !/^Unknown|Glasses|^Lyle, |^Robert, Lyle/.test(p.name) && !(self && id === start); })

@@ -1,6 +1,12 @@
 /* Relatives the book names only inside its family passages, so that each can be found by name.
    "parent | child | child": the parent is an ancestor number or a name above. + son, - daughter. Facts as the book gives them. */
 "use strict";
+/* people who married in: "name | whom they married | other names to find them by" */
+const MARRIED = [
+  ["Todd Powell Primm", "1a"], ["Alison Marie Jordahl", "1b", "Glass"], ["Travis Austin Pittman", "1c"],
+  ["Augus Gu", "Joshua Bryan Austin Primm", "Primm"], ["Carlos Llanos", "Clarissa Faye Grace Primm"], ["Michael Reid", "Abigail Alma Joy Primm"],
+  ["John Rustin McAdams", "Linda Louise “Penny” Glass"], ["Gwendolyn Doering", "Horace Monroe Glass", "Glass"],
+];
 const KINFOLK = `
 4 | Linda Louise “Penny” Glass - born 1948
 8 | Jewel Agnes “Judy” Glass - 1912-1995 | Horace Monroe Glass + 1916-1978 | Willie Ruby Glass - 1918-1919
