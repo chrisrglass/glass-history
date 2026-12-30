@@ -133,8 +133,22 @@ const text = [first,
 ].filter(Boolean);
 text.push({ type: "p", html: "Russell and Mary’s daughter, Mary Margaret, married Wayne Loep in July 1961. Her cousin Dorothy Hamner was maid of honor, in pink silk organza.", page: 688, entry: id, refs: [] });
 ch.entries.push({ id, nos: [], contentsNo: "", contentsName: couple, title: couple, kicker: "MARY, DAUGHTER OF NOS. 14 AND 15 · 1913–1958 and 1912–2002", dates: "1913–1958 and 1912–2002", subtitle: "Worked for federal and Texas agencies", page: 688, lead: 26, pics: [9, 19, 25, 26, 33, 34, 36, 37, 38, 39, 40], text });
-const wed = (B.chapters.find((c) => c.id === "coleman-glass-and-dorothy-hamner")?.figures || []).find((f) => f.groups.some((g) => g.images.includes("coleman-glass-and-dorothy-hamner-08")));
-if (wed) ch.entries[ch.entries.length - 1].pics.push(wed.no);
+/* the 1961 wedding clipping moves here from Coleman and Dorothy’s page, under a number this chapter has free */
+const from = B.chapters.find((c) => c.id === "coleman-glass-and-dorothy-hamner");
+const wed = from?.figures.find((f) => f.groups.some((g) => g.images.includes("coleman-glass-and-dorothy-hamner-08")));
+if (wed) {
+  const no = 1 + Math.max(0, ...ch.figures.map((f) => f.no), ...ch.blocks.filter((b) => b.type === "archive").flatMap((b) => b.items.map((i) => i.no)));
+  from.figures = from.figures.filter((f) => f !== wed);
+  from.blocks = from.blocks.filter((b) => !(b.type === "figure" && b.no === wed.no));
+  from.blocks.forEach((b) => {
+    if (b.html) b.html = b.html.replace(`<sup class="ref" data-refs="${wed.no}">${wed.no}</sup>`, "");
+    if (b.refs) b.refs = b.refs.filter((n) => n !== wed.no);
+  });
+  ch.figures.push({ ...wed, no, entry: id, who: [id] });
+  ch.entries[ch.entries.length - 1].pics.push(no);
+  const p = text[text.length - 1];
+  p.html += `<sup class="ref" data-refs="${no}">${no}</sup>`; p.refs = [no];
+}
 B.persons[id] = { ...B.persons["7"], id, no: null, name: "Mary Dittmar", shortName: "Mary Dittmar", dates: "1912-2002", entry: id, chapter: cid, spouse: null, children: [], siblings: ["7"], relation: "Daughter of 14 and 15" };
 B.persons["7"].siblings = [...B.persons["7"].siblings, id];
 ["14", "15"].forEach((p) => (B.persons[p].children = [id, ...B.persons[p].children]));
