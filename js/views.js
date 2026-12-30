@@ -242,7 +242,7 @@ const endPage = (x) => x.ch.shared ? Math.max(x.e.page, ...x.blocks.map(({ b }) 
 /* label positions, in the map's own units: dx, dy, anchor */
 const LAB = { boston: [-14, 6, "end"], "opequon-creek": [-14, -4, "end"], "stafford-county": [14, 0], scottsville: [18, 10], "amherst-county": [18, 27], "caswell-county": [14, 9], "mount-sterling": [12, -10],
   "warren-county": [14, 6], "henry-county": [-14, 6, "end"], franklin: [14, 9], pulaski: [14, 12], "chambers-county": [14, 9], mississippi: [0, 32, "middle"], missouri: [0, -16, "middle"],
-  "coleman-county": [-4, -14, "middle"], midlothian: [0, -12, "middle"], "delta-county": [0, -12, "middle"], nacogdoches: [10, -13, "end"], huntsville: [11, 6], galveston: [-8, 21, "end"], bastrop: [10, 7], "caldwell-county": [10, 14], seguin: [-9, 9, "end"], austin: [-13, -5, "end"] };
+  "coleman-county": [-4, -14, "middle"], midlothian: [0, -12, "middle"], "delta-county": [0, -12, "middle"], nacogdoches: [10, -13, "end"], huntsville: [11, 6], galveston: [-8, 21, "end"], bastrop: [10, 7], "caldwell-county": [10, 14], seguin: [-9, 9, "end"], manor: [8, -6], austin: [-13, -5, "end"] };
 let MAPS = null;
 function maps() {
   if (MAPS) return MAPS;
@@ -254,6 +254,7 @@ function maps() {
   const pair = (ds, ts, list) => list.forEach((p) => { const t = ts.find((q) => q.t === p.label); if (!t) return; let b = null, bd = 1e9; ds.forEach((d) => { const w = Math.hypot(d.x - t.x, (d.y - t.y) * 1.2); if (w < bd) { bd = w; b = d; } }); at[p.id] = b; });
   const P = Object.values(PL);
   pair(dots(inset), texts(inset), P.filter((p) => p.inset));
+  P.filter((p) => p.xy).forEach((p) => (at[p.id] = { x: p.xy[0], y: p.xy[1], open: false }));
   const outer = doc.cloneNode(true); [...outer.children].find((n) => n.tagName === "g" && n.textContent.includes("Coleman County")).remove();
   const od = dots(outer).filter((d) => d.x > 300);
   Object.assign(at, { boston: 0, "opequon-creek": 0 });
