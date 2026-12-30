@@ -109,6 +109,18 @@ SPLITS.forEach((s) => {
   };
 });
 
+/* the three children's pages name their husband or wife in the title, as Taylor's does */
+[["christopher-ray-glass", "Alison Marie Jordahl"], ["elizabeth-kay-glass-primm", "Todd Powell Primm"], ["kimberly-renee-glass-pittman", "Travis Austin Pittman"]].forEach(([id, spouse]) => {
+  const c = B.chapters.find((x) => x.id === id);
+  if (!c) return console.warn("split: no chapter " + id);
+  c.entries.filter((e) => e.id === id).forEach((e) => {
+    const old = e.title, name = old + " and " + spouse;
+    e.title = e.contentsName = name;
+    (window.PLACES || []).forEach((p) => (p.chapters = p.chapters.map(([t, pg]) => (t === old ? [name, pg] : [t, pg]))));
+    if (window.OFFMAP) window.OFFMAP = window.OFFMAP.map(([t, pg]) => (t === old ? [name, pg] : [t, pg]));
+  });
+});
+
 /* Taylor Glass’s page names his wife in its title and his brothers and sisters in its text; Horace and Jewel get
    pages of their own, made from what the site already says of them. */
 (() => {

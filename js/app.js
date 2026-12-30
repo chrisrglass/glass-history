@@ -19,6 +19,7 @@ function screen(base) {
   if (a === "place") return PL[b] ? place(PL[b]) : placesPage();
   if (a === "years") return ERA[b] ? era(ERA[b]) : years();
   if (a === "search") return search(b);
+  if (a === "films") return filmsPage();
   if (a === "me") return mePage();
   if (a === "you") return youPage(b);
   if (a === "book") return book();

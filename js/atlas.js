@@ -16,8 +16,11 @@ function atlas(only) {
   const marks = P.filter((p) => !p.origin && at(p) && (!only || only.has(p.id))).map((p) => { const d = at(p), a = p.id === "austin", c = M.at[p.id].open ? "#fff" : a ? "#1d1a16" : p.color;
     return `<a href="#/place/${p.id}" class="mark${p.inset ? " in-tx" : ""}" data-place="${p.id}" data-x="${d.x}" data-y="${d.y}" aria-label="${esc(p.name)}"><circle class="hit" r="13"/><circle class="dot" r="${a ? 6.5 : 4.5}" fill="${c}" stroke="${a ? c : p.color}"/><text>${esc(p.name)}</text></a>`; }).join("");
   return `<div class="atlas"${only ? " data-own" : ""}><div class="zoom"><button data-view="all">Everywhere</button><button data-view="tx">Texas</button><span><button data-zoom="0.6667" aria-label="Zoom in">+</button><button data-zoom="1.5" aria-label="Zoom out">−</button></span></div>
-    <svg class="map all" role="group" aria-label="Map of the places in the family’s records">${inner(M.usa, "path.land")}${only ? "" : `${outer}<g transform="${TX.css}">${inner(M.texas, "path.route")}</g>`}${marks}</svg></div>`;
+    ${only ? "" : legend()}<svg class="map all" role="group" aria-label="Map of the places in the family’s records">${inner(M.usa, "path.land")}${only ? "" : `${outer}<g transform="${TX.css}">${inner(M.texas, "path.route")}</g>`}${marks}</svg></div>`;
 }
+
+/* the roads are drawn in the color of the family line that took them */
+const legend = () => `<ul class="legend" aria-label="Color of each family’s path">${LINES.map((l) => `<li style="--c:${PART[l].color}">${PART[l].title.replace(/^The | line$/g, "")}</li>`).join("")}</ul>`;
 
 function wireAtlas(root) {
   const box = root.querySelector(".atlas"); if (!box) return;

@@ -38,6 +38,7 @@ function home() {
   const door = (href, word, key, pos, more = "") => { const p = PIC[key]; return `<a class="door" href="${href}"><span class="pic">${img(first(p), p.html, { eager: true, style: `object-position:${pos};${more}` })}</span><span class="word">${word}</span></a>`; };
   return { cls: "at-home", title: "", html: `
   <div class="front">
+    <a class="watch" href="#/films"><span class="tri" aria-hidden="true"></span>Watch Films</a>
     <h1>The Glass Family</h1>
     ${searchBox()}
     <div class="doors" data-when-idle>
@@ -150,7 +151,9 @@ function profile(x) {
   const inShared = x.ch.shared ? x.ch.entries.map((e) => e.title) : [];
   const nav = [];
   if (kinHtml) nav.push(`<a href="#family">Family</a>`); nav.push(`<a href="#story">Life</a>`);
-  if (FILMS[x.id]) nav.push(`<a href="#films">Films <small>${FILMS[x.id].length}</small></a>`);
+  const reels = reelsOf(x.id);
+  if (reels.length) nav.push(`<a href="#films">Films <small>${reels.length}</small></a>`);
+  if (FILMS[x.id]) nav.push(`<a href="#footage">Footage <small>${FILMS[x.id].length}</small></a>`);
   if (nImg + nArch) nav.push(`<a href="#album">${nImg ? "Pictures" : "Archive"} <small>${nImg + nArch}</small></a>`);
   return { title: plain(x.e.title), cls: "at-profile", html: `<article class="profile" data-entry="${x.id}" style="--c:${x.color}">
     <header class="opening ${L ? (ar > 1.15 ? "wide" : "tall") : "plate"}${L && !isPhoto(L) ? " paper" : ""}">
@@ -161,10 +164,12 @@ function profile(x) {
         ${rest ? `<p class="when">${rest}</p>` : ""}
         ${role ? `<p class="no">${role}</p>` : ""}
         ${x.e.subtitle ? `<p class="sub">${x.e.subtitle}</p>` : ""}
+        ${filmCall(reels)}
         ${kinLine(x)}
         <nav class="within" aria-label="On this page">${nav.join("")}</nav>
       </div>
     </header>
+    ${filmBand(reels)}
     ${kinHtml ? `<section class="kin" id="family">${kinHtml}</section>` : `<span id="family"></span>`}
     ${x.places.length || x.eras.length ? `<section class="ties">${x.places.length ? `<div><h2>Places</h2><p>${x.places.map((p) => `<a href="#/place/${p.id}">${esc(p.name)}</a>`).join("")}</p></div>` : ""}${x.eras.length ? `<div><h2>Years</h2><p>${x.eras.map((r) => `<a href="#/years/${r.id}">${r.name}</a>`).join("")}</p></div>` : ""}</section>` : ""}
     ${story(x, kidsPanel)}
@@ -187,7 +192,7 @@ const FILMS = { "robert-taylor-glass": [
   { name: "Inside the Polar ice cream plant, 1955", note: "From <i>Our Town Austin</i>, filmed by Gordon Wilkison. The Polar part begins at 48:54 and runs under three minutes.",
     src: "https://texasarchive.org/api/glifos/glifosrichmedia/build?id=2011_00384_480x360&embed", page: "https://texasarchive.org/2011_00384", by: "Texas Archive of the Moving Image" }
 ] };
-const films = (x) => !FILMS[x.id] ? "" : `<section class="films" id="films"><h2 class="sec">Films</h2><div class="reels">${FILMS[x.id].map((f) =>
+const films = (x) => !FILMS[x.id] ? "" : `<section class="films" id="footage"><h2 class="sec">Archive footage</h2><div class="reels">${FILMS[x.id].map((f) =>
   `<figure><div class="reel"><button data-film="${esc(f.src)}" data-name="${attr(f.name)}" aria-label="Play: ${attr(f.name)}"><span class="play" aria-hidden="true"></span><span class="word">${f.name}</span></button></div><figcaption>${f.note} <a href="${f.page}" target="_blank" rel="noopener">${f.by}</a></figcaption></figure>`).join("")}</div></section>`;
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-film]"); if (!b) return;

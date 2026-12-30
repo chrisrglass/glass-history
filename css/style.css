@@ -248,6 +248,10 @@ sup.ref:hover{background:var(--c);color:#fff}
 .map{width:100%;height:auto;display:block;overflow:hidden;stroke:none}
 .land{fill:#f3f1ec;stroke:#d3cec2;stroke-width:.8}
 .route{fill:none;stroke-width:1.5;opacity:.34;stroke-linecap:round}
+.atlas .route{stroke-width:2;opacity:.75}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin:0 0 10px;padding:0;font:400 15px var(--didot)}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend li::before{content:"";width:26px;height:3px;background:var(--c)}
 .mark .hit{fill:transparent}
 .mark .dot{stroke-width:2;transition:r .2s}
 .mark text{font:400 14.5px var(--didot);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
@@ -492,3 +496,47 @@ sup.ref:hover{background:var(--c);color:#fff}
 .lp.gone{color:#8d877c}.lp.gone small{color:#8d877c}.lp.unborn{visibility:hidden}
 .lnode.nobody{border-top:1px dashed #cfc9be}.lnode.nobody img,.lnode.nobody .ph{visibility:hidden}.lnode.alloff{border-top-color:#ddd8cf}.lnode.alloff img,.lnode.alloff .ph{filter:grayscale(1);opacity:.45}
 #lothers h3{font:400 21px/1.2 var(--didot);padding:26px 0 8px}
+
+/* ---------- films ---------- */
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#16130f}
+.screen{position:relative}
+.screen>button{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center}
+.screen>button .tri{width:68px;height:68px;border-radius:50%;background:rgba(22,19,15,.72);position:relative;transition:background .2s}
+.screen>button .tri::after{content:"";position:absolute;left:27px;top:23px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff}
+.screen>button:hover .tri{background:var(--ink)}
+.watch{display:inline-flex;align-items:center;gap:11px;background:var(--ink);color:#fff;font:500 15px/1 var(--label);letter-spacing:.02em;padding:14px 20px}
+.watch:hover{background:#45392c}
+.watch .tri{width:0;height:0;border-style:solid;border-width:5.5px 0 5.5px 9px;border-color:transparent transparent transparent currentColor}
+.front{position:relative}
+.front>.watch{position:absolute;top:20px;right:var(--gut);z-index:2}
+.opening .id>p>.watch{margin-top:18px}
+.kick{font:500 12px/1.4 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.invite{display:inline-block;margin-top:16px;font:italic 400 18px/1.3 var(--text);border-bottom:1px solid var(--c);padding-bottom:3px}
+.feature{max-width:1560px;margin:0 auto;padding:clamp(30px,4vw,60px) var(--gut);display:grid;gap:clamp(34px,4vw,60px)}
+.feature figure{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:end}
+.feature h2,.cinema h2{font:400 clamp(27px,2.6vw,38px)/1.12 var(--didot);margin:10px 0 12px}
+.feature.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.feature.two figure{display:block;border:0}
+.feature.two figcaption{padding-top:16px}
+.cinema>header{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4.4vw,72px);align-items:end;border-bottom:1px solid var(--ink);padding-bottom:26px;margin-bottom:clamp(34px,4.4vw,68px)}
+.cinema>header .page{margin:18px 0 0}
+.cinema>header p{font:400 21px/1.5 var(--text);max-width:30em}
+.cinema ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4.4vw,72px);row-gap:clamp(54px,6vw,96px);align-items:start}
+.cinema li{padding:0}
+.cinema .words{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+.cinema .words>p:not(.kick){max-width:31em}
+.cinema .kick{display:flex;gap:18px;align-items:baseline}
+.cinema .kick b{font:400 25px/1 var(--didot);letter-spacing:0;color:var(--c);margin-right:auto}
+.cinema .lead-film{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:end}
+.cinema .lead-film .words{margin:0;border-top-color:var(--ink)}
+.cinema .lead-film h2{font-size:clamp(32px,3.6vw,54px)}
+/* the right-hand film of each pair sits a little lower */
+.cinema li:nth-child(3),.cinema li:nth-child(5),.cinema li:nth-child(8),.cinema li:nth-child(10),.cinema li:nth-child(12){margin-top:clamp(30px,4vw,64px)}
+@media (max-width:900px){
+  .feature figure,.cinema .lead-film{display:block}
+  .feature.two,.cinema ol,.cinema>header{grid-template-columns:minmax(0,1fr)}
+  .feature figcaption{padding-top:16px}
+  .cinema li:nth-child(n){margin-top:0}
+  .cinema .lead-film .words{margin-top:18px;border-top-color:var(--line)}
+  .front{padding-top:76px}
+}
