@@ -89,3 +89,28 @@
     ["kicker", "dates"].forEach((k) => e[k] && (e[k] = e[k].replace("about 1798–1846", "1803–1846"))); };
   window.BOOK.chapters.forEach((c) => { redate(c); c.entries.forEach(redate); });
 })();
+
+/* Changes from Oak Hill Cedar Valley Pioneers (1956), 30 December 2026. Already made in the bios. */
+(() => {
+  const S = "<i>Oak Hill Cedar Valley Pioneers</i> (1956)";
+  const GE = "george-dittmar-and-emilie-wende", JM = "john-anton-dittmar-and-mathilde-beck",
+    JB = "joseph-beck-and-mathilde-neuman", PA = "paul-hamner-and-alma-dittmar", CW = "carl-wende-and-agnes-przygode";
+  const CHANGES = [
+    [GE, "swap", "married Edward Spillmann and, after his death, his brother Henry.", "married Edward Spillmann in 1898."],
+    [GE, "before", "In February 1880 Emilie", "According to " + S + ", in an entry compiled by their youngest daughter, Clara Feuerbacher, George took his bride to a farm and ranch in the Oak Hill community that he had bought from his half-sister and her husband. He added land until it held about 1,200 acres. When the youngest child was six, the family moved to Bluff Springs."],
+    [JM, "after", "They married on 29 March 1906", "They began married life at Oak Hill, on what " + S + " calls the “Old Dittmar Place,” and lived there six years."],
+    [JB, "swap", "married William Dittmar in 1901 and", "married William Martin Dittmar, called Martin, on 20 March 1901 and"],
+    [JB, "swap", "In January 1922 William was guardian", "The couple spent three years on the “Old Dittmar Place” at Oak Hill. In January 1922 Martin was guardian"],
+    [JB, "swap", "She was reportedly also married to a man named Riley, with four children, and in 1922", "She also had four children by a second marriage, Alma, Ruby, Elizabeth and Rudolph Riley, and in 1922"],
+    [JB, "swap", "Mathilde died at her Bee Cave home", S + " says that the Bible was their “priceless possession” and that they “were laid to rest with this precious book in their embrace.” Mathilde died at her Bee Cave home"],
+    [PA, "after", "Green Pastures", "A family copy of " + S + ", which tells of the Becks and the Dittmars, is inscribed by hand: “June 5, 1956. To Alma, Paul &amp; Dorothy Fay, With Love from Your Mother.” The writer was probably Alma’s mother, Tillie."],
+    [CW, "swap", "on Boggy Creek. A third", "on Boggy Creek. " + S + " says that Carl, a rock mason, helped to build the Masonic Lodge Hall at Pleasant Hill. A third"],
+  ];
+  CHANGES.forEach(([id, kind, find, text]) => window.BOOK.chapters.filter((c) => c.id === id).forEach((c) => {
+    const i = c.blocks.findIndex((b) => b.type === "p" && b.html.includes(find));
+    if (i < 0) return console.warn("edits.js: not found", find);
+    const b = c.blocks[i];
+    if (kind === "swap") b.html = b.html.replace(find, text);
+    else c.blocks.splice(kind === "before" ? i : i + 1, 0, { type: "p", html: text, page: b.page, entry: b.entry });
+  }));
+})();
