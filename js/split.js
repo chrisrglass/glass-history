@@ -154,11 +154,13 @@ add({ id: h, title: "Horace Monroe Glass and Gwendolyn Doering", name: "Horace M
 ] });
 
 const j = "jewel-agnes-glass";
+tony?.blocks.forEach((b) => { if (b.html?.includes("called Judy")) b.html = b.html.replace("25 May 1995", "23 May 1995"); });
 add({ id: j, title: "Jewel Agnes Glass", name: "Jewel Agnes Glass", short: "Judy Glass", dates: "1912–1995", sex: "SISTER", subtitle: "Night school teacher and realtor", lead: 13, pics: [13, 16], text: [
   para(j, "Jewel Agnes Glass, called Judy, was born on 15 July 1912, a daughter of Robert Hector Glass and Willie Anne Skaggs. She was six when her mother died in January 1919."),
   para(j, "In April 1930 the census found her at home on the family’s rented farm in Travis County."),
   para(j, "She finished high school in Austin, taught night school for a time and became a licensed realtor. The family’s note says she “did well and prospered” and held honorary posts in the real estate association.", 13),
-  para(j, "Judy died on 25 May 1995 and is buried at Manor.")
+  para(j, "She had been teaching in the Austin public schools for three years when she married Forrest Cherico on 15 August 1946, at her brother Taylor’s home on East 35th Street, <i>The Austin American</i> reported. She later worked as a realtor in the Austin area for more than 35 years."),
+  para(j, "Judy died on 23 May 1995 and is buried at Manor.")
 ] });
 
 (window.NAMES || []).forEach((n) => {
