@@ -130,9 +130,9 @@ function names() {
 
 /* ---------- profile ---------- */
 function profile(x) {
-  const k = kin(x), L = x.open || x.lead, pics = x.pics, shown = pics.filter((p) => !p.archive), arch = pics.filter((p) => p.archive && !p.extra), added = x.pics.concat(x.loose).filter((p) => p.extra);
-  const looseF = x.loose.filter((p) => !p.archive), looseA = x.loose.filter((p) => p.archive && !p.extra);
-  const nImg = shown.length + looseF.length, nArch = arch.length + looseA.length + added.length;
+  const k = kin(x), L = x.open || x.lead, pics = x.pics, shown = pics.filter((p) => !p.archive), arch = pics.filter((p) => p.archive);
+  const looseF = x.loose.filter((p) => !p.archive), looseA = x.loose.filter((p) => p.archive);
+  const nImg = shown.length + looseF.length, nArch = arch.length + looseA.length;
   const role = x.role && x.role !== x.e.dates ? x.role : "", rest = (x.e.kicker || "").split(" · ").slice(1).join(" · ");
   const ar = L ? first(L).w / first(L).h : 0;
   const lineHref = x.part === "family" ? "#/people" : "#/people/" + x.part;
@@ -169,7 +169,7 @@ function profile(x) {
     ${x.places.length || x.eras.length ? `<section class="ties">${x.places.length ? `<div><h2>Places</h2><p>${x.places.map((p) => `<a href="#/place/${p.id}">${esc(p.name)}</a>`).join("")}</p></div>` : ""}${x.eras.length ? `<div><h2>Years</h2><p>${x.eras.map((r) => `<a href="#/years/${r.id}">${r.name}</a>`).join("")}</p></div>` : ""}</section>` : ""}
     ${story(x, kidsPanel)}
     ${films(x)}
-    ${nImg + nArch ? album(x, shown, arch, looseF, looseA, added) : ""}
+    ${nImg + nArch ? album(x, shown, arch, looseF, looseA) : ""}
     ${next(x)}
   </article>` };
 }
@@ -222,7 +222,7 @@ const tile = (p) => {
   return `<button class="tile" ${picAttr(p)} style="--ar:${ar.toFixed(3)}" title="${attr(p.html)}">${img(m, p.html)}<span class="lab">${p.no != null ? `<b class="n">${p.no}</b> ` : ""}${opening(p.html)}${n > 1 ? ` <i>${n} parts</i>` : ""}</span></button>`;
 };
 const grid = (list, cls) => list.length ? `<div class="grid ${cls}">${list.map(tile).join("")}</div>` : "";
-function album(x, shown, arch, looseF, looseA, added) {
+function album(x, shown, arch, looseF, looseA) {
   const ph = shown.filter(isPhoto), pa = shown.filter((p) => !isPhoto(p));
   const aCard = (p) => p.groups.length
     ? `<button class="acard" ${picAttr(p)}><span class="shot">${img(first(p), p.html)}</span><span class="cap">${cap(p)}</span></button>`
@@ -234,7 +234,6 @@ function album(x, shown, arch, looseF, looseA, added) {
     ${pa.length ? `<h2>Clippings and documents</h2>${grid(pa, "papers")}` : ""}
     ${arch.length ? `<h2>Also in the archive</h2>${archive(arch)}` : ""}
     ${looseF.length || looseA.length ? `<h2>Shared by the lives in this chapter</h2><p class="guide">The book prints these with ${x.ch.entries.map((e) => plain(e.title)).join("; ")}.</p>${grid(looseF, "papers")}${looseA.length ? `<h2>Also in the archive</h2>${archive(looseA)}` : ""}` : ""}
-    ${added.length ? `<h2>Added from the archive</h2><p class="guide">Not in the printed book. These captions were written for this edition.</p><div class="acards added">${added.map(aCard).join("")}</div>` : ""}
   </section>`;
 }
 const next = (x) => { const a = ALL[x.i - 1], b = ALL[x.i + 1]; const y = b || ALL[0];

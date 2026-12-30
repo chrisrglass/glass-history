@@ -15,4 +15,77 @@
   window.BOOK.chapters.forEach((c) => c.entries.forEach((e) => SUB[e.id] && (e.subtitle = SUB[e.id])));
   window.BOOK.chapters.forEach((c) => c.blocks.forEach((b) => b.html && (b.html = b.html.replace("Canton, Massachusetts, was the scene of family Christmases and Thanksgivings from 2023.", "His family now lives in Canton, Massachusetts, where Alison is a textile designer."))));
   window.BOOK.chapters.forEach((c) => c.blocks.forEach((b) => b.html && (b.html = b.html.replace("Coleman was at Kimberly", "Coleman and Dorothy were at Kimberly"))));
+  // Dittmar additions, December 2026, from Glenn W. Dittmar's 1997 family history
+  const DITTMAR = [
+ [
+  "martin-dittmar-and-catherine-oschmann",
+  "after",
+  "came from Schmalkalden in Germany",
+  "A family history written by Glenn W. Dittmar in 1997 says Martin was born on 4 August 1803 and baptized three days later, the son of Adam Michael Dittmar, a blacksmith or hobnail smith, and Marie Magdalena Lessor Dittmar. Church records list Martin as a farmer. When they married, probably in 1836, Catherine was a widow, Catherina Elisabeth Reckwell, born Oschmann. The Oschmanns came from the village of Reichenbach."
+ ],
+ [
+  "martin-dittmar-and-catherine-oschmann",
+  "after",
+  "On 21 August 1845 they left Bremen",
+  "The eldest, Catherina, was Catherine’s daughter from her first marriage. Glenn Dittmar gives the captain’s name as Rabe and counts 130 passengers, of whom two children and one adult died on the way. Some in the family have said that when land was sighted, Martin was crushed or trampled in the rush to see it, and that his lungs were damaged."
+ ],
+ [
+  "martin-dittmar-and-catherine-oschmann",
+  "swap",
+  "It also gives his birth as 4 August 1803, though he was listed as 48 in 1845.",
+  "It also gives his birth as 4 August 1803, which agrees with the baptism Glenn Dittmar reports, so he was 43 when he died. The age of 48 on the passenger list appears to be wrong."
+ ],
+ [
+  "martin-dittmar-and-catherine-oschmann",
+  "after",
+  "Martin died in 1846, within about a year",
+  "By Glenn Dittmar’s account, Martin paid for his family’s own transport inland. He received the Lutheran last Communion on 17 August 1846 and died four days later. The wooden grave markers at New Braunfels were later destroyed in a prairie fire."
+ ],
+ [
+  "martin-dittmar-and-catherine-oschmann",
+  "swap",
+  "Young Martin got his schooling by living with the family of a Methodist minister, the Reverend Rode. He later married a young woman named Eckert and bought 110 acres, and his mother lived to see him well established.",
+  "Young Martin got his schooling from the Reverend Diedrich Rode, a lay Lutheran minister and schoolteacher at Cherry Spring, who raised him on his ranch. Glenn Dittmar writes that the boy ran away after the first night and walked the seventeen miles back to Fredericksburg, and that his mother took him back to Rode. Martin married Elizabeth Eckert, of the Hilda community, on 11 December 1864, bought 110 acres in 1868 and freighted supplies to the forts of West Texas. They had eleven children. He died in 1921 and she on 17 January 1927. His mother lived to see him well established."
+ ],
+ [
+  "martin-dittmar-and-catherine-oschmann",
+  "after",
+  "The same account says that she took the children",
+  "Glenn Dittmar tells how she lost Martin’s money. On the way to Fredericksburg a family “friend” persuaded her that it was not proper for a woman to conduct business without a husband, and that he should buy her land for her. By the next morning he and the money were gone. Besides the ten acres she was granted a town lot and 320 acres northeast of Stonewall. Food was so short that the children gathered the corn spilled by the horses at Fort Martin Scott. Unable to read or write, she went to Austin for a time and took in laundry."
+ ],
+ [
+  "martin-dittmar-and-catherine-oschmann",
+  "after",
+  "Anna, later Mrs. Stueler",
+  "Anna married Julius Stueler in Gillespie County on 3 July 1860, and they had seven children. Catherina married Anton Nebgen, who later ran a gristmill northeast of Stonewall. Anton had broken his right leg when his horse fell and rolled on it, and the bone set badly. When their graves were moved from the bank of Iron Creek in the 1970s, the leg showed which remains were his."
+ ],
+ [
+  "george-dittmar-and-emilie-wende",
+  "after",
+  "At five he crossed to Texas",
+  "Glenn Dittmar writes that George’s mother left him and his sister Anna with their half-sister Catherina and her husband, Anton Nebgen, who had settled in western Travis County. Anna later went back to her mother. George stayed."
+ ],
+ [
+  "george-dittmar-and-emilie-wende",
+  "swap",
+  "A baby, Paul, died at eight months of severe burns.",
+  "A baby, Paul Carl, fell into a fire at eight months. Emilie snatched him out and tried to beat out the flames on his clothing with her bare hands. He died of his burns, and she carried the scars on her hands for the rest of her life."
+ ],
+ [
+  "george-dittmar-and-emilie-wende",
+  "after",
+  "George died in Travis County on 19 January 1899",
+  "He is buried in the Masonic Cemetery in Austin, as Emilie is, and a bronze marker records his service as a private in the Confederate army."
+ ]
+];
+  DITTMAR.forEach(([id, kind, find, text]) => window.BOOK.chapters.filter((c) => c.id === id).forEach((c) => {
+    const i = c.blocks.findIndex((b) => b.type === "p" && b.html.includes(find));
+    if (i < 0) return console.warn("edits.js: not found", find);
+    const b = c.blocks[i];
+    if (kind === "swap") b.html = b.html.replace(find, text);
+    else c.blocks.splice(i + 1, 0, { type: "p", html: text, page: b.page, entry: b.entry });
+  }));
+  const redate = (e) => { if (e.id !== "martin-dittmar-and-catherine-oschmann") return;
+    ["kicker", "dates"].forEach((k) => e[k] && (e[k] = e[k].replace("about 1798–1846", "1803–1846"))); };
+  window.BOOK.chapters.forEach((c) => { redate(c); c.entries.forEach(redate); });
 })();

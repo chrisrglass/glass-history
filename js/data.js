@@ -66,7 +66,7 @@ B.chapters.forEach((ch) => {
 /* pictures added for this edition, on no list in the book */
 Object.entries(A.extra || {}).forEach(([cid, l]) => CH[cid] && l.forEach((q, n) => {
   const imgs = [].concat(q.img || q.imgs || []).map(archImg).filter(Boolean); if (!imgs.length) return;
-  const key = cid + ":x" + (n + 1); PIC[key] = { key, ch: CH[cid], no: null, html: esc(q.caption || ""), groups: imgs.map((m) => [m]), kind: imgs[0].kind, entry: null, page: null, archive: true, extra: true };
+  const key = cid + ":x" + (n + 1); PIC[key] = { key, ch: CH[cid], no: null, html: esc(q.caption || ""), groups: imgs.map((m) => [m]), kind: imgs[0].kind, entry: null, page: null, archive: false };
 }));
 B.parts.filter((p) => p.divider && p.divider.photo).forEach((p) => {
   const g = [[bookImg(p.divider.photo)]];

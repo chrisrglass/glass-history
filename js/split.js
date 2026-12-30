@@ -11,8 +11,8 @@ const SPLITS = [
 { old: "lyle-robert-and-david-hamner", parents: "edwin-hamner-and-sue-smith", parentIds: "12 AND 13", relation: "Son of 12 and 13", dropHeadings: true,
   lives: {
     L: { id: "john-lyle-hamner", name: "John Lyle Hamner", short: "Lyle Hamner", born: 1906, died: 1995, subtitle: "Radio man and advocate for older Texans", page: 468, lead: 32, starts: "Lyle" },
-    R: { id: "robert-smith-hamner", name: "Robert Smith Hamner", short: "Robert Hamner", born: 1910, died: 1993, subtitle: "Highway auditor and church elder", page: 470, lead: 23, starts: "Robert" },
-    D: { id: "david-p-hamner", name: "David P. Hamner", short: "David Hamner", born: 1913, died: 2004, subtitle: "Store manager and Sunday school superintendent", page: 472, lead: 1, starts: "David" } },
+    R: { id: "robert-smith-hamner", name: "Robert Smith Hamner", title: "Robert Smith Hamner and Emma Ruth Randerson", short: "Robert Hamner", born: 1910, died: 1993, subtitle: "Highway auditor and church elder", page: 470, lead: 23, starts: "Robert" },
+    D: { id: "david-p-hamner", name: "David P. Hamner", title: "David P. Hamner and Mildred Ebner", short: "David Hamner", born: 1913, died: 2004, subtitle: "Store manager and Sunday school superintendent", page: 472, lead: 1, starts: "David" } },
   pictures: { L: [6,8,12,13,29,32,33,34,38,39,41,42,43,44,45,46,51,53,57,58], R: [11,21,23,25,31,36,40,52], D: [1,3,4,5,7,9,14,15,16,17,18,19,20,26,28,30,35,37,47,48,49,50,54,56], RD: [10,22,24,27], LRD: [2,55,59] },
   edits: [
     ["the only one of the six with", "the only one of the six children with"],
@@ -92,7 +92,7 @@ SPLITS.forEach((s) => {
   /* one entry and one person each */
   const old = B.persons[s.old];
   ch.shared = true;
-  ch.entries = keys.map((k) => { const l = s.lives[k]; return { id: l.id, nos: [], contentsNo: "", contentsName: l.name, title: l.name, kicker: `SON OF NOS. ${s.parentIds} · ${l.born}–${l.died}`, dates: `${l.born}–${l.died}`, subtitle: l.subtitle, page: l.page, lead: l.lead }; });
+  ch.entries = keys.map((k) => { const l = s.lives[k]; return { id: l.id, nos: [], contentsNo: "", contentsName: l.title || l.name, title: l.title || l.name, kicker: `SON OF NOS. ${s.parentIds} · ${l.born}–${l.died}`, dates: `${l.born}–${l.died}`, subtitle: l.subtitle, page: l.page, lead: l.lead }; });
   keys.forEach((k) => { const l = s.lives[k]; B.persons[l.id] = { ...old, id: l.id, name: l.name, shortName: l.short, dates: `${l.born}-${l.died}`, entry: l.id, relation: s.relation, children: [], siblings: [...old.siblings, ...keys.filter((q) => q !== k).map(id)] }; });
   delete B.persons[s.old];
   Object.values(B.persons).forEach((p) => ["siblings", "children"].forEach((f) => { if (p[f] && p[f].includes(s.old)) p[f] = p[f].flatMap((v) => (v === s.old ? keys.map(id) : [v])); }));

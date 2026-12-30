@@ -50,7 +50,7 @@ const V = (() => {
       el.innerHTML = c.parts.map((q) => q.m ? `<img src="${q.m.large}" style="left:${q.x}px;top:${q.y}px;width:${q.m.w}px;height:${q.m.h}px;background-image:url('${q.m.thumb}')" alt="${attr(p.html)}" draggable="false">` : `<span class="cont" style="top:${q.sep}px;width:${c.W}px">continued</span>`).join("");
     } else { el.style.width = "560px"; el.style.height = "300px"; el.innerHTML = `<div class="onlytext"><p>${cap(p)}</p><small>Listed in the book, not shown</small></div>`; }
     $(".count", box).textContent = list.length > 1 ? `${i + 1} of ${list.length}` : "";
-    $(".c", box).innerHTML = (c ? cap(p) : "") + (s.n != null ? ` <span class="pg">${s.n + 1} of ${p.groups.length}</span>` : "") + (p.extra ? ` <span class="pg">Added from the archive</span>` : "");
+    $(".c", box).innerHTML = (c ? cap(p) : "") + (s.n != null ? ` <span class="pg">${s.n + 1} of ${p.groups.length}</span>` : "");
     const cite = (CITED[p.key] || [])[0], x = cite ? E[cite.entry] : p.entry ? E[p.entry] : p.ch && !p.ch.shared ? E[p.ch.entries[0].id] : null, here = current().base;
     $(".where", box).innerHTML = x ? (here === link(x) ? (cite ? `<a href="${link(x)}?at=${cite.bi}">Go to this in the text</a>` : "") : `<a href="${link(x)}${cite ? "?at=" + cite.bi : ""}">${x.e.title}</a>`) : p.part ? `<a href="#/people/${p.part}">${PART[p.part].title}</a>` : "";
     $(".arrow.l", box).disabled = i === 0; $(".arrow.r", box).disabled = i === list.length - 1;
