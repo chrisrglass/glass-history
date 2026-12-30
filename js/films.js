@@ -47,11 +47,21 @@ const HOOKS = [
   ["her-hands", "Her hands still carry one terrible day."],
   ["three-days-a-year", "A sister’s offer, and the days she would wait for an answer."]
 ];
+/* grouped by what kind of story it is, so a visitor can choose */
+const THEMES = [
+  ["Love", ["going-with-whom", "marriage-announced", "curved-end-of-a-cane"]],
+  ["Nerve", ["ill-be-right-up-there", "eight-years-old", "iceman", "her-hands"]],
+  ["Surprises", ["drink-on-texas", "you-need-not-stop", "the-papers-exaggerate-so"]],
+  ["Letters", ["kind-people", "three-days-a-year"]]
+];
+function filmRow(file) {
+  const f = REELS.find((r) => r.file === file), x = E[f.page], hook = HOOKS.find((h) => h[0] === file)[1];
+  return `<li style="--c:${x ? x.color : "var(--ink)"}"><div class="screen shot"><img src="video/thumbs/${file}.jpg" width="480" height="640" loading="lazy" alt=""><button data-reel="${file}" aria-label="Play: ${esc(f.title)}"><span class="tri" aria-hidden="true"></span></button><span class="len">${f.time}</span></div>
+    <div class="words"><h3>${f.title}</h3><p>${hook}</p><p class="dates">${f.years} · Film, ${f.time}</p>${x ? `<a class="invite" href="${link(x)}">${f.invite} <span aria-hidden="true">→</span></a>` : ""}</div></li>`;
+}
 function filmsPage() {
   return { title: "Films", html: `<div class="wrap filmlist"><h1 class="page">Films</h1>
-    <ol>${HOOKS.map(([file, hook]) => { const f = REELS.find((r) => r.file === file), x = E[f.page];
-      return `<li style="--c:${x ? x.color : "var(--ink)"}"><div class="screen shot"><img src="video/thumbs/${file}.jpg" width="480" height="640" loading="lazy" alt=""><button data-reel="${file}" aria-label="Play: ${esc(f.title)}"><span class="tri" aria-hidden="true"></span></button><span class="len">${f.time}</span></div>
-        <div class="words"><h2>${f.title}</h2><p>${hook}</p><p class="dates">${f.years} · Film, ${f.time}</p>${x ? `<a class="invite" href="${link(x)}">${f.invite} <span aria-hidden="true">→</span></a>` : ""}</div></li>`; }).join("")}</ol>
+    ${THEMES.map(([name, files]) => `<section><h2 class="sec">${name}</h2><ol>${files.map(filmRow).join("")}</ol></section>`).join("")}
   </div>${foot()}` };
 }
 /* on the Films page the portrait gives way to the wide player, in its own row */

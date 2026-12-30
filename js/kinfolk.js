@@ -5,7 +5,7 @@
 const MARRIED = [
   ["Todd Powell Primm", "1a"], ["Alison Marie Jordahl", "1b", "Glass"], ["Travis Austin Pittman", "1c"],
   ["Augus Gu", "Joshua Bryan Austin Primm", "Primm"], ["Carlos Llanos", "Clarissa Faye Grace Primm"], ["Michael Reid", "Abigail Alma Joy Primm"],
-  ["John Rustin McAdams", "Linda Louise “Penny” Glass"], ["Gwendolyn Doering", "Horace Monroe Glass", "Glass"],
+  ["John Rustin McAdams", "Linda Louise “Penny” Glass"], ["Gwendolyn Doering", "Horace Monroe Glass", "Glass"], ["Laura Louise Hodge", "robert-taylor-glass"],
 ];
 const KINFOLK = `
 4 | Linda Louise “Penny” Glass - born 1948

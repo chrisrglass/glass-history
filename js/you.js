@@ -68,14 +68,20 @@ const firstYear = (p) => { const m = String(p.dates || "").match(/(1[6-9]\d\d|20
 const namesList = (a) => (a.length < 3 ? a.join(" and ") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]);
 const when = (p) => { const [a = "", b = ""] = String(p.dates || "").split("-").map((s) => s.trim()); return a && b ? `${a}-${b}` : a ? `born ${a}` : b ? `died ${b}` : ""; };
 const pageLink = (id) => { const p = PERSON(id), x = E[p.entry]; return x ? `<a href="${link(x)}">${esc(p.name)}</a>` : esc(p.name); };
+/* who married in: they have no parent in the book, so kinship alone would leave them out */
+const wed = (id) => MARRIED.filter(([, ref]) => { const p = PERSON(ref) || Object.values(EXTRA).find((x) => x.name === ref); return p && String(p.id) === String(id); }).map(([name]) => name);
+/* and those the book records as a person in their own right, married to this one */
+const spouseNames = (id) => [...new Set(wed(id).concat(Object.keys(B.persons).concat(Object.keys(EXTRA)).filter((k) => String(PERSON(k).spouse) === String(id) && !/^Unknown/.test(PERSON(k).name)).map((k) => PERSON(k).name)))];
+const withSpouse = (id) => `${pageLink(id)}${spouseNames(id).map((n) => ` and ${esc(n)}`).join("")}`;
+const spouseRole = (f) => (/^1[abc]$/.test(f.id) && { "your father": "Your mother", "your mother": "Your father" }[f.r.text]) || "Married to";
 /* one card for each life, saying who on it is what to the reader */
 function cards(list, o = {}) {
   /* someone with no page of their own gets a line, not their parents' picture */
-  const lines = list.filter((f) => PERSON(f.id).virtual).map((f) => { const p = PERSON(f.id); return `<li><a href="${link(E[p.entry])}">${esc(p.name)}</a> <span>${esc([f.r.text.replace(/^your /, ""), when(p)].filter(Boolean).join(", "))}</span></li>`; }).join("");
+  const lines = list.filter((f) => PERSON(f.id).virtual).map((f) => { const p = PERSON(f.id); return `<li><a href="${link(E[p.entry])}">${esc(p.name)}</a> <span>${esc([f.r.text.replace(/^your /, ""), when(p), ...wed(f.id).map((n) => "married to " + n)].filter(Boolean).join(", "))}</span></li>`; }).join("");
   list = list.filter((f) => !PERSON(f.id).virtual);
   const by = new Map(); list.forEach((f) => { const k = PERSON(f.id).entry; if (!by.has(k)) by.set(k, []); by.get(k).push(f); });
   return `<div class="ycards">${[...by].map(([k, l]) => { const x = E[k];
-    return `<a class="card mid" href="${link(x)}" data-entry="${x.id}">${face(x)}<span class="who">${l.map((f) => `<span class="yrel">${esc(f.r.text[0].toUpperCase() + f.r.text.slice(1))}</span><span class="name">${esc(PERSON(f.id).name)}</span>`).join("")}${o.sub && x.e.subtitle ? `<span class="ysub">${x.e.subtitle}</span>` : ""}</span></a>`; }).join("")}</div>${lines ? `<div class="ygen"><ul>${lines}</ul></div>` : ""}`;
+    return `<a class="card mid" href="${link(x)}" data-entry="${x.id}">${face(x)}<span class="who">${l.map((f) => `<span class="yrel">${esc(f.r.text[0].toUpperCase() + f.r.text.slice(1))}</span><span class="name">${esc(PERSON(f.id).name)}</span>`).join("")}${o.sub && x.e.subtitle ? `<span class="ysub">${x.e.subtitle}</span>` : ""}${l.flatMap((f) => wed(f.id).map((n) => `<span class="yrel">${spouseRole(f)}</span><span class="name">${esc(n)}</span>`)).join("")}</span></a>`; }).join("")}</div>${lines ? `<div class="ygen"><ul>${lines}</ul></div>` : ""}`;
 }
 const block = (title, html) => (html ? `<section class="yblock"><h2 class="sec">${title}</h2>${html}</section>` : "");
 
@@ -125,6 +131,9 @@ function youPage(key) {
   const deepest = Math.max(0, ...direct.map((f) => f.r.a));
   const who = self ? esc(me.name) : `${["", "A child", "A grandchild", "A great-grandchild"][ME.d]} of ${esc(me.name)}`;
   const lead = direct.length ? `The book names ${direct.length} of your direct ancestors, going back ${deepest} generation${deepest > 1 ? "s" : ""}${far ? ` to ${pageLink(far.id)}, born about ${firstYear(PERSON(far.id))}` : ""}.` : "The book records no ancestors for this name.";
+  /* each ancestor in the line with whoever they had that child with, or married */
+  const beside = (k) => { const c = PERSON(chain[chain.indexOf(k) - 1]) || {}, o = String(c.father) === String(k) ? c.mother : String(c.mother) === String(k) ? c.father : null, p = o && PERSON(o);
+    return p && !/^Unknown/.test(p.name) ? ` and ${pageLink(o)} <span>${esc(when(p))}</span>` : wed(k).map((n) => ` and ${esc(n)}`).join(""); };
   /* where they lived */
   const places = new Map(); direct.forEach((f) => { const x = E[PERSON(f.id).entry]; x.places.forEach((p) => places.set(p.id, p)); });
   /* pictures and lines that give the reader's own full name */
@@ -139,14 +148,15 @@ function youPage(key) {
   return { title: "Your family", html: `<div class="wrap youpage"><p class="role">Your family</p><h1 class="page">${who}</h1>
     <p class="ylead">${lead}</p>
     <p class="rel-me">${own ? `<a href="${link(own)}">Read your own page</a> · ` : ""}<a href="#/me">Not you?</a></p>
-    ${block("Your line", chain.length > 1 ? `<ol class="yline"><li><b>${self ? "You" : esc(shortName(start))}</b></li>${chain.slice(self ? 1 : 0).filter((k) => !(!self && k === start)).map((k) => `<li>${pageLink(k)} <span>${esc(when(PERSON(k)))}</span></li>`).join("")}</ol>` : "")}
+    ${block("Your line", chain.length > 1 ? `<ol class="yline"><li><b>${self ? "You" : esc(shortName(start))}</b></li>${chain.slice(self ? 1 : 0).filter((k) => !(!self && k === start)).map((k) => `<li>${pageLink(k)} <span>${esc(when(PERSON(k)))}</span>${beside(k)}</li>`).join("")}</ol>` : "")}
+    ${self && wed(start).length ? block("Married to", `<p class="ylist">${wed(start).map((n) => `<span>${esc(n)}</span>`).join("")}</p>`) : ""}
     ${block("Closest to you", spouse.concat(sibs, kids).length ? cards(spouse.concat(sibs, kids)) : "")}
     ${block("Your parents", cards(gen(1), { sub: true }).replace('<div class="ycards"></div>', ""))}
     ${block("Your grandparents", cards(gen(2), { sub: true }).replace('<div class="ycards"></div>', ""))}
     ${block("Your great-grandparents", cards(gen(3), { sub: true }).replace('<div class="ycards"></div>', ""))}
     ${block("Further back", further.join(""))}
     ${block("Where your ancestors lived", places.size ? `${atlas(new Set(places.keys()))}<p class="ylist">${[...places.values()].sort((a, b) => a.name.localeCompare(b.name)).map((p) => `<a href="#/place/${p.id}">${esc(p.name)}</a>`).join("")}</p>` : "")}
-    ${block("Aunts, uncles and cousins", [...groups].map(([k, ids]) => `<details class="ygroup"><summary>${esc(k[0].toUpperCase() + k.slice(1))} <small>${ids.length}</small></summary><p class="ylist">${ids.map(pageLink).join("")}</p></details>`).join(""))}
+    ${block("Aunts, uncles and cousins", [...groups].map(([k, ids]) => `<details class="ygroup"><summary>${esc(k[0].toUpperCase() + k.slice(1))} <small>${ids.length}</small></summary><p class="ylist">${ids.map(withSpouse).map((h) => `<span>${h}</span>`).join("")}</p></details>`).join(""))}
     ${block("Pictures that name you", pics.length ? grid(pics.slice(0, 24), "photos") : "")}
     ${block("Lines that name you", text.map((t) => `<a class="line quote" href="${link(t.x)}?at=${t.bi}"><span class="cap">${snip(t, w)}</span><span class="dates">${t.x.e.title}</span></a>`).join(""))}
   </div>${foot()}` };
