@@ -13,4 +13,6 @@
     "robert-hector-glass-and-willie-anne-skaggs": "A Manor farmer and his family",
   };
   window.BOOK.chapters.forEach((c) => c.entries.forEach((e) => SUB[e.id] && (e.subtitle = SUB[e.id])));
+  window.BOOK.chapters.forEach((c) => c.blocks.forEach((b) => b.html && (b.html = b.html.replace("Canton, Massachusetts, was the scene of family Christmases and Thanksgivings from 2023.", "His family now lives in Canton, Massachusetts, where Alison is a textile designer."))));
+  window.BOOK.chapters.forEach((c) => c.blocks.forEach((b) => b.html && (b.html = b.html.replace("Coleman was at Kimberly", "Coleman and Dorothy were at Kimberly"))));
 })();
