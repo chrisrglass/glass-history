@@ -29,7 +29,7 @@ const card = (x, o = {}) => `<a class="card ${o.cls || ""}" href="${link(x)}" da
   <span class="who"><span class="name">${x.e.title}</span>${x.e.dates ? `<span class="dates">${x.e.dates}</span>` : ""}${o.rel && !x.nos.length && x.e.kicker ? `<span class="rel">${relText(x)}</span>` : ""}</span></a>`;
 const relText = (x) => { const r = x.role.toLowerCase().replace(/\bnos?\. /g, "").replace(/^harriet/, "Harriet").replace(/^william/, "William").replace(/'/g, "’"); return r[0].toUpperCase() + r.slice(1); };
 
-const foot = () => `<footer class="foot"><a href="#/book">The printed book</a><span>Contents, map, timeline, sources, picture credits and index</span></footer>`;
+const foot = () => `<footer class="foot"><a href="#/book">Family index</a><span>Contents, tree, map, timeline, sources, picture credits and index</span></footer>`;
 
 /* ---------- home ---------- */
 function home() {
@@ -42,8 +42,8 @@ function home() {
       ${door("#/people", "People", "paul-hamner-and-alma-dittmar:1", "50% 20%")}
       ${door("#/places", "Places", "part:dittmar", "38% 50%")}
       ${door("#/years", "Years", "tony-glass-and-louise-hunter:21", "72% 0", "scale:1.06;transform-origin:50% 0")}
+      <a class="door you" href="${ME ? "#/you" : "#/me"}"><span class="pic"><span>How are you related?<small>${ME ? "See your family page" : "Type your name"} →</small></span></span><span class="word">You</span></a>
     </div>
-    <p class="colophon" data-when-idle><a href="#/me">How am I related?</a><a href="#/book">The printed book</a></p>
   </div>` };
 }
 
@@ -273,8 +273,7 @@ function placesPage() {
   const group = (h, list) => `<h2>${h}</h2>${list.sort(order).map(placeRow).join("")}`;
   return { title: "Places", html: `<div class="wrap places"><h1 class="page">Places</h1>
     <section class="mapped one"><div class="mapbox">${atlas()}</div><div class="plist">
-      ${group("In Texas", P.filter((p) => p.inset))}${group("On the way", P.filter((p) => !p.inset && !p.origin))}${group("Across the ocean", P.filter((p) => p.origin))}
-      <h2>Not on the map</h2>${OFF.map((x) => `<a href="${link(x)}" style="--c:${x.color}"><span class="name small">${x.e.title}</span></a>`).join("")}</div></section>
+      ${group("In Texas", P.filter((p) => p.inset))}${group("On the way", P.filter((p) => !p.inset && !p.origin))}</div></section>
     <p class="guide">Redrawn from the book’s map, <button class="inline" data-pic="book:map">The roads to Texas</button>. ${esc(B.front.map.labels[B.front.map.labels.length - 1])}</p>
   </div>${foot()}` };
 }
@@ -297,8 +296,7 @@ const folded = (t, l) => !l.length ? "" : l.length <= 14 ? `<h2>${t}</h2>${grid(
 /* ---------- years ---------- */
 function years() {
   return { title: "Years", html: `<div class="wrap"><h1 class="page">Years</h1><div class="eras">${ERAS.map((r) => { const p = PIC[r.pic];
-    return `<a class="era" href="#/years/${r.id}"><span class="pic">${img(first(p), p.html, { eager: true, style: `object-position:${{ 1800: "50% 8%", 1850: "50% 45%", 1900: "28% 60%", 1950: "80% 40%" }[r.id] || "50% 0"}` })}</span><span class="txt"><span class="word">${r.name}</span><span class="sub">${r.line}</span></span></a>`; }).join("")}</div>
-    ${UNDATED.length ? `<section class="undated"><h2 class="sec">Years not known</h2><p>${UNDATED.map((x) => `<a href="${link(x)}">${x.e.title}</a>`).join("")}</p></section>` : ""}</div>${foot()}` };
+    return `<a class="era" href="#/years/${r.id}"><span class="pic">${img(first(p), p.html, { eager: true, style: `object-position:${{ 1800: "50% 8%", 1850: "50% 45%", 1900: "28% 60%", 1950: "80% 40%" }[r.id] || "50% 0"}` })}</span><span class="txt"><span class="word">${r.name}</span><span class="sub">${r.line}</span></span></a>`; }).join("")}</div></div>${foot()}` };
 }
 function era(r) {
   const ev = eraEvents(r), xs = ALL.filter((x) => x.eras.includes(r)), pics = eraPics(r), ph = pics.filter(isPhoto), pa = pics.filter((p) => !isPhoto(p)), i = ERAS.indexOf(r);
@@ -339,6 +337,6 @@ function book(s) {
     index: () => `<h2>${K.index.title}</h2><div class="idx">${K.index.letters.map((l) => `<section><h3>${l.letter}</h3>${l.names.map((n) => `<p>${n.html} <span class="p">${pages(n.pages)}</span></p>`).join("")}</section>`).join("")}</div>`
   };
   if (!V[s]) s = "";
-  return { title: "The printed book", html: `<div class="wrap bookpage"><h1 class="page">The printed book</h1><nav class="tabs" aria-label="The book">${BOOKTABS.map(([k, n]) => `<a href="#/book${k ? "/" + k : ""}"${k === s ? ' aria-current="page"' : ""}>${n}</a>`).join("")}</nav>${V[s]()}</div>` };
+  return { title: "Family index", html: `<div class="wrap bookpage"><h1 class="page">Family index</h1><nav class="tabs" aria-label="The book">${BOOKTABS.map(([k, n]) => `<a href="#/book${k ? "/" + k : ""}"${k === s ? ' aria-current="page"' : ""}>${n}</a>`).join("")}</nav>${V[s]()}</div>` };
 }
 const alsoNames = (n) => (Array.isArray(n) ? n : [n]).map((q) => typeof q === "string" ? q : `<a href="#/person/${q.entry || q.chapter}">${q.name}</a>${q.page ? "" : ""}`).join(", ");

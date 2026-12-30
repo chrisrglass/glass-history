@@ -167,3 +167,8 @@ Do not edit `book.js` by hand. If the book is reprinted, run all three; `check.p
 - Home-screen icon and link preview (`img/app/`, `manifest.webmanifest`).
 
 After rebuilding the data, run in this order: `tools/enhance_clippings.py`, `tools/enhance_other.py`, `tools/redact.py`, `tools/make_mid.py`.
+
+## Your family page
+`#/me` takes a typed name; `#/you` builds that person's page (js/you.js). People listed only as children or in family
+passages are in js/kinfolk.js (hand-written from the book's text: add a line there when the text gains a relative).
+Nothing new about anyone is stated: names, dates and parentage come from the book.

@@ -20,6 +20,7 @@ function screen(base) {
   if (a === "years") return ERA[b] ? era(ERA[b]) : years();
   if (a === "search") return search(b);
   if (a === "me") return mePage();
+  if (a === "you") return youPage(b);
   if (a === "book") return book(b);
   if (a === "page") {
     const n = +b; if (n >= 764) return book(n < 766 ? "timeline" : n < 767 ? "sources" : n < 770 ? "credits" : "index");

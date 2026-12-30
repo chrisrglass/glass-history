@@ -5,7 +5,7 @@ const TX = (() => { const s = (1400 / 38.4) / 79, ox = 7.9 * 1400 / 38.4, oy = 1
 const WHOLE = { x: 300, y: 28, w: 1084, h: 682 };
 let VIEW = null;                              /* remembered while the reader visits a place and comes back */
 
-function atlas() {
+function atlas(only) {
   const M = maps(), P = Object.values(PL);
   const parse = (s) => new DOMParser().parseFromString(s.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" '), "image/svg+xml").documentElement;
   const inner = (svg, sel) => [...parse(svg).querySelectorAll(sel)].map((n) => n.outerHTML.replace(/ xmlns="[^"]*"/, "")).join("");
@@ -13,17 +13,19 @@ function atlas() {
   const austin = P.find((p) => p.id === "austin"), hub = austin && at(austin);
   /* routes from out of state stop at a general "Texas" point; bring them to Austin */
   const outer = inner(M.usa, "path.route").replace(/408(\.3)?[ ,]594(\.9)?/g, hub.x.toFixed(1) + "," + hub.y.toFixed(1));
-  const marks = P.filter((p) => !p.origin && at(p)).map((p) => { const d = at(p), a = p.id === "austin", c = M.at[p.id].open ? "#fff" : a ? "#1d1a16" : p.color;
+  const marks = P.filter((p) => !p.origin && at(p) && (!only || only.has(p.id))).map((p) => { const d = at(p), a = p.id === "austin", c = M.at[p.id].open ? "#fff" : a ? "#1d1a16" : p.color;
     return `<a href="#/place/${p.id}" class="mark${p.inset ? " in-tx" : ""}" data-place="${p.id}" data-x="${d.x}" data-y="${d.y}" aria-label="${esc(p.name)}"><circle class="hit" r="13"/><circle class="dot" r="${a ? 6.5 : 4.5}" fill="${c}" stroke="${a ? c : p.color}"/><text>${esc(p.name)}</text></a>`; }).join("");
-  return `<div class="atlas"><div class="zoom"><button data-view="all">Everywhere</button><button data-view="tx">Texas</button><span><button data-zoom="0.6667" aria-label="Zoom in">+</button><button data-zoom="1.5" aria-label="Zoom out">−</button></span></div>
-    <svg class="map all" role="group" aria-label="Map of the places in the family’s records">${inner(M.usa, "path.land")}${outer}<g transform="${TX.css}">${inner(M.texas, "path.route")}</g>${marks}</svg></div>`;
+  return `<div class="atlas"${only ? " data-own" : ""}><div class="zoom"><button data-view="all">Everywhere</button><button data-view="tx">Texas</button><span><button data-zoom="0.6667" aria-label="Zoom in">+</button><button data-zoom="1.5" aria-label="Zoom out">−</button></span></div>
+    <svg class="map all" role="group" aria-label="Map of the places in the family’s records">${inner(M.usa, "path.land")}${only ? "" : `${outer}<g transform="${TX.css}">${inner(M.texas, "path.route")}</g>`}${marks}</svg></div>`;
 }
 
 function wireAtlas(root) {
   const box = root.querySelector(".atlas"); if (!box) return;
   const svg = box.querySelector("svg"), marks = [...svg.querySelectorAll(".mark")];
   const pos = (m) => ({ x: +m.dataset.x, y: +m.dataset.y });
-  const tx = marks.filter((m) => m.classList.contains("in-tx")).map(pos), xs = tx.map((p) => p.x), ys = tx.map((p) => p.y);
+  const tx = marks.filter((m) => m.classList.contains("in-tx")).map(pos);
+  if (!tx.length) tx.push({ x: 381, y: 607 });
+  const xs = tx.map((p) => p.x), ys = tx.map((p) => p.y);
   const TEXAS = { x: Math.min(...xs) - 26, y: Math.min(...ys) - 16, w: Math.max(...xs) - Math.min(...xs) + 52, h: Math.max(...ys) - Math.min(...ys) + 32 };
   let v, scale = 1;                          /* v: centre and width in map units; scale: map units per screen pixel */
   const size = () => ({ W: svg.clientWidth || 600, H: svg.clientHeight || 400 });
@@ -33,7 +35,7 @@ function wireAtlas(root) {
     const { W, H } = size(), max = full().w;
     v.w = Math.min(max, Math.max(60, v.w)); v.cx = Math.min(1384, Math.max(300, v.cx)); v.cy = Math.min(710, Math.max(28, v.cy));
     if (v.w >= max * 0.999) Object.assign(v, full());
-    scale = v.w / W; VIEW = { ...v };
+    scale = v.w / W; if (!box.hasAttribute("data-own")) VIEW = { ...v };
     svg.setAttribute("viewBox", `${v.cx - v.w / 2} ${v.cy - H * scale / 2} ${v.w} ${H * scale}`);
     box.classList.toggle("near", v.w < max * 0.999);
     const t = fit(TEXAS);
@@ -101,7 +103,7 @@ function wireAtlas(root) {
   box.querySelector(".zoom").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return;
     go(b.dataset.view ? (b.dataset.view === "tx" ? fit(TEXAS) : full()) : zoomAt(+b.dataset.zoom, ...middle())); });
 
-  v = VIEW ? { ...VIEW } : full(); draw();
+  v = VIEW && !box.hasAttribute("data-own") ? { ...VIEW } : full(); draw();
   if (window.ResizeObserver) { let last = svg.clientWidth; const ro = new ResizeObserver(() => { if (!svg.isConnected) return ro.disconnect(); if (svg.clientWidth !== last) { last = svg.clientWidth; draw(); } }); ro.observe(svg); }
   if (document.fonts) document.fonts.ready.then(() => svg.isConnected && draw());
 }
