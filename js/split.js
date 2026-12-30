@@ -98,7 +98,7 @@ SPLITS.forEach((s) => {
   Object.values(B.persons).forEach((p) => ["siblings", "children"].forEach((f) => { if (p[f] && p[f].includes(s.old)) p[f] = p[f].flatMap((v) => (v === s.old ? keys.map(id) : [v])); }));
 
   /* the places each was tied to, and the Index of Names */
-  (window.PLACES || []).forEach((p) => (p.chapters = p.chapters.flatMap(([t, pg]) => (pg === ch.page ? keys.map((k) => [s.lives[k].name, s.lives[k].page]) : [[t, pg]]))));
+  (window.PLACES || []).forEach((p) => (p.chapters = p.chapters.flatMap(([t, pg]) => (pg === ch.page ? keys.map((k) => [s.lives[k].title || s.lives[k].name, s.lives[k].page]) : [[t, pg]]))));
   const named = {}; Object.entries(s.names).forEach(([w, l]) => l.forEach((n) => (named[n] = ids(w))));
   (window.NAMES || []).forEach((n) => (n[1] = n[1].flatMap((v) => (v === s.old ? named[n[0]] || keys.map(id) : [v]))));
 
@@ -108,6 +108,64 @@ SPLITS.forEach((s) => {
     return (pic && who[pic] && who[pic][0]) || (par && ch.blocks[par] && ch.blocks[par].entry) || s.parents;
   };
 });
+
+/* Taylor Glass’s page names his wife in its title and his brothers and sisters in its text; Horace and Jewel get
+   pages of their own, made from what the site already says of them. */
+(() => {
+const tid = "robert-taylor-glass", was = "Robert Taylor Glass", now = "Robert Taylor Glass and Laura Louise Hodge";
+const tc = B.chapters.find((c) => c.id === tid);
+if (tc) {
+  tc.entries.forEach((e) => { e.title = now; e.contentsName = now; });
+  const i = tc.blocks.findIndex((b) => b.type === "p" && b.html.includes("Taylor Glass was born at Manor"));
+  if (i < 0) console.warn("split: no opening paragraph for Taylor");
+  else tc.blocks.splice(i + 1, 0, { ...tc.blocks[i], refs: [], html: "His brothers and sisters were Jewel (1912–1995), Tony (1914–2009), Horace (1916–1978) and Willie Ruby, who lived sixteen days. From his father’s second marriage, to Inez McGee, came a half-brother, Marion Hector (1926–2018), and a half-sister, Marjorie (1931–2008)." });
+  (window.PLACES || []).forEach((p) => (p.chapters = p.chapters.map(([t, pg]) => (t === was ? [now, pg] : [t, pg]))));
+  if (window.OFFMAP) window.OFFMAP = window.OFFMAP.map(([t, pg]) => (t === was ? [now, pg] : [t, pg]));
+}
+
+const cid = "robert-hector-glass-and-willie-anne-skaggs", ch = B.chapters.find((c) => c.id === cid);
+if (!ch) return console.warn("split: no chapter " + cid);
+const tony = B.chapters.find((c) => c.id === "tony-glass-and-louise-hunter");
+const page = ch.entries[0].page;
+/* a picture from Tony’s chapter, copied under a number this chapter has free */
+const borrow = (img, id) => {
+  const f = tony?.figures.find((q) => q.groups.some((g) => g.images.includes(img))); if (!f) return console.warn("split: no picture " + img);
+  const no = 1 + Math.max(0, ...ch.figures.map((q) => q.no), ...ch.blocks.filter((b) => b.type === "archive").flatMap((b) => b.items.map((i) => i.no)));
+  ch.figures.push({ ...f, no, entry: id, who: [id] });
+  return no;
+};
+const cite = (...n) => (n = n.filter(Boolean)).length ? `<sup class="ref" data-refs="${n.join(",")}">${n.join(",")}</sup>` : "";
+const para = (id, html, ...refs) => ({ type: "p", html: html + cite(...refs), page, entry: id, refs: refs.filter(Boolean) });
+const add = ({ id, title, name, short, dates, sex, subtitle, lead, pics, text }) => {
+  ch.entries.push({ id, nos: [], contentsNo: "", contentsName: title, title, kicker: `${sex} OF NO. 4 · ${dates}`, dates, subtitle, page, lead, pics, text });
+  B.persons[id] = { ...B.persons["4"], id, no: null, name, shortName: short, dates, entry: id, chapter: cid, spouse: null, children: [], siblings: ["4", tid], relation: (sex === "BROTHER" ? "Brother" : "Sister") + " of 4" };
+  ["4", tid].forEach((k) => (B.persons[k].siblings = [...B.persons[k].siblings, id]));
+  ["8", "9"].forEach((k) => B.persons[k] && (B.persons[k].children = [...B.persons[k].children, id]));
+};
+
+const h = "horace-monroe-glass", school = borrow("tony-glass-and-louise-hunter-09", h);
+add({ id: h, title: "Horace Monroe Glass and Gwendolyn Doering", name: "Horace Monroe Glass", short: "Horace Glass", dates: "1916–1978", sex: "BROTHER", subtitle: "Soldier, Polar salesman and realtor", lead: 14, pics: [14, 15, school], text: [
+  para(h, "Horace Monroe Glass was born on 5 October 1916, a son of Robert Hector Glass and Willie Anne Skaggs. He was two when his mother died in January 1919."),
+  para(h, "His brother Tony remembered riding a mule and a horse with Horace to visit their grandmother, Margaret Alice Carley Glass: “Wonder who had to ride the mule?”"),
+  para(h, "In April 1930 the census found him at home on the family’s rented farm in Travis County. In January 1936 the Manor school page reported that he had the top grade in commercial arithmetic, 93.", school),
+  para(h, "He served in the Army in China, Burma and India from January 1942 to 1945. Polar Ice Cream, his brother Taylor’s company, listed him in 1943 among its employees in military service.", 14, 15),
+  para(h, "After the war he was a salesman for Polar and then a realtor. He married Gwendolyn Doering (1924–2013) on 14 November 1946. They had four children: Gary Monroe, David, Helen Carley and Mary Love. David died in 1972, a passenger in a car on Riverside Drive in Austin."),
+  para(h, "Horace died on 27 July 1978 and was buried in Austin Memorial Park.")
+] });
+
+const j = "jewel-agnes-glass";
+add({ id: j, title: "Jewel Agnes Glass", name: "Jewel Agnes Glass", short: "Judy Glass", dates: "1912–1995", sex: "SISTER", subtitle: "Night school teacher and realtor", lead: 13, pics: [13, 16], text: [
+  para(j, "Jewel Agnes Glass, called Judy, was born on 15 July 1912, a daughter of Robert Hector Glass and Willie Anne Skaggs. She was six when her mother died in January 1919."),
+  para(j, "In April 1930 the census found her at home on the family’s rented farm in Travis County."),
+  para(j, "She finished high school in Austin, taught night school for a time and became a licensed realtor. The family’s note says she “did well and prospered” and held honorary posts in the real estate association.", 13),
+  para(j, "Judy died on 25 May 1995 and is buried at Manor.")
+] });
+
+(window.NAMES || []).forEach((n) => {
+  const also = { "Doering, Gwendolyn (Glass)": [h], "Glass, Marion Hector": [tid], "Glass, Willie Ruby": [tid], "Glass, Jewel Agnes, called Judy": [tid] }[n[0]];
+  if (also) n[1] = [...new Set([...n[1], ...also])];
+});
+})();
 
 /* Mary Dittmar Feimster, sister of Alma (no. 7), gets a page of her own. The chapter about her parents stays as it is;
    her page repeats what it says of her. `entry.text` and `entry.pics` are read by js/data.js. */
@@ -176,7 +234,10 @@ const ALSO = {
   "david-p-hamner": ["Hamner, David P."],
   "robert-franklin-smith": ["Smith, Robert Franklin"],
   "george-lyle-smith": ["Smith, George Lyle"],
-  "asa-urbin-smith": ["Smith, Asa Urbin"]
+  "asa-urbin-smith": ["Smith, Asa Urbin"],
+  "robert-taylor-glass": ["Glass, Robert Taylor (Mayor)"],
+  "horace-monroe-glass": ["Glass, Horace Monroe"],
+  "jewel-agnes-glass": ["Glass, Jewel Agnes, called Judy"]
 };
 window.BOOK.chapters.forEach((c) => c.entries.forEach((e) => { if (ALSO[e.id]) e.also = ALSO[e.id]; }));
 Object.entries(ALSO).forEach(([id, names]) => (window.NAMES || []).forEach((n) => { if (names.includes(n[0])) n[1] = [id, ...n[1].filter((v) => v !== id)]; }));
