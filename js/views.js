@@ -29,7 +29,7 @@ const card = (x, o = {}) => `<a class="card ${o.cls || ""}" href="${link(x)}" da
   <span class="who"><span class="name">${x.e.title}</span>${x.e.dates ? `<span class="dates">${x.e.dates}</span>` : ""}${o.rel && !x.nos.length && x.e.kicker ? `<span class="rel">${relText(x)}</span>` : ""}</span></a>`;
 const relText = (x) => { const r = x.role.toLowerCase().replace(/\bnos?\. /g, "").replace(/^harriet/, "Harriet").replace(/^william/, "William").replace(/'/g, "’"); return r[0].toUpperCase() + r.slice(1); };
 
-const foot = () => `<footer class="foot"><a href="#/book">Family index</a><span>Contents, tree, map, timeline, sources, picture credits and index</span></footer>`;
+const foot = () => `<footer class="foot"><a href="#/book/index">Index of Names</a></footer>`;
 
 /* ---------- home ---------- */
 function home() {
@@ -321,23 +321,9 @@ function era(r) {
   </div>${foot()}` };
 }
 
-/* ---------- the printed book: everything that is not a life ---------- */
-const BOOKTABS = [["", "Contents"], ["tree", "Family tree"], ["map", "Map"], ["timeline", "Timeline"], ["sources", "Sources"], ["credits", "Picture credits"], ["index", "Index of names"]];
-function book(s) {
-  const F = B.front, K = B.back, pg = (n) => `<a href="#/page/${n}">${n}</a>`;
+/* ---------- the index of names: every name in the book, with its pages ---------- */
+function book() {
+  const K = B.back;
   const pages = (l) => String(l || "").split(", ").filter(Boolean).map((p) => { const m = String(p).match(/\d+/); return m ? `<a href="#/page/${m[0]}">${p}</a>` : p; }).join(", ");
-  const V = {
-    "": () => `<div class="contents">${F.contents.map((g) => `<section style="--c:${g.color || "#1d1a16"}"><h2>${g.label}</h2>${g.entries.map((e) => { const x = E[e.entry]; const back = !x && ({ 764: "timeline", 766: "sources", 767: "credits" }[e.page] || (/index/i.test(e.name) ? "index" : /timeline/i.test(e.name) ? "timeline" : /credit/i.test(e.name) ? "credits" : /source/i.test(e.name) ? "sources" : /map|road/i.test(e.name) ? "map" : "tree"));
-      return `<a href="${x ? link(x) : "#/book/" + back}"><span class="n">${e.no || ""}</span><span>${e.name}</span><span class="p">${e.page}</span></a>`; }).join("")}</section>`).join("")}</div><p class="closing">${K.closing.join("<br>")}</p>`,
-    tree: () => `<h2>${F.numbering.title}</h2><div class="prose">${F.numbering.html.map((h) => `<p>${live(h)}</p>`).join("")}</div><div class="leaves">${F.numbering.leaves.map((l) => `<a href="#/person/${l.entry}"><span class="n">${l.no}</span>${l.name}</a>`).join("")}</div>
-      <h3>${F.numbering.alsoHeading || ""}</h3><div class="prose">${(F.numbering.also || []).map((a) => `<p>${a.relation ? `<b>${a.relation}</b> ` : ""}${alsoNames(a.names)}</p>`).join("")}${F.numbering.note ? `<p>${F.numbering.note}</p>` : ""}</div>`,
-    map: () => `<div class="fullmap">${F.map.svg}</div><p><button class="inline" data-pic="book:map">Open the map</button></p>`,
-    timeline: () => `<h2>${K.timeline.title}</h2><p class="booknote">${K.timeline.note || ""}</p><ol class="tl">${K.timeline.events.map((t) => { const x = t.chapter ? E[CH[t.chapter].entries[0].id] : null; const i = `<span class="d">${t.date}</span><span class="t">${t.html}</span>`; return `<li style="--c:${PART[t.part] ? PART[t.part].color : "#1d1a16"}">${x ? `<a href="${link(x)}">${i}</a>` : `<span>${i}</span>`}</li>`; }).join("")}</ol>`,
-    sources: () => `<h2>${K.sources.title}</h2><div class="prose">${K.sources.html.map((h) => /^<(p|h|u|o|d)/.test(h) ? live(h) : `<p>${live(h)}</p>`).join("")}</div>`,
-    credits: () => `<h2>${K.credits.title}</h2><p class="booknote">${K.credits.note || ""}</p>${K.credits.groups.map((g) => `<section class="cred"><h3>${g.heading}</h3>${g.sources.map((q) => `<p>${q.html} <span class="p">${pages(q.pages)}</span></p>`).join("")}</section>`).join("")}`,
-    index: () => `<h2>${K.index.title}</h2><div class="idx">${K.index.letters.map((l) => `<section><h3>${l.letter}</h3>${l.names.map((n) => `<p>${n.html} <span class="p">${pages(n.pages)}</span></p>`).join("")}</section>`).join("")}</div>`
-  };
-  if (!V[s]) s = "";
-  return { title: "Family index", html: `<div class="wrap bookpage"><h1 class="page">Family index</h1><nav class="tabs" aria-label="The book">${BOOKTABS.map(([k, n]) => `<a href="#/book${k ? "/" + k : ""}"${k === s ? ' aria-current="page"' : ""}>${n}</a>`).join("")}</nav>${V[s]()}</div>` };
+  return { title: "Index of Names", html: `<div class="wrap bookpage"><h1 class="page">Index of Names</h1><div class="idx">${K.index.letters.map((l) => `<section><h3>${l.letter}</h3>${l.names.map((n) => `<p>${n.html} <span class="p">${pages(n.pages)}</span></p>`).join("")}</section>`).join("")}</div></div>` };
 }
-const alsoNames = (n) => (Array.isArray(n) ? n : [n]).map((q) => typeof q === "string" ? q : `<a href="#/person/${q.entry || q.chapter}">${q.name}</a>${q.page ? "" : ""}`).join(", ");

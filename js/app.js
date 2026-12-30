@@ -21,7 +21,7 @@ function screen(base) {
   if (a === "search") return search(b);
   if (a === "me") return mePage();
   if (a === "you") return youPage(b);
-  if (a === "book") return book(b);
+  if (a === "book") return book();
   if (a === "page") {
     const n = +b; if (n >= 764) return book(n < 766 ? "timeline" : n < 767 ? "sources" : n < 770 ? "credits" : "index");
     if (n === 6 || n === 7) return book("map"); if (n === 4 || n === 5) return book("tree"); if (!(n >= 8)) return book("");
