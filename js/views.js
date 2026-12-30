@@ -236,7 +236,7 @@ function album(x, shown, arch, looseF, looseA) {
     ${looseF.length || looseA.length ? `<h2>Shared by the lives in this chapter</h2><p class="guide">The book prints these with ${x.ch.entries.map((e) => plain(e.title)).join("; ")}.</p>${grid(looseF, "papers")}${looseA.length ? `<h2>Also in the archive</h2>${archive(looseA)}` : ""}` : ""}
   </section>`;
 }
-const next = (x) => { const y = ALL[x.i + 1] || ALL[0], line = esc(RELATED(x, y));      /* js/related.js */
+const next = (x) => { const y = suggested(x), line = esc(RELATED(x, y));      /* js/related.js */
   return `<nav class="next" aria-label="${line}"><a href="${link(y)}" data-entry="${y.id}">${face(y)}<span><small>${line}</small><b>${y.e.title}</b></span></a></nav>`; };
 
 /* ---------- places ---------- */

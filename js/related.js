@@ -1,7 +1,59 @@
 /* The line above the profile suggested at the foot of each page: "Learn more about Judy’s grandparents".
-   Worked out from the parent and marriage links in the book's data, with the few links below that the book
+   The words are worked out from the parent and marriage links in the book's data, with the few links below that the book
    gives only in words. Loaded after js/data.js and js/kin.js. */
 "use strict";
+/* The profile suggested at the foot of a page is the next one in the book, except here, where the next one belongs to
+   another branch: these pages suggest a close relative. No two pages suggest each other. */
+const SUGGEST = {
+  "robert-david-glass-and-margaret-alice-carley": "robert-carley-and-jane-eliza-taylor",
+  "robert-monroe-skaggs-and-ella-campbell": "robert-hector-glass-and-willie-anne-skaggs",
+  "hector-glass-and-hardenia-nolen": "robert-david-glass-and-margaret-alice-carley",
+  "robert-carley-and-jane-eliza-taylor": "robert-hector-glass-and-willie-anne-skaggs",
+  "henry-clay-skaggs-and-ellen-robertson": "robert-monroe-skaggs-and-ella-campbell",
+  "john-d-campbell-and-eliannah-reed": "robert-monroe-skaggs-and-ella-campbell",
+  "mary-sarah-glass": "hector-glass-and-hardenia-nolen",
+  "general-lee-nolen-and-mary-turner": "hector-glass-and-hardenia-nolen",
+  "abraham-modock-skaggs-and-rhodia-smith": "henry-clay-skaggs-and-ellen-robertson",
+  "samuel-glass-and-elizabeth-rutherford": "the-glasses-of-rose-hill-and-glen-burnie",
+  "the-glasses-of-rose-hill-and-glen-burnie": "samuel-fielding-glass",
+  "the-nolens-and-the-turners": "general-lee-nolen-and-mary-turner",
+  "james-skaggs-susanah-modock-david-smith-and-elizabeth-boone": "abraham-modock-skaggs-and-rhodia-smith",
+  "robert-glass-and-elizabeth-fulton": "samuel-glass-and-elizabeth-rutherford",
+  "benjamin-and-elizabeth-rutherford": "samuel-glass-and-elizabeth-rutherford",
+  "jerry-and-amanda-rogers": "james-skaggs-susanah-modock-david-smith-and-elizabeth-boone",
+  "samuel-glass-and-mary-gamble": "robert-glass-and-elizabeth-fulton",
+  "the-earlier-rutherfords": "benjamin-and-elizabeth-rutherford",
+  "john-and-elizabeth-glass": "samuel-glass-and-mary-gamble",
+  "john-wesley-hunter-and-anna-lee-shelton": "joshua-wood-and-elizabeth-cunningham",
+  "emory-trent-and-ophelia-lowthorp": "jay-hunter-and-sarah-mae-trent",
+  "john-james-hunter-and-margaret-mosley": "john-wesley-hunter-and-anna-lee-shelton",
+  "thomas-shelton-and-rachel-wood": "jay-hunter-and-sarah-mae-trent",
+  "james-k-polk-trent-and-mary-delilah-parsons": "thomas-strick-parsons-and-margaret-young",
+  "james-francis-lowthorpe-and-ophelia-moore": "churchill-and-lucy-lowthorp",
+  "joshua-wood-and-elizabeth-cunningham": "thomas-shelton-and-rachel-wood",
+  "blake-berle-trent-and-sabra-bishop": "james-k-polk-trent-and-mary-delilah-parsons",
+  "joseph-parsons-and-sophrona-chapman": "emory-trent-and-ophelia-lowthorp",
+  "churchill-and-lucy-lowthorp": "emory-trent-and-ophelia-lowthorp",
+  "william-moore-and-mathilda-simpson": "james-francis-lowthorpe-and-ophelia-moore",
+  "john-blake-trent-and-martha-mitchell": "blake-berle-trent-and-sabra-bishop",
+  "thomas-strick-parsons-and-margaret-young": "joseph-parsons-and-sophrona-chapman",
+  "the-moores-and-the-simpsons": "william-moore-and-mathilda-simpson",
+  "judge-edward-josiah-hamner": "edwin-hamner-and-sue-smith",
+  "asa-urbin-smith": "robert-thomson-smith-and-harriet-wright",
+  "turner-hamner-and-ann-stone": "edward-daniel-hamner-and-mary-eliza-pilant",
+  "josiah-pilant-and-lenora-balance": "edward-daniel-hamner-and-mary-eliza-pilant",
+  "walter-murray-and-frances-warren": "john-lyle-smith-and-sarah-murray",
+  "daniel-stone-and-alley-shores": "turner-hamner-and-ann-stone",
+  "elisha-pilant-and-casandria-martin": "josiah-pilant-and-lenora-balance",
+  "enoch-smith": "henry-smith-and-sarah-crosby",
+  "israel-wright-and-susanna-ferguson": "thomas-jefferson-wright",
+  "henry-smith-and-sarah-crosby": "robert-thomson-smith-and-harriet-wright",
+  "nathaniel-halley-and-mary-thompson": "william-smith-and-mary-eleanor-halley",
+  "george-dittmar-and-emilie-wende": "carl-wende-and-agnes-przygode",
+  "joseph-beck-and-mathilde-neuman": "paul-hamner-and-alma-dittmar",
+  "martin-dittmar-and-catherine-oschmann": "john-anton-dittmar-and-mathilde-beck"
+};
+const suggested = (x) => E[SUGGEST[x.id]] || ALL[x.i + 1] || ALL[0];
 const RELATED = (() => {
 /* ---------- what the pages say but the data does not hold ---------- */
 const STATED = {
@@ -24,7 +76,13 @@ const WIFE = { "65": "first wife" };
    Elizabeth; Nash and Lieutenant Smith both descend from William Smith (1742), and his page calls him a distant cousin */
 const GIVEN = {
   "james-cannon-jimmy-gentry>the-glasses-of-rose-hill-and-glen-burnie": "Jimmy’s wife’s cousins",
-  "frederick-ogden-nash>lieutenant-william-harvey-smith": "Ogden’s distant cousin"
+  "frederick-ogden-nash>lieutenant-william-harvey-smith": "Ogden’s distant cousin",
+  /* each a page about two families, joined when their children married */
+  "the-nolens-and-the-turners>general-lee-nolen-and-mary-turner": "the Nolens’ son and the Turners’ daughter",
+  "the-moores-and-the-simpsons>william-moore-and-mathilda-simpson": "the Moores’ son and the Simpsons’ daughter",
+  "general-lee-nolen-and-mary-turner>the-nolens-and-the-turners": "General Lee and Mary’s parents",
+  "samuel-glass-and-elizabeth-rutherford>the-glasses-of-rose-hill-and-glen-burnie": "Samuel and Elizabeth’s son Thomas and his family",
+  "jerry-and-amanda-rogers>james-skaggs-susanah-modock-david-smith-and-elizabeth-boone": "Jerry and Amanda’s daughter and her husband"
 };
 /* the name each is called by on the page, where it is not the first word of the title */
 const CALLED = { "robert-taylor-glass": "Taylor", "james-cannon-jimmy-gentry": "Jimmy", "thomas-jefferson-wright": "Jeff", "frederick-ogden-nash": "Ogden", "judge-edward-josiah-hamner": "Edward", "lieutenant-william-harvey-smith": "William",
@@ -117,10 +175,12 @@ function describe(x, y) {
   to.forEach((b) => { const w = ways.find((q) => q.a === best.a && q.b === b && same(q) && (q.to || !best.to)); if (w && w.to) { const k = [w.to.a, w.to.b, !!w.to.half].join(); (kinds[k] = kinds[k] || { t: w.to, s: [] }).s.push(G[b].sex); } });
   const words = Object.values(kinds).map(({ t, s }) => term(t, s.length < 2 ? s[0] : s.includes("") ? "?" : s.every((v) => v === "m") ? "mm" : s.every((v) => v === "f") ? "ff" : "mf"));
   /* a stepmother printed with the father */
-  Object.entries(STEP).forEach(([kid, s]) => { const t = to.includes(s) && best.to && !best.to.b && tie(best.wed || best.a, kid); if (t && !t.b) step = "step-" + term({ a: t.a + 1, b: 0 }, G[s].sex); });
+  Object.entries(STEP).forEach(([kid, s]) => { const t = to.includes(s) && best.to && !best.to.b && tie(best.wed || best.a, kid); if (t && !t.b) step = (t.a ? "step-" : "step") + term({ a: t.a + 1, b: 0 }, G[s].sex); });
   if (step) words.push(step);
   /* the husband or wife named in the title, who has no record of their own */
   if (y.people.length === 1 && !TWO[y.people[0].id] && / and /.test(plain(y.e.title)) && !isGroup(y)) words.push(pick(G[best.b].sex, "his wife", "her husband", "spouse"));
+  /* or who has one, but stands in another place: a son's wife on the page she shares with him */
+  else if (!step && best.to && to.length === 2 && G[best.b].spouse === to.find((b) => b !== best.b) && Object.values(kinds).flatMap((k) => k.s).length === 1) words.push(pick(G[best.b].sex, "his wife", "her husband", "spouse"));
   const name = isGroup(x) && who.length === from.length && from.length > 1 ? own(plain(x.e.title).replace(/^The /, "the "), true) : own(PAIR[who.join()] || list(who.map((a) => called(x, a))));
   if (!best.wed) return `${name} ${list(words)}`;
   if (!best.to) return `${name} ${best.mid}`;
