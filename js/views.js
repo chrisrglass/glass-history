@@ -69,6 +69,12 @@ function results(q) {
   const f = fold(q.trim()); if (f.length < 2) return "";
   const I = index(), words = f.split(/\s+/), has = (s) => words.every((w) => s.includes(w));
   const out = [];
+  /* a reader who types their own name is offered their family page; not offered for anyone who has died */
+  const mayBeYou = (r) => { if (r.named) return !!r.spouse && r.gen <= 1;
+    const [a, b] = String((PERSON(r.key) || {}).dates || "").split(/[-–]/).map((t) => +(String(t || "").match(/(1[6-9]|20)\d\d/) || [0])[0]);
+    return !b && (a >= 1925 || r.gen <= 1); };
+  const you = f.split(/\s+/).some((w) => w.length > 2) ? matches(q).filter((r) => mayBeYou(r) && (/\s/.test(f) || r.tokens[0].startsWith(f) || (SHORT[f] || []).includes(r.tokens[0]))).slice(0, 3) : [];
+  if (you.length) out.push(`<section><h2>How are you related?</h2><div class="list">${you.map((r) => `<button type="button" class="line" data-who="${esc(r.key)}"><span class="name">${esc(r.name)}</span><span class="dates">This is me: see my family page →</span></button>`).join("")}</div></section>`);
   const ents = I.entries.filter((r) => has(r.f)).map((r) => r.x), seen = new Set(ents.map((x) => x.id));
   /* a name the printed index filed under another page is left out when that person's own page is listed */
   const own = new Set(ents.flatMap((x) => (x.e.also || []).map(fold)));
