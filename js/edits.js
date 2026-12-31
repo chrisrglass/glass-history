@@ -65,6 +65,7 @@
   // Christopher and Kimberly entries made to match, 30 December 2026
   const swap = (id, from, to) => window.BOOK.chapters.filter((c) => c.id === id).forEach((c) => c.blocks.forEach((b) => b.html && (b.html = b.html.replace(from, to))));
   swap("kimberly-renee-glass-pittman", /^School$/, "Austin");
+  swap("kimberly-renee-glass-pittman", "Travis worked for Athenahealth in Watertown from 2018 and by 2020 was a director of engineering.", "Travis joined Athenahealth in Watertown in 2018, was a director of engineering by 2020 and still works for the company.");
   swap("kimberly-renee-glass-pittman", /^Boston$/, "Massachusetts");
   // Dittmar additions, December 2026, from Glenn W. Dittmar's 1997 family history
   const DITTMAR = [
