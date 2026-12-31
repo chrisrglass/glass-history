@@ -293,6 +293,7 @@ sup.ref:hover{background:var(--c);color:#fff}
 .eranav{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:26px}
 .eranav a{font:500 15px/1 var(--label);color:var(--soft);padding:14px 0;border-bottom:1.5px solid transparent;white-space:nowrap}.eranav a[aria-current]{color:var(--ink);border-color:var(--ink)}
 .events{padding-bottom:clamp(40px,5vw,76px)}
+.at-era .events{padding-top:clamp(40px,4.5vw,68px)}
 .events ol{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(30px,5vw,80px)}
 .events li>*,.tl li>*{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:17px 0;border-top:1px solid var(--line);align-items:baseline}
 .events .d,.tl .d{font:400 25px/1.15 var(--didot);color:var(--c)}
