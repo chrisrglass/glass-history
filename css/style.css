@@ -104,7 +104,7 @@ mark{background:#f3e9c8;color:inherit}
 .lines{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,32px)}
 .linecard .pic{display:block;overflow:hidden;aspect-ratio:1}
 .linecard img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
-.linecard .word{display:block;font:400 clamp(23px,2.3vw,34px)/1.15 var(--didot);color:var(--ink);padding-top:15px}
+.linecard .word{display:block;font:400 clamp(23px,2.3vw,34px)/1.15 var(--didot);color:var(--ink);padding-top:12px}
 .linecard .sub{display:block;font:400 15px/1.45 var(--text);margin-top:5px}
 .linehead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,4vw,70px);align-items:end;margin-bottom:clamp(50px,6vw,90px)}
 .linehead h1{font:400 clamp(40px,5.4vw,80px)/1 var(--didot);color:var(--ink)}
@@ -569,8 +569,8 @@ video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#16130f}
 .nowplaying video{display:block;width:100%;height:auto;aspect-ratio:16/9}.nowplaying p{font:400 20px var(--didot);margin:10px 0 0}
 /* family lines: type stays black; a thin rule in the margin carries each line's colour */
 .linepage .tabs a[aria-current],.linepage .gen h2,.linepage .face.none,.linehead h1,.linecard .word{color:var(--ink)}
-.linehead h1,.linecard .word{position:relative}
-.linehead h1::before,.linecard .word::before{content:"";position:absolute;background:var(--c);width:3px}
-.linehead h1::before{left:-18px;top:.17em;bottom:.2em}
-.linecard .word::before{left:-10px;top:calc(15px + .24em);bottom:.27em}
-@media (max-width:600px){.linehead h1::before{left:-11px}.linecard .word::before{left:-8px}}
+/* each family's color: a band as wide as its picture or title, above the name */
+.linehead h1::before,.linecard .word::before{content:"";display:block;height:6px;background:var(--c)}
+.linecard .word::before{margin-bottom:13px}
+.linehead h1::before{margin-bottom:.28em}
+@media (max-width:600px){.linecard .word{font-size:20px}}
