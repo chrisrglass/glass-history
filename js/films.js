@@ -63,7 +63,7 @@ function filmHits(q) {
   return hits.map((f) => `<button class="card row" data-found="${f.file}" aria-label="Play ${f.title}"><span class="face play"><img src="video/thumbs/${f.file}.jpg" width="480" height="640" loading="lazy" alt=""></span><span class="who"><span class="name">${f.title}</span><span class="dates">${f.lede.split(" ").slice(0, 9).join(" ").replace(/[.,;:]$/, "")}…</span></span></button>`);
 }
 const reelsOf = (id) => REELS.filter((f) => f.page === id);
-const player = (f) => `<div class="screen"><video playsinline webkit-playsinline preload="none" src="video/${f.file}.mp4?v=1231" width="1280" height="720" poster="video/${f.file}.jpg?v=1231" aria-label="Film: ${esc(f.title)}"></video><button data-play aria-label="Play: ${esc(f.title)}"><span class="tri" aria-hidden="true"></span></button></div>`;
+const player = (f) => `<div class="screen"><video playsinline webkit-playsinline preload="none" src="video/${f.file}.mp4?v=1231i" width="1280" height="720" poster="video/${f.file}.jpg?v=1231" aria-label="Film: ${esc(f.title)}"></video><button data-play aria-label="Play: ${esc(f.title)}"><span class="tri" aria-hidden="true"></span></button></div>`;
 const filmCall = (list) => !list.length ? "" : `<p><a class="watch" href="#films"><span class="tri" aria-hidden="true"></span>${list.length > 1 ? "Watch the films" : "Watch the film"}</a></p>`;
 const filmBand = (list) => !list.length ? "" : `<section class="feature${list.length > 1 ? " two" : ""}" id="films" aria-label="Films">${list.map((f) =>
   `<figure>${player(f)}<figcaption><p class="kick">Film · ${f.time}</p><h2>${f.title}</h2><p>${f.lede}</p><a class="invite" href="#/films">See all the films</a></figcaption></figure>`).join("")}</section>`;
