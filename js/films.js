@@ -109,10 +109,26 @@ function filmsPage() {
 /* on the Films page the portrait gives way to the wide player, in its own row */
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-reel]"); if (!b) return;
-  const li = b.closest("li"); li.classList.add("on");
+  const li = b.closest("li"); li.card = li.innerHTML; li.classList.add("on");
   b.parentElement.outerHTML = player(REELS.find((f) => f.file === b.dataset.reel));
   start($("[data-play]", li)); // inside the real tap: iPhone and iPad refuse to start otherwise
+  $(".screen", li).insertAdjacentHTML("afterend", '<button class="shut" data-shut>Close <span aria-hidden="true">×</span></button>');
 });
+/* the wide player folds back into its card when the film ends, or on Close */
+function shutFilm(li) {
+  const v = $("video", li); v.pause();
+  if (document.fullscreenElement === v) document.exitFullscreen();
+  else if (v.webkitDisplayingFullscreen) v.webkitExitFullscreen();
+  li.innerHTML = li.card; li.classList.remove("on");
+  $("[data-reel]", li).focus({ preventScroll: true });
+  li.scrollIntoView({ block: "nearest" });
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-shut]"); if (b) shutFilm(b.closest("li"));
+});
+document.addEventListener("ended", (e) => {
+  const li = e.target.closest(".filmlist li.on"); if (li) shutFilm(li);
+}, true);
 /* the picture stays clean until it is asked to play; then the usual controls appear */
 function start(b) {
   const v = b.previousElementSibling; v.controls = true; b.remove();
