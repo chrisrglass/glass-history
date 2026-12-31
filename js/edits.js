@@ -20,7 +20,6 @@
   const swap = (id, from, to) => window.BOOK.chapters.filter((c) => c.id === id).forEach((c) => c.blocks.forEach((b) => b.html && (b.html = b.html.replace(from, to))));
   swap("kimberly-renee-glass-pittman", /^School$/, "Austin");
   swap("kimberly-renee-glass-pittman", /^Boston$/, "Massachusetts");
-  swap("christopher-ray-glass", "where he is a professor.", "where he is a professor. His research is on international students and how talent moves between countries.");
   // Dittmar additions, December 2026, from Glenn W. Dittmar's 1997 family history
   const DITTMAR = [
  [
