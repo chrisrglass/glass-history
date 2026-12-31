@@ -34,7 +34,7 @@ const REELS = [
     lede: "In April 2016 Coleman Glass reached a Virginia museum before it opened. Then a second car pulled into the parking lot.", invite: "Visit the Rose Hill and Glen Burnie page" }
 ];
 const reelsOf = (id) => REELS.filter((f) => f.page === id);
-const player = (f) => `<div class="screen"><video playsinline preload="none" width="1280" height="720" poster="video/${f.file}.jpg?v=1231" aria-label="Film: ${esc(f.title)}"><source src="video/${f.file}.mp4?v=1231" type="video/mp4"></video><button data-play aria-label="Play: ${esc(f.title)}"><span class="tri" aria-hidden="true"></span></button></div>`;
+const player = (f) => `<div class="screen"><video playsinline webkit-playsinline preload="none" src="video/${f.file}.mp4?v=1231" width="1280" height="720" poster="video/${f.file}.jpg?v=1231" aria-label="Film: ${esc(f.title)}"></video><button data-play aria-label="Play: ${esc(f.title)}"><span class="tri" aria-hidden="true"></span></button></div>`;
 const filmCall = (list) => !list.length ? "" : `<p><a class="watch" href="#films"><span class="tri" aria-hidden="true"></span>${list.length > 1 ? "Watch the films" : "Watch the film"}</a></p>`;
 const filmBand = (list) => !list.length ? "" : `<section class="feature${list.length > 1 ? " two" : ""}" id="films" aria-label="Films">${list.map((f) =>
   `<figure>${player(f)}<figcaption><p class="kick">Film · ${f.time}</p><h2>${f.title}</h2><p>${f.lede}</p><a class="invite" href="#/films">See all the films</a></figcaption></figure>`).join("")}</section>`;
@@ -78,12 +78,17 @@ document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-reel]"); if (!b) return;
   const li = b.closest("li"); li.classList.add("on");
   b.parentElement.outerHTML = player(REELS.find((f) => f.file === b.dataset.reel));
-  $("[data-play]", li).click();
+  start($("[data-play]", li)); // inside the real tap: iPhone and iPad refuse to start otherwise
 });
 /* the picture stays clean until it is asked to play; then the usual controls appear */
+function start(b) {
+  const v = b.previousElementSibling; v.controls = true; b.remove();
+  v.load();
+  v.play().catch(() => v.addEventListener("canplay", () => v.play().catch(() => {}), { once: true }));
+  v.focus({ preventScroll: true });
+}
 document.addEventListener("click", (e) => {
-  const b = e.target.closest("[data-play]"); if (!b) return;
-  const v = b.previousElementSibling; v.controls = true; b.remove(); v.focus(); v.play().catch(() => {});
+  const b = e.target.closest("[data-play]"); if (b) start(b);
 });
 /* one film at a time */
 document.addEventListener("play", (e) => { $$("video").forEach((v) => v !== e.target && v.pause()); }, true);
