@@ -198,9 +198,13 @@ const FILMS = { "robert-taylor-glass": [
     src: "https://www.youtube-nocookie.com/embed/B-4rkEyTrm8?autoplay=1&rel=0", page: "https://www.youtube.com/watch?v=B-4rkEyTrm8", by: "CriticalPast on YouTube" },
   { name: "Inside the Polar ice cream plant, 1955", note: "From <i>Our Town Austin</i>, filmed by Gordon Wilkison. The Polar part begins at 48:54 and runs under three minutes.",
     src: "https://texasarchive.org/api/glifos/glifosrichmedia/build?id=2011_00384_480x360&embed", page: "https://texasarchive.org/2011_00384", by: "Texas Archive of the Moving Image" }
+], "james-cannon-jimmy-gentry": [
+  { audio: true, name: "WWII oral history", note: "Jimmy Gentry tells of his war in an interview of 22 July 2000.",
+    page: "https://digital.lib.utk.edu/concern/audios/791cf3b8-790a-424e-b684-2ba176ba9eb6", by: "Gentry, James: WWII Oral History (University of Tennessee Libraries)" }
 ] };
-const films = (x) => !FILMS[x.id] ? "" : `<section class="films" id="footage"><h2 class="sec">Archive footage</h2><div class="reels">${FILMS[x.id].map((f) =>
-  `<figure><div class="reel"><button data-film="${esc(f.src)}" data-name="${attr(f.name)}" aria-label="Play: ${attr(f.name)}"><span class="play" aria-hidden="true"></span><span class="word">${f.name}</span></button></div><figcaption>${f.note} <a href="${f.page}" target="_blank" rel="noopener">${f.by}</a></figcaption></figure>`).join("")}</div></section>`;
+const SPEAKER = `<svg class="speaker" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6"/><path d="M18 6.5a8 8 0 0 1 0 11"/></svg>`;
+const films = (x) => !FILMS[x.id] ? "" : `<section class="films" id="footage"><h2 class="sec">Archive footage</h2><div class="reels${FILMS[x.id].length > 1 ? "" : " one"}">${FILMS[x.id].map((f) =>
+  `<figure><div class="reel">${f.audio ? `<a href="${f.page}" target="_blank" rel="noopener" aria-label="Listen: ${attr(f.name)}">${SPEAKER}<span class="word">${f.name}</span></a>` : `<button data-film="${esc(f.src)}" data-name="${attr(f.name)}" aria-label="Play: ${attr(f.name)}"><span class="play" aria-hidden="true"></span><span class="word">${f.name}</span></button>`}</div><figcaption>${f.note} <a href="${f.page}" target="_blank" rel="noopener">${f.by}</a></figcaption></figure>`).join("")}</div></section>`;
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-film]"); if (!b) return;
   const i = document.createElement("iframe"); i.src = b.dataset.film; i.title = b.dataset.name; i.allow = "autoplay; fullscreen; encrypted-media; picture-in-picture"; i.allowFullscreen = true; i.referrerPolicy = "strict-origin-when-cross-origin";
