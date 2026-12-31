@@ -30,7 +30,7 @@ const REELS = [
     lede: "Paul Hamner wrote to the paper when something was wrong. In 1974 he wrote to thank two strangers who had stopped for his wife’s brother, stricken beside an expressway.", invite: "Get to know Paul and Alma" }
 ];
 const reelsOf = (id) => REELS.filter((f) => f.page === id);
-const player = (f) => `<div class="screen"><video playsinline preload="none" width="1280" height="720" poster="video/${f.file}.jpg" aria-label="Film: ${esc(f.title)}"><source src="video/${f.file}.mp4" type="video/mp4"></video><button data-play aria-label="Play: ${esc(f.title)}"><span class="tri" aria-hidden="true"></span></button></div>`;
+const player = (f) => `<div class="screen"><video playsinline preload="none" width="1280" height="720" poster="video/${f.file}.jpg?v=1231" aria-label="Film: ${esc(f.title)}"><source src="video/${f.file}.mp4?v=1231" type="video/mp4"></video><button data-play aria-label="Play: ${esc(f.title)}"><span class="tri" aria-hidden="true"></span></button></div>`;
 const filmCall = (list) => !list.length ? "" : `<p><a class="watch" href="#films"><span class="tri" aria-hidden="true"></span>${list.length > 1 ? "Watch the films" : "Watch the film"}</a></p>`;
 const filmBand = (list) => !list.length ? "" : `<section class="feature${list.length > 1 ? " two" : ""}" id="films" aria-label="Films">${list.map((f) =>
   `<figure>${player(f)}<figcaption><p class="kick">Film · ${f.time}</p><h2>${f.title}</h2><p>${f.lede}</p><a class="invite" href="#/films">See all the films</a></figcaption></figure>`).join("")}</section>`;
