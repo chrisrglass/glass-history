@@ -309,6 +309,9 @@ function placesPage() {
       ${group("In Texas", P.filter((p) => p.inset))}${group("On the way", P.filter((p) => !p.inset && !p.origin))}</div></section>
   </div>${foot()}` };
 }
+/* most recently born first; where no birth is printed, the other year; undated last */
+const born = (x) => Math.min(...x.spans.map((s) => (s.a == null ? s.b : s.a)).filter(Boolean), 9999) % 9999;
+const byRecent = (a, b) => born(b) - born(a);
 function place(p) {
   const pics = placePics(p), ph = pics.filter(isPhoto), pa = pics.filter((q) => !isPhoto(q)), M = maps(), lead = ph[0] && first(ph[0]).w >= 900 ? ph[0] : null;
   const open = M.at[p.id] && M.at[p.id].open;
@@ -317,7 +320,7 @@ function place(p) {
   return { title: p.name, cls: "at-place", html: `<article class="placepage" style="--c:${p.color}">
     <header class="placehead${lead ? "" : " nolead"}"><div class="id"><p class="role"><a href="#/places">Places</a></p><h1 tabindex="-1">${esc(p.name)}</h1>${p.sub || p.label !== p.name ? `<p class="when">${esc(p.sub || p.label)}</p>` : ""}${open ? `<p class="guide">Earliest place known; arrival in America not recorded</p>` : ""}${map ? `<div class="mini" data-on="${p.id}">${map}</div>` : ""}</div>
       ${lead ? `<figure class="lead"><button ${picAttr(lead)}>${img(first(lead), lead.html, { eager: true, style: `--w:${first(lead).w}px;--ar:${(first(lead).w / first(lead).h).toFixed(4)}` })}</button><figcaption>${cap(lead).replace(/<b class="n">.*?<\/b> /, "")}</figcaption></figure>` : ""}</header>
-    <section class="lived"><h2 class="sec">The family here</h2>${p.entries.map((x) => { const l = placeLine(p, x);
+    <section class="lived"><h2 class="sec">The family here</h2>${[...p.entries].sort(byRecent).map((x) => { const l = placeLine(p, x);
       return `<div class="lifeline"><a class="card mid" href="${link(x)}" data-entry="${x.id}">${face(x)}<span class="who"><span class="name">${x.e.title}</span>${x.e.dates ? `<span class="dates">${x.e.dates}</span>` : ""}</span></a>${l ? `<p><a href="${link(x)}?at=${l.bi}">${esc(l.s)}</a></p>` : ""}</div>`; }).join("")}</section>
     ${ph.length > (lead ? 1 : 0) || pa.length ? `<section class="album">${ph.length > (lead ? 1 : 0) ? `<h2>Photographs</h2>${grid(ph.filter((q) => q !== lead), "photos")}` : ""}${folded("Clippings and documents", pa)}</section>` : ""}
     <p class="guide note">Pictures are here because their captions name the place.</p>
