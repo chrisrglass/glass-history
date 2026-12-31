@@ -248,7 +248,7 @@ sup.ref:hover{background:var(--c);color:#fff}
 .map{width:100%;height:auto;display:block;overflow:hidden;stroke:none}
 .land{fill:#f3f1ec;stroke:#d3cec2;stroke-width:.8}
 .route{fill:none;stroke-width:1.5;opacity:.34;stroke-linecap:round}
-.atlas .route{stroke-width:2;opacity:.75}
+.atlas .route{stroke-width:2;opacity:.9}
 .legend{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin:0 0 10px;padding:0;font:400 15px var(--didot)}
 .legend li{display:flex;align-items:center;gap:8px}
 .legend li::before{content:"";width:26px;height:3px;background:var(--c)}
@@ -538,3 +538,12 @@ video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#16130f}
   .feature figcaption{padding-top:16px}
   .front{padding-top:76px}
 }
+
+/* ---------- one family's line at a time ---------- */
+.legend button{font:inherit;padding:8px 0;cursor:pointer}
+.legend li{cursor:pointer;transition:opacity .2s}
+.legend li.off{opacity:.35}
+.atlas .reach{fill:none;stroke:transparent;stroke-width:14;vector-effect:non-scaling-stroke;pointer-events:stroke}
+.atlas .route,.atlas .mark{transition:opacity .2s}
+.atlas .route.off{opacity:.07}
+.atlas .mark.off{opacity:.15}

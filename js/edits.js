@@ -120,3 +120,16 @@
     else c.blocks.splice(kind === "before" ? i : i + 1, 0, { type: "p", html: text, page: b.page, entry: b.entry });
   }));
 })();
+// Family line colours, chosen to stay distinct for colour-blind readers, 30 December 2026. Old (from the book) -> website.
+(() => {
+  const NEW = {
+    "#2f4a3a": "#0b5a55", // Glass: green
+    "#a4472c": "#72220f", // Hunter: rust
+    "#2f3b52": "#2f4fb8", // Hamner: blue
+    "#8a6a1f": "#8c6800", // Dittmar: gold
+  };
+  const swap = (s) => s.replace(/#[0-9a-f]{6}/gi, (h) => NEW[h.toLowerCase()] || h);
+  const B = window.BOOK;
+  [...B.parts, ...B.chapters, ...B.front.contents].forEach((o) => o.color && (o.color = swap(o.color)));
+  B.front.map.svg = swap(B.front.map.svg);
+})();

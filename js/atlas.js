@@ -13,14 +13,16 @@ function atlas(only) {
   const austin = P.find((p) => p.id === "austin"), hub = austin && at(austin);
   /* routes from out of state stop at a general "Texas" point; bring them to Austin */
   const outer = inner(M.usa, "path.route").replace(/408(\.3)?[ ,]594(\.9)?/g, hub.x.toFixed(1) + "," + hub.y.toFixed(1));
+  const roads = (s) => s.replace(/<path [^>]*?stroke="(#[0-9a-f]+)"[^>]*>(<\/path>)?/gi, (m, c) => { const l = LINES.find((k) => PART[k].color === c); if (!l) return m;
+    return m.replace("<path ", `<path data-line="${l}" `) + m.replace('class="route"', `class="reach" data-line="${l}"`); });
   const marks = P.filter((p) => !p.origin && at(p) && (!only || only.has(p.id))).map((p) => { const d = at(p), a = p.id === "austin", c = M.at[p.id].open ? "#fff" : a ? "#1d1a16" : p.color;
-    return `<a href="#/place/${p.id}" class="mark${p.inset ? " in-tx" : ""}" data-place="${p.id}" data-x="${d.x}" data-y="${d.y}" aria-label="${esc(p.name)}"><circle class="hit" r="13"/><circle class="dot" r="${a ? 6.5 : 4.5}" fill="${c}" stroke="${a ? c : p.color}"/><text>${esc(p.name)}</text></a>`; }).join("");
+    return `<a href="#/place/${p.id}" class="mark${p.inset ? " in-tx" : ""}" data-place="${p.id}" data-line="${p.line}"${p.id === "galveston" ? ' data-also="dittmar"' : ""} data-x="${d.x}" data-y="${d.y}" aria-label="${esc(p.name)}"><circle class="hit" r="13"/><circle class="dot" r="${a ? 6.5 : 4.5}" fill="${c}" stroke="${a ? c : p.color}"/><text>${esc(p.name)}</text></a>`; }).join("");
   return `<div class="atlas"${only ? " data-own" : ""}><div class="zoom"><button data-view="all">Everywhere</button><button data-view="tx">Texas</button><span><button data-zoom="0.6667" aria-label="Zoom in">+</button><button data-zoom="1.5" aria-label="Zoom out">−</button></span></div>
-    ${only ? "" : legend()}<svg class="map all" role="group" aria-label="Map of the places in the family’s records">${inner(M.usa, "path.land")}${only ? "" : `${outer}<g transform="${TX.css}">${inner(M.texas, "path.route")}</g>`}${marks}</svg></div>`;
+    ${only ? "" : legend()}<svg class="map all" role="group" aria-label="Map of the places in the family’s records">${inner(M.usa, "path.land")}${only ? "" : `${roads(outer)}<g transform="${TX.css}">${roads(inner(M.texas, "path.route"))}</g>`}${marks}</svg></div>`;
 }
 
 /* the roads are drawn in the color of the family line that took them */
-const legend = () => `<ul class="legend" aria-label="Color of each family’s path">${LINES.map((l) => `<li style="--c:${PART[l].color}">${PART[l].title.replace(/^The | line$/g, "")}</li>`).join("")}</ul>`;
+const legend = () => `<ul class="legend" aria-label="Color of each family’s path">${LINES.map((l) => `<li style="--c:${PART[l].color}" data-line="${l}"><button type="button" aria-pressed="false">${PART[l].title.replace(/^The | line$/g, "")}</button></li>`).join("")}</ul>`;
 
 function wireAtlas(root) {
   const box = root.querySelector(".atlas"); if (!box) return;
@@ -109,4 +111,28 @@ function wireAtlas(root) {
   v = VIEW && !box.hasAttribute("data-own") ? { ...VIEW } : full(); draw();
   if (window.ResizeObserver) { let last = svg.clientWidth; const ro = new ResizeObserver(() => { if (!svg.isConnected) return ro.disconnect(); if (svg.clientWidth !== last) { last = svg.clientWidth; draw(); } }); ro.observe(svg); }
   if (document.fonts) document.fonts.ready.then(() => svg.isConnected && draw());
+  wireSolo(box);
+}
+
+/* show one family's line alone: hover or focus to look, tap (or Enter) to hold */
+function wireSolo(box) {
+  if (!box.querySelector(".legend")) return;
+  const all = [...box.querySelectorAll("[data-line]")];
+  let held = null, touch = false;
+  const show = (line) => {
+    all.forEach((n) => n.classList.toggle("off", !!line && n.dataset.line !== "family" && n.dataset.line !== line && n.dataset.also !== line));
+    box.querySelectorAll(".legend li").forEach((li) => li.firstElementChild.setAttribute("aria-pressed", li.dataset.line === held));
+  };
+  const lineOf = (t) => t.closest && t.closest(".legend li, path[data-line]");
+  box.addEventListener("pointerover", (e) => { const n = lineOf(e.target); if (n && e.pointerType === "mouse") show(n.dataset.line); });
+  box.addEventListener("pointerout", (e) => { if (lineOf(e.target) && e.pointerType === "mouse") show(held); });
+  box.addEventListener("focusin", (e) => { const n = lineOf(e.target); if (n && e.target.matches(":focus-visible")) show(n.dataset.line); });
+  box.addEventListener("focusout", (e) => { if (lineOf(e.target)) show(held); });
+  box.addEventListener("pointerdown", (e) => { touch = e.pointerType !== "mouse"; });
+  box.addEventListener("click", (e) => {
+    const n = lineOf(e.target), keys = !e.detail;
+    if (n && (touch || keys)) { held = held === n.dataset.line ? null : n.dataset.line; show(held); }
+    else if (!n && held && e.target.closest("svg") && !e.target.closest(".mark")) { held = null; show(); }
+  });
+  box.addEventListener("keydown", (e) => { if (e.key === "Escape") { held = null; show(); } });
 }
