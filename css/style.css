@@ -550,3 +550,6 @@ video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#16130f}
 .atlas .route,.atlas .mark{transition:opacity .2s}
 .atlas .route.off{opacity:.07}
 .atlas .mark.off{opacity:.15}
+.results .filmlist ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px;padding-top:12px}
+.results .filmlist h3{font-size:19px}.results .filmlist .words>p{font-size:15px}
+@media (max-width:600px){.results .filmlist ol{grid-template-columns:repeat(2,minmax(0,1fr))}}

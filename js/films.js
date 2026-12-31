@@ -33,6 +33,36 @@ const REELS = [
   { file: "almost-an-hour-early", title: "Almost an Hour Early", years: "1735–2016", time: "7:59", page: "the-glasses-of-rose-hill-and-glen-burnie",
     lede: "In April 2016 Coleman Glass reached a Virginia museum before it opened. Then a second car pulled into the parking lot.", invite: "Visit the Rose Hill and Glen Burnie page" }
 ];
+/* the people, places and things each narration names, so search can offer the film */
+const NAMED = {
+  "iceman": "Tony Glass|Jimmie Ella Lee|Louise Hunter|Polar Ice Cream Company|North Pole|Santa Claus|Austin|Travis County|Central Texas|West Sixth Street|Rockwood|Junior Chamber of Commerce|Boy Scout|Red Cross",
+  "kind-people": "Paul Hamner|Paul J. Hamner|Alma Hamner|John Dittmar|Austin City Council|Rosedale Avenue|Austin American-Statesman|United States Post Office|Austin",
+  "going-with-whom": "Coleman Day Glass|Dorothy Faye Hamner|Paul Hamner|Tony Glass|McCallum High School|University of Texas|Austin American|Delta Tau Music Society|Hyde Park Christian Church|Rosedale|Eagle Scout|St. Patrick's Day|Austin",
+  "drink-on-texas": "Robert Taylor Glass|Wick Fowler|Henry Fox|Allan Shivers|William O'Dwyer|Sloan Simpson|Dwight David Eisenhower|Operation Waterlift|Highland Lakes|Texas Hill Country|Texas State Capitol|New York City|Houston|Dallas|Denison|Austin|Normandy|United States Army",
+  "marriage-announced": "Paul James Hamner|Alma Mathilda Dittmar|Tillie Dittmar|Reverend and Mrs. Edwin Hamner|Austin High School|Jefferson Standard Life Insurance Company|Internal Revenue Service|Hyde Park Christian Church|Elgin|Valentine's Day|Austin",
+  "you-need-not-stop": "Harriet Frances Smith|Sue Smith Hamner|Paul Hamner|Alma Hamner|Darthula Walker|The Geography of Texas|Fort Worth Chamber of Commerce|Huntsville|New England Conservatory|Boston|Texas Christian University|College of Music|Chicago|Cornell|Peabody College|Nashville|San Antonio|El Paso|Galveston|Phelps",
+  "ill-be-right-up-there": "Robert Taylor Glass|Alvin Propps|Bill Drake|Will Johnson|Lions Municipal Golf Course|Texas State Amateur Golf Association|Brown v. Board of Education|United States Supreme Court|National Register|City Hall|East Austin|Depression|Austin",
+  "the-papers-exaggerate-so": "Urbin Smith|Sue Smith|Harriet Smith|Mrs. Beal|Mrs. Howard|Mary Smith|Huntsville|Galveston Bagging and Twine Factory|Texas A&M|Gulf of Mexico|Galveston hurricane storm|Dallas",
+  "her-hands": "Emilie Wende Dittmar|George Dittmar|Rosa Dittmar|Ehrlichs|Feuerbachers|Von Quintuses|Spillmanns|Pleasant Hill|Confederate|German|Australia|Atlantic Ocean|Austin American|Austin",
+  "three-days-a-year": "Agnes Wende|Wilhelm Wende|Johannes Gottlieb Przygoda|Johanna Eleonore Meyer|Prussia|Adelaide|Australia|State of Texas|St. John's Day|St. Michael's Day|New Year's Day|Austin",
+  "eight-years-old": "David Hamner|The Power of Hope|Austin American|Avenue F|University of Texas Longhorn Band|Army|Texas State Guard|Walla Walla|Washington|Travis County|Austin",
+  "curved-end-of-a-cane": "Reverend Edwin Daniel Hamner|Rosa Susan Sue Smith Hamner|Mary Smith|Urbin Smith|Huntsville|San Antonio|Chicago World's Fair|Phelps|Galveston|Houston|Austin",
+  "the-man-who-ran-second": "Robert Taylor Glass|Tom Miller|Bill Drake|Joe Crow|Oscar Holcombe|Missouri Pacific Railroad|MoPac|Railroad Boulevard|Polar Ice Cream Company|Soap Box Derby|West Sixth Street|Colorado Street|Brazos|West Austin|Austin Statesman|San Antonio|Dallas|Fort Worth|Houston|Corpus Christi|Austin",
+  "almost-an-hour-early": "Coleman Glass|Dorothy Glass|Samuel Glass|Thomas Glass|Catherine Kitty Wood Glass|William Wood Glass|Julian Wood Glass Jr.|Julia Glass|Ella Glass|R. Lee Taylor|Museum of the Shenandoah Valley|Julian Wood Glass Jr. Collection|Face to Face|Founders Gallery|Glen Burnie|Rose Hill|Winchester|Virginia|Shenandoah Valley|Yorktown|Franklin|Tennessee|Nowata|Oklahoma|Ireland|Harvard|Gainsborough|Reynolds|Gilbert Stuart|Boy Scout|National Achievement Award|Austin",
+  "in-cadence-wave": "Lucile Hamner|Albina Redner|Hamner Bible|United States Army|Women's Army Corps WAC|United States Navy|Second World War|University of Texas|University of Chicago|University of Nevada|Phi Beta Kappa|Indian Service|Stewart Indian School|Western Shoshone|Carson City|Nevada|Fort Des Moines|Iowa|William Beaumont General Hospital|El Paso|Distinguished Service Award|Secretary of the Interior|Pan American Airways Flight 4|Kingston|Jamaica|Miami|Florida|Mexico|Japan|Thailand|Philippines|Australia|New Zealand|South Pacific|Italy|Avenue F|Austin",
+};
+function filmHits(q) {
+  const words = fold(q).split(/[^a-z0-9&']+/).filter(Boolean);
+  if (!words.length || /^\d+$/.test(words.join(""))) return "";
+  /* every word typed has to begin a word of the same name, or of the title */
+  const starts = (name) => { const t = fold(name).split(/[^a-z0-9&']+/); return words.every((w) => t.some((x) => x.startsWith(w))); };
+  /* a film's main subjects are listed first, so they outrank a passing mention */
+  const rank = (f) => [f.title, ...NAMED[f.file].split("|")].findIndex(starts);
+  const hits = REELS.filter((f) => rank(f) >= 0).sort((a, b) => rank(a) - rank(b));
+  if (!hits.length) return "";
+  const list = (a) => `<ol>${a.map((f) => filmRow(f.file)).join("")}</ol>`;
+  return `<section class="filmlist found"><h2>Films <small>${hits.length}</small></h2>${list(hits.slice(0, 3))}${hits.length > 3 ? `<details class="more"><summary>${hits.length - 3} more</summary>${list(hits.slice(3))}</details>` : ""}</section>`;
+}
 const reelsOf = (id) => REELS.filter((f) => f.page === id);
 const player = (f) => `<div class="screen"><video playsinline webkit-playsinline preload="none" src="video/${f.file}.mp4?v=1231" width="1280" height="720" poster="video/${f.file}.jpg?v=1231" aria-label="Film: ${esc(f.title)}"></video><button data-play aria-label="Play: ${esc(f.title)}"><span class="tri" aria-hidden="true"></span></button></div>`;
 const filmCall = (list) => !list.length ? "" : `<p><a class="watch" href="#films"><span class="tri" aria-hidden="true"></span>${list.length > 1 ? "Watch the films" : "Watch the film"}</a></p>`;

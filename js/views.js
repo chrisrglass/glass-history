@@ -69,6 +69,7 @@ function results(q) {
   const f = fold(q.trim()); if (f.length < 2) return "";
   const I = index(), words = f.split(/\s+/), has = (s) => words.every((w) => s.includes(w));
   const out = [];
+  const reels = filmHits(f); if (reels) out.push(reels);
   /* a reader who types their own name is offered their family page; not offered for anyone who has died */
   const mayBeYou = (r) => { if (r.named) return !!r.spouse && r.gen <= 1;
     const [a, b] = String((PERSON(r.key) || {}).dates || "").split(/[-–]/).map((t) => +(String(t || "").match(/(1[6-9]|20)\d\d/) || [0])[0]);
