@@ -18,6 +18,8 @@ const REELS = [
     lede: "Polio put Tony Glass on crutches. It did not stop him pestering the girls, making the honor roll or getting close to that ambition.", invite: "Spend more time with Tony and Louise" },
   { file: "marriage-announced", title: "Secret Wedding", years: "1941", time: "4:07", page: "paul-hamner-and-alma-dittmar",
     lede: "Alma Dittmar married Paul Hamner in February 1941 and stayed “Miss Dittmar” at work until July, when her mother told the newspaper.", invite: "Read Alma and Paul’s story" },
+  { file: "the-promise", title: "The Promise", years: "1945–1999", time: "4:16", page: "james-cannon-jimmy-gentry",
+    lede: "A soldier from Missouri who never got a letter asked to read Jimmy Gentry’s mail. Fifty-four years later, he still had one question.", invite: "Meet Jimmy Gentry" },
   { file: "the-man-who-ran-second", title: "The Mayor", years: "1949–1951", time: "3:46", page: "robert-taylor-glass",
     lede: "Taylor Glass finished second and became mayor of Austin. Later he beat five other Texas mayors in a soap box race.", invite: "Meet Taylor Glass" },
   { file: "drink-on-texas", title: "Have a Drink on Texas", years: "December 1949", time: "3:57", page: "robert-taylor-glass",
@@ -35,6 +37,7 @@ const REELS = [
 ];
 /* the people, places and things each narration names, so search can offer the film */
 const NAMED = {
+  "the-promise": "Jimmy Gentry|Rebecca Channell Gentry|James Cannon Gentry|Jack|Mr. Jennings|First Presbyterian Church|Franklin High School|Franklin|Tennessee|Würzburg|Germany|Missouri|Pennsylvania|Second World War",
   "iceman": "Tony Glass|Jimmie Ella Lee|Louise Hunter|Polar Ice Cream Company|North Pole|Santa Claus|Austin|Travis County|Central Texas|West Sixth Street|Rockwood|Junior Chamber of Commerce|Boy Scout|Red Cross",
   "kind-people": "Paul Hamner|Paul J. Hamner|Alma Hamner|John Dittmar|Austin City Council|Rosedale Avenue|Austin American-Statesman|United States Post Office|Austin",
   "going-with-whom": "Coleman Day Glass|Dorothy Faye Hamner|Paul Hamner|Tony Glass|McCallum High School|University of Texas|Austin American|Delta Tau Music Society|Hyde Park Christian Church|Rosedale|Eagle Scout|St. Patrick's Day|Austin",
@@ -73,6 +76,7 @@ const HOOKS = [
   ["almost-an-hour-early", "Two families, one locked museum, and a very old connection."],
   ["the-man-who-ran-second", "The man who beat him nominated him for mayor."],
   ["ill-be-right-up-there", "Two Black golfers, a segregated course, and a mayor’s choice."],
+  ["the-promise", "A soldier who never got mail remembered one girl’s name."],
   ["going-with-whom", "The paper reported everything except how they fell in love."],
   ["marriage-announced", "She hid her wedding from her boss for five months."],
   ["eight-years-old", "At eight, a dynamite cap went off in his hand."],
@@ -87,7 +91,7 @@ const HOOKS = [
 ];
 /* grouped by what kind of story it is, so a visitor can choose */
 const THEMES = [
-  ["Love", ["going-with-whom", "marriage-announced", "curved-end-of-a-cane"]],
+  ["Love", ["the-promise", "going-with-whom", "marriage-announced", "curved-end-of-a-cane"]],
   ["Nerve", ["ill-be-right-up-there", "eight-years-old", "iceman", "her-hands"]],
   ["Surprises", ["the-man-who-ran-second", "drink-on-texas", "you-need-not-stop", "the-papers-exaggerate-so"]],
   ["Greetings", ["almost-an-hour-early", "in-cadence-wave", "kind-people", "three-days-a-year"]]
