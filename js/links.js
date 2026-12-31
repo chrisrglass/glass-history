@@ -155,5 +155,12 @@
     if (!hit) missed.push(`${from} -> ${to}: ${anchor}`);
   }));
   if (missed.length) console.warn("links: not placed:\n" + missed.join("\n"));
+  /* outside recordings: a line at the end of the first paragraph under the named heading */
+  [["james-cannon-jimmy-gentry", "Speaking", "https://digital.lib.utk.edu/concern/audios/791cf3b8-790a-424e-b684-2ba176ba9eb6",
+    "Hear him in his 22 July 2000 oral history at the University of Tennessee Libraries"]].forEach(([id, heading, href, words]) => {
+    const bs = E[id] ? E[id].blocks : [], h = bs.findIndex(({ b }) => b.type === "heading" && b.html === heading), hit = h >= 0 && bs.slice(h + 1).find(({ b }) => b.type === "p");
+    if (hit) hit.b.html += ` <a class="bio" href="${href}" target="_blank" rel="noopener">${words}</a>.`;
+    else missed.push(`${id}: ${heading}`);
+  });
   window.LINKS = { made, missed };
 })();
