@@ -22,7 +22,7 @@ const REELS = [
     lede: "Taylor Glass came in second and became mayor of Austin. Then he took on five other Texas mayors in San Antonio.", invite: "Meet Taylor Glass" },
   { file: "drink-on-texas", title: "Have a Drink on Texas", years: "December 1949", time: "3:57", page: "robert-taylor-glass",
     lede: "New York was short of water, so a truckload left Austin with an official letter from the mayor.", invite: "Meet Mayor Taylor Glass" },
-  { file: "ill-be-right-up-there", title: "I’ll Be Right Up There", years: "About 1950", time: "5:22", page: "robert-taylor-glass",
+  { file: "ill-be-right-up-there", title: "I’ll Be Right Up There", years: "About 1950", time: "5:29", page: "robert-taylor-glass",
     lede: "Two Black golfers were playing Austin’s segregated city course, and City Hall called the mayor.", invite: "Learn more about Taylor Glass" },
   { file: "going-with-whom", title: "Who Is or Isn’t Going with Whom", years: "1963–1968", time: "4:16", page: "coleman-glass-and-dorothy-hamner",
     lede: "They grew up on the same Austin street. The newspaper reported a great deal, but never how the two of them started.", invite: "Visit Coleman and Dorothy’s page" },
