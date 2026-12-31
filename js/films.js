@@ -27,7 +27,9 @@ const REELS = [
   { file: "going-with-whom", title: "Down the Street", years: "1963–1968", time: "4:16", page: "coleman-glass-and-dorothy-hamner",
     lede: "Austin’s papers reported birthday parties, music recitals and bridesmaids’ dresses. They missed how two children a block apart on Rosedale fell for each other.", invite: "Visit Coleman and Dorothy’s page" },
   { file: "kind-people", title: "Letter to the Editor", years: "1974–1981", time: "3:45", page: "paul-hamner-and-alma-dittmar",
-    lede: "Paul Hamner wrote to the paper when something was wrong. In 1974 he wrote to thank two strangers who had stopped for his wife’s brother, stricken beside an expressway.", invite: "Get to know Paul and Alma" }
+    lede: "Paul Hamner wrote to the paper when something was wrong. In 1974 he wrote to thank two strangers who had stopped for his wife’s brother, stricken beside an expressway.", invite: "Get to know Paul and Alma" },
+  { file: "in-cadence-wave", title: "In Cadence, Wave", years: "1919–1962", time: "6:16", page: "lucile-and-edward-hamner",
+    lede: "Lucile Hamner joined the Army at forty-three. Her Army hospital in El Paso also sent for another woman, one who had learned to play the tuba.", invite: "Meet Lucile Hamner" }
 ];
 const reelsOf = (id) => REELS.filter((f) => f.page === id);
 const player = (f) => `<div class="screen"><video playsinline preload="none" width="1280" height="720" poster="video/${f.file}.jpg?v=1231" aria-label="Film: ${esc(f.title)}"><source src="video/${f.file}.mp4?v=1231" type="video/mp4"></video><button data-play aria-label="Play: ${esc(f.title)}"><span class="tri" aria-hidden="true"></span></button></div>`;
@@ -36,6 +38,7 @@ const filmBand = (list) => !list.length ? "" : `<section class="feature${list.le
   `<figure>${player(f)}<figcaption><p class="kick">Film · ${f.time}</p><h2>${f.title}</h2><p>${f.lede}</p><a class="invite" href="#/films">See all the films</a></figcaption></figure>`).join("")}</section>`;
 /* the Films page leads with the stories most likely to stop a visitor, each with a one-line hook */
 const HOOKS = [
+  ["in-cadence-wave", "A sergeant’s order you will not find in any manual."],
   ["the-man-who-ran-second", "The man who beat him nominated him for mayor."],
   ["ill-be-right-up-there", "Two Black golfers, a segregated course, and a mayor’s choice."],
   ["going-with-whom", "The paper reported everything except how they fell in love."],
@@ -55,7 +58,7 @@ const THEMES = [
   ["Love", ["going-with-whom", "marriage-announced", "curved-end-of-a-cane"]],
   ["Nerve", ["ill-be-right-up-there", "eight-years-old", "iceman", "her-hands"]],
   ["Surprises", ["the-man-who-ran-second", "drink-on-texas", "you-need-not-stop", "the-papers-exaggerate-so"]],
-  ["Letters", ["kind-people", "three-days-a-year"]]
+  ["Greetings", ["in-cadence-wave", "kind-people", "three-days-a-year"]]
 ];
 function filmRow(file) {
   const f = REELS.find((r) => r.file === file), x = E[f.page];

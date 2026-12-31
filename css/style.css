@@ -26,6 +26,7 @@ h1:focus{outline:none}
 #nav{display:flex;gap:34px}
 #nav a{font:500 16px/1 var(--label);padding:16px 2px;position:relative}
 #nav a::after{content:"";position:absolute;left:2px;right:2px;bottom:9px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+#nav .tri{display:inline-block;margin-right:7px}
 #nav a:hover::after,#nav a[aria-current]::after{transform:none}
 #bar .find{width:44px;height:44px;display:grid;place-items:center;margin-right:-11px}
 svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
@@ -369,7 +370,7 @@ sup.ref:hover{background:var(--c);color:#fff}
   body{font-size:18px;padding-bottom:calc(58px + env(safe-area-inset-bottom))}
   [data-at=home]{padding-bottom:0}
   #bar .home{font-size:21px}
-  #nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding-bottom:env(safe-area-inset-bottom)}
+  #nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding-bottom:env(safe-area-inset-bottom)}
   #nav a{text-align:center;padding:21px 0;font-size:16px}#nav a::after{left:34%;right:34%;bottom:12px}
   .viewing #nav{display:none}
   .front{padding-bottom:8px}
@@ -507,7 +508,7 @@ video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#16130f}
 .screen>button:hover .tri{background:var(--ink)}
 .watch{display:inline-flex;align-items:center;gap:11px;background:var(--ink);color:#fff;font:500 15px/1 var(--label);letter-spacing:.02em;padding:14px 20px}
 .watch:hover{background:#45392c}
-.watch .tri{width:0;height:0;border-style:solid;border-width:5.5px 0 5.5px 9px;border-color:transparent transparent transparent currentColor}
+.watch .tri,#nav .tri{width:0;height:0;border-style:solid;border-width:5.5px 0 5.5px 9px;border-color:transparent transparent transparent currentColor}
 .front{position:relative}
 .front>.watch{position:absolute;top:20px;right:var(--gut);z-index:2}
 .opening .id>p>.watch{margin-top:18px}
