@@ -117,7 +117,7 @@ function line(l) {
   const P = PART[l], d = P.divider, dv = PIC["part:" + l], list = lineEntries(l), gens = {}, cousins = [];
   list.forEach((x) => (x.gen == null ? cousins.push(x) : (gens[x.gen] = gens[x.gen] || []).push(x)));
   const row = (name, xs) => `<section class="gen"><h2>${name}</h2><div class="cards">${xs.sort((a, b) => !a.nos.length - !b.nos.length || a.i - b.i).map((x) => card(x, { rel: true })).join("")}</div></section>`;
-  return { title: plain(P.title), html: `<div class="wrap" style="--c:${P.color}">
+  return { title: plain(P.title), html: `<div class="wrap linepage" style="--c:${P.color}">
     ${tabs(l)}
     <header class="linehead"><div><h1>${P.title}</h1><p>${d.subtitle}</p><p class="guide">Generations are counted from Elizabeth, Christopher and Kimberly.</p></div><figure><button ${picAttr(dv)}>${img(first(dv), dv.html, { eager: true })}</button><figcaption>${dv.html}</figcaption></figure></header>
     ${Object.keys(gens).sort((a, b) => a - b).map((g) => row(genName(+g) + (gens[g].every((x) => x.nos.length) ? "" : "’ generation"), gens[g])).join("")}
