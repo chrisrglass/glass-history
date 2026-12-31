@@ -12,7 +12,7 @@ const REELS = [
     lede: "Urbin Smith came through the Galveston hurricane, and then did not want to talk about it.", invite: "Get to know Urbin Smith" },
   { file: "eight-years-old", title: "Eight Years Old", years: "1922", time: "3:35", page: "david-p-hamner",
     lede: "A dynamite cap went off in David Hamner’s hands. This is what he did next.", invite: "Follow David Hamner’s life" },
-  { file: "you-need-not-stop", title: "You Need Not Stop", years: "1923", time: "4:40", page: "harriet-frances-smith",
+  { file: "you-need-not-stop", title: "You Need Not Stop", years: "1923", time: "4:50", page: "harriet-frances-smith",
     lede: "A geography book told Texas children they need not stop to see Fort Worth’s other industries. Harriet Smith helped write it.", invite: "Discover Harriet Smith’s life" },
   { file: "iceman", title: "Iceman at the North Pole", years: "1936–1959", time: "4:42", page: "tony-glass-and-louise-hunter",
     lede: "Tony Glass told his yearbook he wanted to be an iceman at the North Pole. He came close.", invite: "Spend more time with Tony and Louise" },
