@@ -1237,7 +1237,7 @@ window.NAMES = [["Adam (enslaved)",["samuel-fielding-glass"]],
 ["Spillman, Henry (son of Lydia)",["joseph-beck-and-mathilde-neuman"]],
 ["Spillman, Otto",["joseph-beck-and-mathilde-neuman"]],
 ["Spillmann, Edward",["george-dittmar-and-emilie-wende"]],
-["Spillmann, Henry",["george-dittmar-and-emilie-wende"]],
+
 ["Stapp, Cara Benton (Glass)",["william-scruggs-glass"]],
 ["Stayton, Chief Justice",["william-scruggs-glass"]],
 ["Stephen (enslaved)",["samuel-fielding-glass"]],

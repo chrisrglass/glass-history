@@ -3,31 +3,31 @@
 /* in the order of the stories they tell */
 const REELS = [
   { file: "her-hands", title: "Her Hands", years: "1849–1938", time: "3:38", page: "george-dittmar-and-emilie-wende",
-    lede: "Emilie Wende Dittmar plowed with oxen, had eleven children, and carried the scars of one day on her hands.", invite: "Meet Emilie and George Dittmar" },
-  { file: "three-days-a-year", title: "Three Days a Year", years: "1854", time: "3:44", page: "carl-wende-and-agnes-przygode",
-    lede: "Six months after reaching Texas, Agnes Wende wrote to her brother in Australia and asked him to come.", invite: "Read more about Agnes and Carl Wende" },
+    lede: "Emilie Dittmar plowed Texas soil behind a team of oxen and had eleven children. Her birthday guest lists show what came of it.", invite: "Meet Emilie and George Dittmar" },
+  { file: "three-days-a-year", title: "Come to Texas", years: "1854", time: "3:44", page: "carl-wende-and-agnes-przygode",
+    lede: "Six months after reaching Texas, Agnes Wende wrote to coax her brother over from Australia. Word from his family came 148 years later.", invite: "Read more about Agnes and Carl Wende" },
   { file: "curved-end-of-a-cane", title: "The Curved End of a Cane", years: "1900", time: "3:10", page: "edwin-hamner-and-sue-smith",
-    lede: "Sue Smith tried to get away from a young man on a train. Fifty years later a newspaper told it differently.", invite: "Visit Sue and Edwin Hamner’s page" },
-  { file: "the-papers-exaggerate-so", title: "The Papers Exaggerate So", years: "September 1900", time: "3:24", page: "asa-urbin-smith",
-    lede: "Urbin Smith came through the Galveston hurricane, and then did not want to talk about it.", invite: "Get to know Urbin Smith" },
-  { file: "eight-years-old", title: "Eight Years Old", years: "1922", time: "3:35", page: "david-p-hamner",
-    lede: "A dynamite cap went off in David Hamner’s hands. This is what he did next.", invite: "Follow David Hamner’s life" },
-  { file: "you-need-not-stop", title: "You Need Not Stop", years: "1923", time: "4:50", page: "harriet-frances-smith",
-    lede: "A geography book told Texas children they need not stop to see Fort Worth’s other industries. Harriet Smith helped write it.", invite: "Discover Harriet Smith’s life" },
+    lede: "Sue Smith faked a nap to get rid of a young man on a train. Fifty years later, he gave the newspaper his version of that ride.", invite: "Visit Sue and Edwin Hamner’s page" },
+  { file: "the-papers-exaggerate-so", title: "The Storm", years: "September 1900", time: "3:24", page: "asa-urbin-smith",
+    lede: "Urbin Smith spent the night of the 1900 Galveston hurricane in a mill and walked out past the dead. Then a neighbor back home asked about it.", invite: "Get to know Urbin Smith" },
+  { file: "eight-years-old", title: "The Power of Hope", years: "1922", time: "3:35", page: "david-p-hamner",
+    lede: "David Hamner lost a thumb and two fingers. He went on to play in the Longhorn Band and to write to some fifty men away at war.", invite: "Follow David Hamner’s life" },
+  { file: "you-need-not-stop", title: "World Under Her Thumb", years: "1923", time: "4:50", page: "harriet-frances-smith",
+    lede: "Harriet Smith helped write a Texas geography that said Fort Worth’s other industries were not worth a stop. Fort Worth weighed going to court.", invite: "Discover Harriet Smith’s life" },
   { file: "iceman", title: "Iceman at the North Pole", years: "1936–1959", time: "4:42", page: "tony-glass-and-louise-hunter",
-    lede: "Tony Glass told his yearbook he wanted to be an iceman at the North Pole. He came close.", invite: "Spend more time with Tony and Louise" },
-  { file: "marriage-announced", title: "Marriage Announced", years: "1941", time: "4:07", page: "paul-hamner-and-alma-dittmar",
-    lede: "Alma Dittmar married Paul Hamner and kept it from her employer for five months.", invite: "Read Alma and Paul’s story" },
-  { file: "the-man-who-ran-second", title: "The Man Who Ran Second", years: "1949–1951", time: "3:46", page: "robert-taylor-glass",
-    lede: "Taylor Glass came in second and became mayor of Austin. Then he took on five other Texas mayors in San Antonio.", invite: "Meet Taylor Glass" },
+    lede: "Polio put Tony Glass on crutches. It did not stop him pestering the girls, making the honor roll or getting close to that ambition.", invite: "Spend more time with Tony and Louise" },
+  { file: "marriage-announced", title: "Secret Wedding", years: "1941", time: "4:07", page: "paul-hamner-and-alma-dittmar",
+    lede: "Alma Dittmar married Paul Hamner in February 1941 and stayed “Miss Dittmar” at work until July, when her mother told the newspaper.", invite: "Read Alma and Paul’s story" },
+  { file: "the-man-who-ran-second", title: "The Mayor", years: "1949–1951", time: "3:46", page: "robert-taylor-glass",
+    lede: "Taylor Glass finished second and became mayor of Austin. Later he beat five other Texas mayors in a soap box race.", invite: "Meet Taylor Glass" },
   { file: "drink-on-texas", title: "Have a Drink on Texas", years: "December 1949", time: "3:57", page: "robert-taylor-glass",
-    lede: "New York was short of water, so a truckload left Austin with an official letter from the mayor.", invite: "Meet Mayor Taylor Glass" },
-  { file: "ill-be-right-up-there", title: "I’ll Be Right Up There", years: "About 1950", time: "5:29", page: "robert-taylor-glass",
-    lede: "Two Black golfers were playing Austin’s segregated city course, and City Hall called the mayor.", invite: "Learn more about Taylor Glass" },
-  { file: "going-with-whom", title: "Who Is or Isn’t Going with Whom", years: "1963–1968", time: "4:16", page: "coleman-glass-and-dorothy-hamner",
-    lede: "They grew up on the same Austin street. The newspaper reported a great deal, but never how the two of them started.", invite: "Visit Coleman and Dorothy’s page" },
-  { file: "kind-people", title: "Kind People", years: "1974–1981", time: "3:45", page: "paul-hamner-and-alma-dittmar",
-    lede: "Paul Hamner wrote to the newspaper when something was not done right. Once he wrote to thank two strangers.", invite: "Get to know Paul and Alma" }
+    lede: "Mayor Taylor Glass certified the water fit to drink, raised a toast and saw 3,000 gallons off by truck to thirsty New York.", invite: "Meet Mayor Taylor Glass" },
+  { file: "ill-be-right-up-there", title: "Let Them Play!", years: "About 1950", time: "5:29", page: "robert-taylor-glass",
+    lede: "City Hall wanted to know what to do about two Black golfers on Austin’s city course. As Mayor Taylor Glass told it: “we went on and let them play.”", invite: "Learn more about Taylor Glass" },
+  { file: "going-with-whom", title: "Down the Street", years: "1963–1968", time: "4:16", page: "coleman-glass-and-dorothy-hamner",
+    lede: "Austin’s papers reported birthday parties, music recitals and bridesmaids’ dresses. They missed how two children a block apart on Rosedale fell for each other.", invite: "Visit Coleman and Dorothy’s page" },
+  { file: "kind-people", title: "Letter to the Editor", years: "1974–1981", time: "3:45", page: "paul-hamner-and-alma-dittmar",
+    lede: "Paul Hamner wrote to the paper when something was wrong. In 1974 he wrote to thank two strangers who had stopped for his wife’s brother, stricken beside an expressway.", invite: "Get to know Paul and Alma" }
 ];
 const reelsOf = (id) => REELS.filter((f) => f.page === id);
 const player = (f) => `<div class="screen"><video playsinline preload="none" width="1280" height="720" poster="video/${f.file}.jpg" aria-label="Film: ${esc(f.title)}"><source src="video/${f.file}.mp4" type="video/mp4"></video><button data-play aria-label="Play: ${esc(f.title)}"><span class="tri" aria-hidden="true"></span></button></div>`;
@@ -37,18 +37,18 @@ const filmBand = (list) => !list.length ? "" : `<section class="feature${list.le
 /* the Films page leads with the stories most likely to stop a visitor, each with a one-line hook */
 const HOOKS = [
   ["the-man-who-ran-second", "The man who beat him nominated him for mayor."],
-  ["ill-be-right-up-there", "Two Black golfers, a segregated course, and a call to the mayor."],
-  ["going-with-whom", "Two houses on Rosedale, and no word on how it started."],
-  ["marriage-announced", "Five months at work with a secret."],
-  ["eight-years-old", "A dynamite cap went off in his hand."],
+  ["ill-be-right-up-there", "Two Black golfers, a segregated course, and a mayor’s choice."],
+  ["going-with-whom", "The paper reported everything except how they fell in love."],
+  ["marriage-announced", "She hid her wedding from her boss for five months."],
+  ["eight-years-old", "At eight, a dynamite cap went off in his hand."],
   ["curved-end-of-a-cane", "She pretended to be asleep. She married him anyway."],
   ["iceman", "His yearbook ambition: iceman at the North Pole."],
   ["drink-on-texas", "Austin sent water to New York. Then it rained."],
-  ["kind-people", "A letter about two women whose names he never knew."],
-  ["the-papers-exaggerate-so", "Home from a hurricane: “you know the papers exaggerate so.”"],
-  ["you-need-not-stop", "A schoolbook told children to skip Fort Worth."],
-  ["her-hands", "Her hands still carry one terrible day."],
-  ["three-days-a-year", "A sister’s offer, and the days she would wait for an answer."]
+  ["kind-people", "A letter to two women whose names he never knew."],
+  ["the-papers-exaggerate-so", "“You know the papers exaggerate so!”"],
+  ["you-need-not-stop", "Her schoolbook told children to skip Fort Worth."],
+  ["her-hands", "To see what her hands accomplished, read the guest list."],
+  ["three-days-a-year", "Free food, free lodging and laundry, if only he’d come."]
 ];
 /* grouped by what kind of story it is, so a visitor can choose */
 const THEMES = [
@@ -58,9 +58,9 @@ const THEMES = [
   ["Letters", ["kind-people", "three-days-a-year"]]
 ];
 function filmRow(file) {
-  const f = REELS.find((r) => r.file === file), x = E[f.page], hook = HOOKS.find((h) => h[0] === file)[1];
+  const f = REELS.find((r) => r.file === file), x = E[f.page];
   return `<li style="--c:${x ? x.color : "var(--ink)"}"><div class="screen shot"><img src="video/thumbs/${file}.jpg" width="480" height="640" loading="lazy" alt=""><button data-reel="${file}" aria-label="Play: ${esc(f.title)}"><span class="tri" aria-hidden="true"></span></button><span class="len">${f.time}</span></div>
-    <div class="words"><h3>${f.title}</h3><p>${hook}</p>${x ? `<a class="invite" href="${link(x)}">${f.invite} <span aria-hidden="true">→</span></a>` : ""}</div></li>`;
+    <div class="words"><h3>${f.title}</h3><p>${f.lede}</p>${x ? `<a class="invite" href="${link(x)}">${f.invite} <span aria-hidden="true">→</span></a>` : ""}</div></li>`;
 }
 function filmsPage() {
   return { title: "Films", html: `<div class="wrap filmlist"><h1 class="page">Films</h1>
