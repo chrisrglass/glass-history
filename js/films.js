@@ -91,7 +91,7 @@ const HOOKS = [
 ];
 /* grouped by what kind of story it is, so a visitor can choose */
 const THEMES = [
-  ["Love", ["the-promise", "going-with-whom", "marriage-announced", "curved-end-of-a-cane"]],
+  ["Love", ["going-with-whom", "marriage-announced", "curved-end-of-a-cane", "the-promise"]],
   ["Nerve", ["ill-be-right-up-there", "eight-years-old", "iceman", "her-hands"]],
   ["Surprises", ["the-man-who-ran-second", "drink-on-texas", "you-need-not-stop", "the-papers-exaggerate-so"]],
   ["Greetings", ["almost-an-hour-early", "in-cadence-wave", "kind-people", "three-days-a-year"]]
