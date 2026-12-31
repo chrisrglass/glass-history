@@ -53,15 +53,14 @@ const NAMED = {
 };
 function filmHits(q) {
   const words = fold(q).split(/[^a-z0-9&']+/).filter(Boolean);
-  if (!words.length || /^\d+$/.test(words.join(""))) return "";
+  if (!words.length || /^\d+$/.test(words.join(""))) return [];
   /* every word typed has to begin a word of the same name, or of the title */
   const starts = (name) => { const t = fold(name).split(/[^a-z0-9&']+/); return words.every((w) => t.some((x) => x.startsWith(w))); };
   /* a film's main subjects are listed first, so they outrank a passing mention */
   const rank = (f) => [f.title, ...NAMED[f.file].split("|")].findIndex(starts);
   const hits = REELS.filter((f) => rank(f) >= 0).sort((a, b) => rank(a) - rank(b));
-  if (!hits.length) return "";
-  const list = (a) => `<ol>${a.map((f) => filmRow(f.file)).join("")}</ol>`;
-  return `<section class="filmlist found"><h2>Films <small>${hits.length}</small></h2>${list(hits.slice(0, 3))}${hits.length > 3 ? `<details class="more"><summary>${hits.length - 3} more</summary>${list(hits.slice(3))}</details>` : ""}</section>`;
+  /* one row each, like People and Pictures; a tap turns the row into the player */
+  return hits.map((f) => `<button class="card row" data-found="${f.file}" aria-label="Play ${f.title}"><span class="face play"><img src="video/thumbs/${f.file}.jpg" width="480" height="640" loading="lazy" alt=""></span><span class="who"><span class="name">${f.title}</span><span class="dates">${f.lede.split(" ").slice(0, 9).join(" ").replace(/[.,;:]$/, "")}…</span></span></button>`);
 }
 const reelsOf = (id) => REELS.filter((f) => f.page === id);
 const player = (f) => `<div class="screen"><video playsinline webkit-playsinline preload="none" src="video/${f.file}.mp4?v=1231" width="1280" height="720" poster="video/${f.file}.jpg?v=1231" aria-label="Film: ${esc(f.title)}"></video><button data-play aria-label="Play: ${esc(f.title)}"><span class="tri" aria-hidden="true"></span></button></div>`;
@@ -122,3 +121,12 @@ document.addEventListener("click", (e) => {
 });
 /* one film at a time */
 document.addEventListener("play", (e) => { $$("video").forEach((v) => v !== e.target && v.pause()); }, true);
+/* a film found by search plays where its row was */
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-found]"); if (!b) return;
+  const f = REELS.find((x) => x.file === b.dataset.found), box = document.createElement("div");
+  box.className = "nowplaying";
+  box.innerHTML = `${player(f)}<p>${f.title}</p>`;
+  b.replaceWith(box);
+  start($("[data-play]", box)); // inside the real tap, for iPhone and iPad
+});

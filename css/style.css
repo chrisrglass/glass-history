@@ -552,6 +552,8 @@ video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#16130f}
 .atlas .route,.atlas .mark{transition:opacity .2s}
 .atlas .route.off{opacity:.07}
 .atlas .mark.off{opacity:.15}
-.results .filmlist ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px;padding-top:12px}
-.results .filmlist h3{font-size:19px}.results .filmlist .words>p{font-size:15px}
-@media (max-width:600px){.results .filmlist ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.face.play{position:relative}
+.face.play::before{content:"";position:absolute;z-index:1;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:rgba(22,19,15,.72)}
+.face.play::after{content:"";position:absolute;z-index:2;left:50%;top:50%;margin:-5px 0 0 -3px;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #fff}
+.results .nowplaying{grid-column:1/-1;column-span:all;max-width:860px;padding:12px 0}
+.nowplaying video{display:block;width:100%;height:auto;aspect-ratio:16/9}.nowplaying p{font:400 20px var(--didot);margin:10px 0 0}
