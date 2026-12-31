@@ -124,7 +124,9 @@ function youPage(key) {
   const direct = all.filter((f) => !f.r.married && f.r.b === 0 && f.r.a > 0), gen = (n) => direct.filter((f) => f.r.a === n);
   const spouse = all.filter((f) => f.r.married && self && String(PERSON(f.id).spouse) === start);
   const sibs = all.filter((f) => !f.r.married && f.r.a === 1 && f.r.b === 1), kids = all.filter((f) => !f.r.married && f.r.a === 0);
-  const wide = all.filter((f) => !f.r.married && f.r.b > 0 && f.r.a > 0 && !(f.r.a === 1 && f.r.b === 1));
+  /* the list stops at great-great-aunts and uncles, and at first cousins once removed */
+  const near = ({ a, b }) => (b === 1 ? a <= 4 : a === 1 || (Math.min(a, b) === 2 && Math.abs(a - b) <= 1));
+  const wide = all.filter((f) => !f.r.married && f.r.b > 0 && f.r.a > 0 && !(f.r.a === 1 && f.r.b === 1) && near(f.r));
   /* the line back to the earliest ancestor whose birth year is known */
   const far = direct.filter((f) => firstYear(PERSON(f.id))).sort((a, b) => firstYear(PERSON(a.id)) - firstYear(PERSON(b.id)))[0];
   const chain = []; if (far) for (let k = far.id; k; k = up.get(k).via) chain.unshift(k);
