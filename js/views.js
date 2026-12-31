@@ -181,6 +181,7 @@ function profile(x) {
     ${x.places.length || x.eras.length ? `<section class="ties">${x.places.length ? `<div><h2>Places</h2><p>${x.places.map((p) => `<a href="#/place/${p.id}">${esc(p.name)}</a>`).join("")}</p></div>` : ""}${x.eras.length ? `<div><h2>Years</h2><p>${x.eras.map((r) => `<a href="#/years/${r.id}">${r.name}</a>`).join("")}</p></div>` : ""}</section>` : ""}
     ${story(x, kidsPanel)}
     ${films(x)}
+    ${inPrint(x)}
     ${nImg + nArch ? album(x, shown, arch, looseF, looseA) : ""}
     ${next(x)}
   </article>` };
@@ -207,6 +208,18 @@ const FILMS = { "robert-taylor-glass": [
 const SPEAKER = `<svg class="speaker" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6"/><path d="M18 6.5a8 8 0 0 1 0 11"/></svg>`;
 const films = (x) => !FILMS[x.id] ? "" : `<section class="films" id="footage"><h2 class="sec">Archive footage</h2><div class="reels${FILMS[x.id].length > 1 ? "" : " one"}">${FILMS[x.id].map((f) =>
   `<figure><div class="reel">${f.audio ? `<a href="${f.page}" target="_blank" rel="noopener" aria-label="Listen: ${attr(f.name)}">${SPEAKER}<span class="word">${f.name}</span></a>` : `<button data-film="${esc(f.src)}" data-name="${attr(f.name)}" aria-label="Play: ${attr(f.name)}"><span class="play" aria-hidden="true"></span><span class="word">${f.name}</span></button>`}</div><figcaption>${f.note} <a href="${f.page}" target="_blank" rel="noopener">${f.by}</a></figcaption></figure>`).join("")}</div></section>`;
+/* books and articles about a person, on their publishers' own pages: title, address, what it is */
+const PRINT = { "james-cannon-jimmy-gentry": [
+  ["<i>An American Life</i>", "https://books.google.com/books/about/An_American_Life.html?id=xKo1AAAACAAJ", "His autobiography. Pleasantview Press, 2002, 194 pages. ISBN 9780972407809 (0972407804)."],
+  ["“An American Life,” cover story", "https://northvillehistory.org/RECORD/FULL/2001-2010/2007-06-14.pdf#page=164", "Richard McVey, <i>American Profile</i>, June 2007, pages 8 to 10. With a picture of Jimmy and Rebecca in 1946. In a scan of <i>The Northville Record</i> of 14 June 2007, a large file."],
+  ["The return to Dachau", "https://www.williamsonherald.com/news/coach-gentry-finds-solace-on-return-to-place-that-haunts-him/article_177d008c-40d6-5db0-9b67-0e26271650d3.html", "Carole Robinson, <i>Williamson Herald</i>, October 2007."],
+  ["Liberator of Dachau", "https://tnholcom.org/people/jimmy-gentry/", "His profile at the Tennessee Holocaust Commission."],
+  ["The highway named for him", "https://www.williamsonherald.com/features/special_sections/community-leader-and-hero-jimmy-gentry-to-be-recognized-with-road-dedication/article_a37a6eaa-843f-11e5-aa79-2f8fa05cce91.html", "Kerri Bartlett, <i>Williamson Herald</i>, 2015. With a passage from his book."],
+  ["House Joint Resolution 742", "https://www.capitol.tn.gov/Bills/105/Bill/HJR0742.pdf", "The Tennessee legislature honors him as a veteran and storyteller. 105th General Assembly."],
+  ["Farewell to Coach Gentry", "https://www.williamsonherald.com/news/local_news/gentry-s-impact-on-community-lives-on/article_6f5cdcfc-c66e-11ec-af21-8b6dedfb7d41.html", "Friends and former students remember him. Carole Robinson, <i>Williamson Herald</i>, April 2022."],
+  ["Obituary", "https://www.williamsonmemorial.com/obituaries/jamesjimmy-gentry", "Williamson Memorial Funeral Home, April 2022."]
+] };
+const inPrint = (x) => !PRINT[x.id] ? "" : `<section class="inprint" id="inprint"><h2 class="sec">In print</h2><ul>${PRINT[x.id].map(([t, u, n]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a><p>${n}</p></li>`).join("")}</ul></section>`;
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-film]"); if (!b) return;
   const i = document.createElement("iframe"); i.src = b.dataset.film; i.title = b.dataset.name; i.allow = "autoplay; fullscreen; encrypted-media; picture-in-picture"; i.allowFullscreen = true; i.referrerPolicy = "strict-origin-when-cross-origin";
