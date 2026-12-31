@@ -519,19 +519,18 @@ video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#16130f}
 .feature.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .feature.two figure{display:block;border:0}
 .feature.two figcaption{padding-top:16px}
-.filmlist .page,.filmlist section{max-width:1200px;margin-left:auto;margin-right:auto}
-.filmlist .sec{border-bottom:1px solid var(--ink);padding-bottom:12px;margin-top:56px;margin-bottom:4px}
-.filmlist ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}
-.filmlist li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:28px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
-.filmlist li.on{grid-column:1/-1;grid-template-columns:minmax(0,1fr);gap:18px}
+.filmlist .page,.filmlist section{max-width:1440px;margin-left:auto;margin-right:auto}
+.filmlist .sec{border-bottom:1px solid var(--ink);padding-bottom:12px;margin-top:48px;margin-bottom:0}
+.filmlist ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 24px;padding-top:24px;align-items:start}
+.filmlist li.on{grid-column:1/-1}
 .filmlist li.on .screen{width:100%;max-width:min(860px,calc((100vh - var(--bar) - 48px) * 16 / 9))}
 .filmlist .shot img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
 .filmlist .len{position:absolute;right:8px;bottom:8px;background:rgba(22,19,15,.82);color:#fff;font:500 13px/1 var(--label);padding:5px 7px;pointer-events:none}
-.filmlist h3{font:400 25px/1.15 var(--didot);margin:0 0 8px;text-wrap:balance}
-.filmlist .words>p{margin-bottom:8px}
+.filmlist h3{font:400 22px/1.18 var(--didot);margin:14px 0 6px;text-wrap:balance}
+.filmlist .words>p{font-size:17px;line-height:1.45}
 .filmlist .screen>button .tri{transform:scale(.75)}
-@media (max-width:900px){.filmlist ol{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:600px){.filmlist li{grid-template-columns:120px minmax(0,1fr);gap:18px}.filmlist h3{font-size:22px}}
+@media (max-width:900px){.filmlist ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.filmlist ol{gap:28px 14px}.filmlist h3{font-size:19px}.filmlist .words>p{font-size:15px}}
 @media (max-width:900px){
   .feature figure{display:block}
   .feature.two{grid-template-columns:minmax(0,1fr)}

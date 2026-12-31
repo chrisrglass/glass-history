@@ -310,11 +310,19 @@ function years() {
   return { title: "Years", html: `<div class="wrap"><h1 class="page">Years</h1><div class="eras">${ERAS.map((r) => { const p = PIC[r.pic];
     return `<a class="era" href="#/years/${r.id}"><span class="pic">${img(first(p), p.html, { eager: true, style: `object-position:${{ 1800: "50% 8%", 1850: "50% 45%", 1900: "28% 60%", 1950: "80% 40%" }[r.id] || "50% 0"}` })}</span><span class="txt"><span class="word">${r.name}</span><span class="sub">${r.line}</span></span></a>`; }).join("")}</div></div>${foot()}` };
 }
+/* the short films set in each span of years; none is set before 1850 */
+const ERA_FILMS = {
+  1850: ["her-hands", "three-days-a-year"],
+  1900: ["her-hands", "curved-end-of-a-cane", "the-papers-exaggerate-so", "eight-years-old", "you-need-not-stop", "iceman", "marriage-announced", "drink-on-texas"],
+  1950: ["iceman", "ill-be-right-up-there", "going-with-whom", "kind-people"]
+};
+const eraFilms = (r) => !ERA_FILMS[r.id] ? "" : `<div class="filmlist"><section><h2 class="sec">Films from these years</h2><ol>${ERA_FILMS[r.id].map(filmRow).join("")}</ol></section></div>`;
 function era(r) {
   const ev = eraEvents(r), pics = eraPics(r), ph = pics.filter(isPhoto), pa = pics.filter((p) => !isPhoto(p)), i = ERAS.indexOf(r);
   return { title: r.name, cls: "at-era", html: `<div class="wrap">
     <header class="erahead"><p class="role"><a href="#/years">Years</a></p><h1 tabindex="-1">${r.name}</h1><p class="guide">${r.line}</p>
       <nav class="eranav" aria-label="Other years">${ERAS.map((q) => `<a href="#/years/${q.id}"${q === r ? ' aria-current="page"' : ""}>${q.name}</a>`).join("")}</nav></header>
+    ${eraFilms(r)}
     <section class="events"><h2 class="sec">What happened</h2><ol>${ev.map((t) => { const x = t.chapter ? CH[t.chapter] && E[CH[t.chapter].entries[0].id] : t.no != null ? (t.no === 1 ? entryOfPerson("1b") : entryOfPerson(t.no)) : null;
       const in_ = `<span class="d">${t.date}</span><span class="t">${t.html}</span>`; return `<li style="--c:${PART[t.part] ? PART[t.part].color : "#1d1a16"}">${x ? `<a href="${link(x)}">${in_}</a>` : `<span>${in_}</span>`}</li>`; }).join("")}</ol></section>
     ${livingSection(r)}

@@ -57,7 +57,7 @@ const THEMES = [
 function filmRow(file) {
   const f = REELS.find((r) => r.file === file), x = E[f.page], hook = HOOKS.find((h) => h[0] === file)[1];
   return `<li style="--c:${x ? x.color : "var(--ink)"}"><div class="screen shot"><img src="video/thumbs/${file}.jpg" width="480" height="640" loading="lazy" alt=""><button data-reel="${file}" aria-label="Play: ${esc(f.title)}"><span class="tri" aria-hidden="true"></span></button><span class="len">${f.time}</span></div>
-    <div class="words"><h3>${f.title}</h3><p>${hook}</p><p class="dates">${f.years} · Film, ${f.time}</p>${x ? `<a class="invite" href="${link(x)}">${f.invite} <span aria-hidden="true">→</span></a>` : ""}</div></li>`;
+    <div class="words"><h3>${f.title}</h3><p>${hook}</p>${x ? `<a class="invite" href="${link(x)}">${f.invite} <span aria-hidden="true">→</span></a>` : ""}</div></li>`;
 }
 function filmsPage() {
   return { title: "Films", html: `<div class="wrap filmlist"><h1 class="page">Films</h1>
