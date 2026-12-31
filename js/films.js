@@ -1,4 +1,4 @@
-/* The short films: one page of all twelve, and a player on the page of the person each is about. */
+/* The short films appear together and on the pages of the people they feature. */
 "use strict";
 /* in the order of the stories they tell */
 const REELS = [
@@ -18,6 +18,8 @@ const REELS = [
     lede: "Tony Glass told his yearbook he wanted to be an iceman at the North Pole. He came close.", invite: "Spend more time with Tony and Louise" },
   { file: "marriage-announced", title: "Marriage Announced", years: "1941", time: "4:07", page: "paul-hamner-and-alma-dittmar",
     lede: "Alma Dittmar married Paul Hamner and kept it from her employer for five months.", invite: "Read Alma and Paul’s story" },
+  { file: "the-man-who-ran-second", title: "The Man Who Ran Second", years: "1949–1951", time: "3:46", page: "robert-taylor-glass",
+    lede: "Taylor Glass came in second and became mayor of Austin. Then he took on five other Texas mayors in San Antonio.", invite: "Meet Taylor Glass" },
   { file: "drink-on-texas", title: "Have a Drink on Texas", years: "December 1949", time: "3:57", page: "robert-taylor-glass",
     lede: "New York was short of water, so a truckload left Austin with an official letter from the mayor.", invite: "Meet Mayor Taylor Glass" },
   { file: "ill-be-right-up-there", title: "I’ll Be Right Up There", years: "About 1950", time: "5:22", page: "robert-taylor-glass",
@@ -34,6 +36,7 @@ const filmBand = (list) => !list.length ? "" : `<section class="feature${list.le
   `<figure>${player(f)}<figcaption><p class="kick">Film · ${f.time}</p><h2>${f.title}</h2><p>${f.lede}</p><a class="invite" href="#/films">See all the films</a></figcaption></figure>`).join("")}</section>`;
 /* the Films page leads with the stories most likely to stop a visitor, each with a one-line hook */
 const HOOKS = [
+  ["the-man-who-ran-second", "The man who beat him nominated him for mayor."],
   ["ill-be-right-up-there", "Two Black golfers, a segregated course, and a call to the mayor."],
   ["going-with-whom", "Two houses on Rosedale, and no word on how it started."],
   ["marriage-announced", "Five months at work with a secret."],
@@ -51,7 +54,7 @@ const HOOKS = [
 const THEMES = [
   ["Love", ["going-with-whom", "marriage-announced", "curved-end-of-a-cane"]],
   ["Nerve", ["ill-be-right-up-there", "eight-years-old", "iceman", "her-hands"]],
-  ["Surprises", ["drink-on-texas", "you-need-not-stop", "the-papers-exaggerate-so"]],
+  ["Surprises", ["the-man-who-ran-second", "drink-on-texas", "you-need-not-stop", "the-papers-exaggerate-so"]],
   ["Letters", ["kind-people", "three-days-a-year"]]
 ];
 function filmRow(file) {

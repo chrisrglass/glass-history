@@ -313,8 +313,8 @@ function years() {
 /* the short films set in each span of years; none is set before 1850 */
 const ERA_FILMS = {
   1850: ["her-hands", "three-days-a-year"],
-  1900: ["her-hands", "curved-end-of-a-cane", "the-papers-exaggerate-so", "eight-years-old", "you-need-not-stop", "iceman", "marriage-announced", "drink-on-texas"],
-  1950: ["iceman", "ill-be-right-up-there", "going-with-whom", "kind-people"]
+  1900: ["her-hands", "curved-end-of-a-cane", "the-papers-exaggerate-so", "eight-years-old", "you-need-not-stop", "iceman", "marriage-announced", "the-man-who-ran-second", "drink-on-texas"],
+  1950: ["iceman", "the-man-who-ran-second", "ill-be-right-up-there", "going-with-whom", "kind-people"]
 };
 const eraFilms = (r) => !ERA_FILMS[r.id] ? "" : `<div class="filmlist"><section><h2 class="sec">Films from these years</h2><ol>${ERA_FILMS[r.id].map(filmRow).join("")}</ol></section></div>`;
 function era(r) {
