@@ -156,7 +156,7 @@ const add = ({ id, title, name, short, dates, sex, subtitle, lead, pics, text })
 };
 
 const h = "horace-monroe-glass", school = borrow("tony-glass-and-louise-hunter-09", h);
-add({ id: h, title: "Horace Monroe Glass and Gwendolyn Doering", name: "Horace Monroe Glass", short: "Horace Glass", dates: "1916–1978", sex: "BROTHER", subtitle: "Soldier, Polar salesman and realtor", lead: 14, pics: [14, 15, school], text: [
+add({ id: h, title: "Horace Monroe Glass and Gwendolyn Doering", name: "Horace Monroe Glass", short: "Horace Glass", dates: "1916–1978", sex: "BROTHER", subtitle: "Soldier, Polar salesman and realtor; mother of four", lead: 14, pics: [14, 15, school], text: [
   para(h, "Horace Monroe Glass was born on 5 October 1916, a son of Robert Hector Glass and Willie Anne Skaggs. He was two when his mother died in January 1919."),
   para(h, "His brother Tony remembered riding a mule and a horse with Horace to visit their grandmother, Margaret Alice Carley Glass: “Wonder who had to ride the mule?”"),
   para(h, "In April 1930 the census found him at home on the family’s rented farm in Travis County. In January 1936 the Manor school page reported that he had the top grade in commercial arithmetic, 93.", school),
