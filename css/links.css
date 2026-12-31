@@ -1,3 +1,3 @@
 /* names in a life that open another life (js/links.js): text colour, with a fine underline */
 .text a.bio{text-decoration:underline;text-decoration-color:#bdb7ab;text-decoration-thickness:1px;text-underline-offset:4px}
-.text a.bio:hover,.text a.bio:focus-visible{color:var(--c);text-decoration-color:currentColor}
+.text a.bio:hover,.text a.bio:focus-visible{color:var(--ink);text-decoration-color:currentColor}
