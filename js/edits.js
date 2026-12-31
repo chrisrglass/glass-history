@@ -11,10 +11,16 @@
     "mary-sarah-glass": "Samuel's first wife",
     "robert-david-glass-and-margaret-alice-carley": "Papa and the Dublin bride",
     "robert-hector-glass-and-willie-anne-skaggs": "A Manor farmer and his family",
+    "kimberly-renee-glass-pittman": "Associate professor at Harvard",
   };
   window.BOOK.chapters.forEach((c) => c.entries.forEach((e) => SUB[e.id] && (e.subtitle = SUB[e.id])));
   window.BOOK.chapters.forEach((c) => c.blocks.forEach((b) => b.html && (b.html = b.html.replace("Canton, Massachusetts, was the scene of family Christmases and Thanksgivings from 2023.", "His family now lives in Canton, Massachusetts, where Alison is a textile designer."))));
   window.BOOK.chapters.forEach((c) => c.blocks.forEach((b) => b.html && (b.html = b.html.replace("Coleman was at Kimberly", "Coleman and Dorothy were at Kimberly"))));
+  // Christopher and Kimberly entries made to match, 30 December 2026
+  const swap = (id, from, to) => window.BOOK.chapters.filter((c) => c.id === id).forEach((c) => c.blocks.forEach((b) => b.html && (b.html = b.html.replace(from, to))));
+  swap("kimberly-renee-glass-pittman", /^School$/, "Austin");
+  swap("kimberly-renee-glass-pittman", /^Boston$/, "Massachusetts");
+  swap("christopher-ray-glass", "where he is a professor.", "where he is a professor. His research is on international students and how talent moves between countries.");
   // Dittmar additions, December 2026, from Glenn W. Dittmar's 1997 family history
   const DITTMAR = [
  [
