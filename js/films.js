@@ -18,7 +18,7 @@ const REELS = [
     lede: "Polio put Tony Glass on crutches. It did not stop him pestering the girls, making the honor roll or getting close to that ambition.", invite: "Spend more time with Tony and Louise" },
   { file: "marriage-announced", title: "Secret Wedding", years: "1941", time: "4:07", page: "paul-hamner-and-alma-dittmar",
     lede: "Alma Dittmar married Paul Hamner in February 1941 and stayed “Miss Dittmar” at work until July, when her mother told the newspaper.", invite: "Read Alma and Paul’s story" },
-  { file: "the-promise", title: "The Promise", years: "1945–1999", v: "1231r", time: "4:27", page: "james-cannon-jimmy-gentry",
+  { file: "the-promise", title: "The Promise", years: "1945–1999", v: "1231v", time: "4:16", page: "james-cannon-jimmy-gentry",
     lede: "A soldier from Missouri who never got a letter asked to read Jimmy Gentry’s mail. Fifty-four years later, he still had one question.", invite: "Meet Jimmy Gentry" },
   { file: "the-man-who-ran-second", title: "The Mayor", years: "1949–1951", time: "3:46", page: "robert-taylor-glass",
     lede: "Taylor Glass finished second and became mayor of Austin. Later he beat five other Texas mayors in a soap box race.", invite: "Meet Taylor Glass" },
