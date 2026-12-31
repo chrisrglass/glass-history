@@ -8,7 +8,7 @@ const REELS = [
     lede: "Six months after reaching Texas, Agnes Wende wrote to coax her brother over from Australia. Word from his family came 148 years later.", invite: "Read more about Agnes and Carl Wende" },
   { file: "curved-end-of-a-cane", title: "The Curved End of a Cane", years: "1900", time: "3:10", page: "edwin-hamner-and-sue-smith",
     lede: "Sue Smith faked a nap to get rid of a young man on a train. Fifty years later, he gave the newspaper his version of that ride.", invite: "Visit Sue and Edwin Hamner’s page" },
-  { file: "the-papers-exaggerate-so", title: "The Storm", years: "September 1900", time: "3:24", page: "asa-urbin-smith",
+  { file: "the-papers-exaggerate-so", title: "Ice Cream in the Freezer", years: "September 1900", time: "3:24", page: "asa-urbin-smith",
     lede: "Urbin Smith spent the night of the 1900 Galveston hurricane in a mill and walked out past the dead. Then a neighbor back home asked about it.", invite: "Get to know Urbin Smith" },
   { file: "eight-years-old", title: "The Power of Hope", years: "1922", time: "3:35", page: "david-p-hamner",
     lede: "David Hamner lost a thumb and two fingers. He went on to play in the Longhorn Band and to write to some fifty men away at war.", invite: "Follow David Hamner’s life" },
