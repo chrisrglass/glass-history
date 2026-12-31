@@ -133,3 +133,16 @@
   [...B.parts, ...B.chapters, ...B.front.contents].forEach((o) => o.color && (o.color = swap(o.color)));
   B.front.map.svg = swap(B.front.map.svg);
 })();
+
+/* Tony Glass: the 1953 headline shown as its own picture, not as page 2 of the photograph. 30 December 2026 */
+(() => {
+  window.BOOK.chapters.filter((c) => c.id === "tony-glass-and-louise-hunter").forEach((c) => {
+    const f = c.figures.find((x) => x.no === 24);
+    const b = c.blocks.find((x) => x.type === "p" && x.html.includes("Polio Handicap?"));
+    if (!f || !b || f.groups.length < 2) return console.warn("edits.js: 1953 headline not found");
+    const head = f.groups.pop();
+    f.caption = "7 October 1953. Tony Glass at his desk at Polar Ice Cream, photographed by Neal Douglass. <i>Austin American-Statesman</i>.";
+    c.figures.splice(c.figures.indexOf(f) + 1, 0, { ...f, no: "24b", caption: "\u201cPolio Handicap? It\u2019s Not for Him.\u201d <i>Austin American-Statesman</i>, October 1953.", groups: [head], page: head.page });
+    b.refs = ["24b", ...(b.refs || []).filter((n) => n !== "24b")];
+  });
+})();
