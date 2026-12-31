@@ -18,7 +18,7 @@ const REELS = [
     lede: "Polio put Tony Glass on crutches. It did not stop him pestering the girls, making the honor roll or getting close to that ambition.", invite: "Spend more time with Tony and Louise" },
   { file: "marriage-announced", title: "Secret Wedding", years: "1941", time: "4:07", page: "paul-hamner-and-alma-dittmar",
     lede: "Alma Dittmar married Paul Hamner in February 1941 and stayed “Miss Dittmar” at work until July, when her mother told the newspaper.", invite: "Read Alma and Paul’s story" },
-  { file: "the-promise", title: "The Promise", years: "1945–1999", time: "4:16", page: "james-cannon-jimmy-gentry",
+  { file: "the-promise", title: "The Promise", years: "1945–1999", v: "1231r", time: "4:27", page: "james-cannon-jimmy-gentry",
     lede: "A soldier from Missouri who never got a letter asked to read Jimmy Gentry’s mail. Fifty-four years later, he still had one question.", invite: "Meet Jimmy Gentry" },
   { file: "the-man-who-ran-second", title: "The Mayor", years: "1949–1951", time: "3:46", page: "robert-taylor-glass",
     lede: "Taylor Glass finished second and became mayor of Austin. Later he beat five other Texas mayors in a soap box race.", invite: "Meet Taylor Glass" },
@@ -66,7 +66,7 @@ function filmHits(q) {
   return hits.map((f) => `<button class="card row" data-found="${f.file}" aria-label="Play ${f.title}"><span class="face play"><img src="video/thumbs/${f.file}.jpg" width="480" height="640" loading="lazy" alt=""></span><span class="who"><span class="name">${f.title}</span><span class="dates">${f.lede.split(" ").slice(0, 9).join(" ").replace(/[.,;:]$/, "")}…</span></span></button>`);
 }
 const reelsOf = (id) => REELS.filter((f) => f.page === id);
-const player = (f) => `<div class="screen"><video playsinline webkit-playsinline preload="none" src="video/${f.file}.mp4?v=1231i" width="1280" height="720" poster="video/${f.file}.jpg?v=1231" aria-label="Film: ${esc(f.title)}"></video><button data-play aria-label="Play: ${esc(f.title)}"><span class="tri" aria-hidden="true"></span></button></div>`;
+const player = (f) => `<div class="screen"><video playsinline webkit-playsinline preload="none" src="video/${f.file}.mp4?v=${f.v || "1231i"}" width="1280" height="720" poster="video/${f.file}.jpg?v=1231" aria-label="Film: ${esc(f.title)}"></video><button data-play aria-label="Play: ${esc(f.title)}"><span class="tri" aria-hidden="true"></span></button></div>`;
 const filmCall = (list) => !list.length ? "" : `<p><a class="watch" href="#films"><span class="tri" aria-hidden="true"></span>${list.length > 1 ? "Watch the films" : "Watch the film"}</a></p>`;
 const filmBand = (list) => !list.length ? "" : `<section class="feature${list.length > 1 ? " two" : ""}" id="films" aria-label="Films">${list.map((f) =>
   `<figure>${player(f)}<figcaption><p class="kick">Film · ${f.time}</p><h2>${f.title}</h2><p>${f.lede}</p><a class="invite" href="#/films">See all the films</a></figcaption></figure>`).join("")}</section>`;
