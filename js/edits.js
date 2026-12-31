@@ -12,7 +12,7 @@
     "robert-david-glass-and-margaret-alice-carley": "Farmer; homemaker, seamstress and grandmother",
     "robert-hector-glass-and-willie-anne-skaggs": "Farmer and cattle raiser; wife and mother of five",
     "kimberly-renee-glass-pittman": "Research scientist and Harvard professor",
-    "elizabeth-kay-glass-primm": "Social worker, children's ministry director and mother of four",
+    "elizabeth-kay-glass-primm": "Social worker, children's ministry director and mother of four; professor at Sam Houston State University in Huntsville",
     "christopher-ray-glass": "Professor and textile designer",
     "coleman-glass-and-dorothy-hamner": "Computer programmer; teacher and school director",
     "tony-glass-and-louise-hunter": "Bookkeeper and scoutmaster; secretary and mothers' club leader",
