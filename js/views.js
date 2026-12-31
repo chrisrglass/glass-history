@@ -199,6 +199,8 @@ const FILMS = { "robert-taylor-glass": [
   { name: "Inside the Polar ice cream plant, 1955", note: "From <i>Our Town Austin</i>, filmed by Gordon Wilkison. The Polar part begins at 48:54 and runs under three minutes.",
     src: "https://texasarchive.org/api/glifos/glifosrichmedia/build?id=2011_00384_480x360&embed", page: "https://texasarchive.org/2011_00384", by: "Texas Archive of the Moving Image" }
 ], "james-cannon-jimmy-gentry": [
+  { name: "An American Adventure", note: "<i>An American Adventure: The Living Legacy of Jimmy Gentry</i>, a short film from 2008 about his boyhood in Franklin, his war and his years as a coach. Under 3 minutes.",
+    src: "https://www.youtube-nocookie.com/embed/fbBygLCsm1g?autoplay=1&rel=0", page: "https://www.youtube.com/watch?v=fbBygLCsm1g", by: "FranklinSprings on YouTube" },
   { audio: true, name: "WWII oral history", note: "Jimmy Gentry tells of his war in an interview of 22 July 2000.",
     page: "https://digital.lib.utk.edu/concern/audios/791cf3b8-790a-424e-b684-2ba176ba9eb6", by: "Gentry, James: WWII Oral History (University of Tennessee Libraries)" }
 ] };
