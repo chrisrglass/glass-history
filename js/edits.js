@@ -192,3 +192,8 @@
     b.refs = ["24b", ...(b.refs || []).filter((n) => n !== "24b")];
   });
 })();
+
+/* Leona Murray's likely maiden name, from Malcolm Murray's 1954 death certificate. 31 December 2026 */
+(() => {
+  window.BOOK.chapters.forEach((c) => c.blocks.forEach((b) => b.html && (b.html = b.html.replace("and then Leona Drury in 1874; their children", "and then, in 1874, Leona Drury, who was probably born Leona Smith and had the name Drury from an earlier marriage; their children"))));
+})();
